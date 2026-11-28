@@ -397,6 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
         iteration_limit_reached: 'Step limit reached — using collected evidence',
         refinement_requested: 'Asked the agent to revise unsupported claims',
         grounding_gate_triggered: 'Rewrote sections with unsupported claims',
+        verification_summary: null,
     };
 
     const TOOL_NAMES = {
@@ -425,6 +426,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 return `Extracted ${d.count || 0} claim${d.count === 1 ? '' : 's'} to verify`;
             case 'grounding_skipped':
                 return 'No sources retrieved — verification skipped';
+            case 'grounding_recheck': {
+                const s = typeof d.grounding_score === 'number' ? ` (${Math.round(d.grounding_score * 100)}%)` : '';
+                return `Re-checked the rewritten answer: ${d.claim_count - d.unsupported_claims}/${d.claim_count} claims supported${s}`;
+            }
             case 'grounding_check': {
                 const score = typeof d.grounding_score === 'number' ? Math.round(d.grounding_score * 100) : null;
                 return `Grounding: ${d.supported_claims ?? 0}/${d.claim_count ?? 0} claims supported${score !== null ? ` (${score}%)` : ''}`;
@@ -502,6 +507,84 @@ document.addEventListener('DOMContentLoaded', () => {
         bubble.appendChild(details);
     }
 
+    function plural(n, word) {
+        return `${n} ${word}${n === 1 ? '' : 's'}`;
+    }
+
+    function percent(score) {
+        return typeof score === 'number' ? `${Math.round(score * 100)}%` : null;
+    }
+
+    function formatSeconds(ms) {
+        return typeof ms === 'number' ? `${(ms / 1000).toFixed(1)} s` : null;
+    }
+
+    // One-line, plain-language summary of what the grounding checks found, shown
+    // directly under the answer (not hidden in the trace).
+    function describeVerification(v, durationMs) {
+        const time = formatSeconds(durationMs);
+        const parts = [];
+        let tone, title;
+
+        if (v.status === 'unverified') {
+            tone = 'unverified';
+            title = 'Not verified';
+            parts.push(v.reason === 'simple_question'
+                ? 'Quick reply from the model’s own knowledge; no sources were searched'
+                : 'No usable sources were found, so this answer comes from the model’s own knowledge');
+        } else {
+            const checked = plural(v.claims_checked, 'claim');
+            if (v.status === 'verified') {
+                tone = 'verified';
+                title = 'Matched to sources';
+                parts.push(`${checked} checked, all supported`);
+            } else {
+                tone = 'warning';
+                title = v.status === 'rewritten' ? 'Partly verified' : 'Check with care';
+                parts.push(`${checked} checked, ${v.claims_supported} supported`);
+                if (v.claims_flagged) parts.push(`${v.claims_flagged} couldn’t be matched to the sources`);
+                if (v.conflicts) parts.push(plural(v.conflicts, 'conflict') + ' between sources');
+                if (v.sections_rewritten) parts.push(`${plural(v.sections_rewritten, 'section')} rewritten to remove or soften them`);
+            }
+            if (v.citations_found || v.invalid_citations) {
+                parts.push(v.invalid_citations
+                    ? `${plural(v.invalid_citations, 'citation')} didn’t match a retrieved source`
+                    : `${plural(v.citations_found, 'citation')} matched to sources`);
+            }
+            const before = percent(v.score_before_rewrite);
+            const after = percent(v.score_after_rewrite);
+            if (before && after) parts.push(`keyword match score ${before} → ${after} after rewrite`);
+            else if (before) parts.push(`keyword match score ${before}`);
+        }
+        if (time) parts.push(time);
+        return { tone, title, detail: parts.join(' · ') };
+    }
+
+    function renderVerification(bubble, data) {
+        const v = data.verification;
+        let summary;
+        if (v && v.status) {
+            summary = describeVerification(v, data.duration_ms);
+        } else {
+            // Conversations saved before verification summaries existed.
+            const trace = data.trace || [];
+            const unverified = trace.some(e => e.event_type === 'grounding_skipped' || e.event_type === 'classified_as_simple_query');
+            if (!unverified || (data.sources && data.sources.length)) return;
+            summary = { tone: 'unverified', title: 'Not verified', detail: 'No sources were retrieved, so this answer comes from the model’s own knowledge' };
+        }
+        const box = document.createElement('div');
+        box.className = `verification verification-${summary.tone}`;
+        const badge = document.createElement('span');
+        badge.className = 'verification-title';
+        badge.textContent = summary.title;
+        const detail = document.createElement('span');
+        detail.className = 'verification-detail';
+        detail.textContent = summary.detail;
+        box.appendChild(badge);
+        box.appendChild(detail);
+        bubble.appendChild(box);
+    }
+
     function renderAgentResponseToDOM(data, targetBubble = null) {
         const bubble = targetBubble || createMessageShell('agent').bubble;
         bubble.innerHTML = '';
@@ -511,16 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderMarkdownInto(answerDiv, data.answer);
         bubble.appendChild(answerDiv);
 
-        // Be explicit when an answer did not go through evidence verification.
-        const trace = data.trace || [];
-        const unverified = trace.some(e => e.event_type === 'grounding_skipped' || e.event_type === 'classified_as_simple_query');
-        if (unverified && !(data.sources && data.sources.length)) {
-            const note = document.createElement('div');
-            note.className = 'unverified-note';
-            note.textContent = 'Answered from the model’s own knowledge. No sources were retrieved, so this answer was not verified.';
-            bubble.appendChild(note);
-        }
-
+        renderVerification(bubble, data);
         renderSources(bubble, data.sources);
         renderTrace(bubble, data);
         scrollToBottom();

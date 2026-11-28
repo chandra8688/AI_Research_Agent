@@ -3,8 +3,8 @@
 **Author**: Chandra Shekar  
 **GitHub**: https://github.com/chandra8688/AI_Research_Agent  
 **Production URL**: https://ai-research-agent-sj1r.onrender.com/  
-**Status**: V1.0 — Feature Complete and Frozen  
-**Final Test Count**: 151 tests passing
+**Status**: v1.3 — deployed. v1.0 was frozen on 2026-08-16; audit, grounding and verification-summary updates followed in Nov 2026.  
+**Test Count**: 157 offline tests passing
 
 ---
 
@@ -14,7 +14,7 @@ AI Research Agent V1.0 is an autonomous research system that accepts a natural-l
 
 The central engineering problem it addresses is that large language models generate confident-sounding text that may go beyond what retrieved sources actually contain. The system combats this not through prompt engineering alone, but through a deterministic post-answer verification pipeline: claims are extracted from the LLM's answer, each is tested for lexical support in the evidence corpus, unsupported or conflicting claims are identified, and a secondary LLM pass rewrites those sections before the answer is shown. Every source citation is also format-validated against the actual retrieved identifiers.
 
-The system is deployed as a containerised FastAPI service on Render, served through a vanilla HTML/CSS/JavaScript frontend, and has 151 offline unit tests.
+The system is deployed as a containerised FastAPI service on Render, served through a vanilla HTML/CSS/JavaScript frontend, and has 157 offline unit tests.
 
 ---
 
@@ -55,7 +55,7 @@ The objectives that are actually reflected in the final implementation are:
 15. Abstract LLM providers so Gemini, OpenRouter, and Groq are interchangeable.
 16. Containerise the full pipeline with a build-time RAG ingestion step.
 17. Deploy to a production host with a health and readiness API.
-18. Maintain 151 offline unit tests covering the critical correctness paths.
+18. Maintain 157 offline unit tests covering the critical correctness paths.
 
 ---
 
@@ -91,7 +91,7 @@ There is no authentication or login system. There is no persistent database; all
 | Container | Docker | `python:3.12-slim`, build-time RAG init |
 | Local Dev Orchestration | Docker Compose | Environment variable passthrough |
 | Deployment | Render | Web service, free tier |
-| Testing | `unittest` (stdlib) + `httpx` + `starlette.testclient` | 151 offline tests |
+| Testing | `unittest` (stdlib) + `httpx` + `starlette.testclient` | 157 offline tests |
 
 **Not implemented in V1.0**: Kubernetes, Helm, Redis, persistent relational database, authentication/login, semantic reranking, CI/CD pipeline, streaming responses.
 
@@ -222,13 +222,14 @@ Each node receives the current state and returns a partial dict with only the ke
 |---|---|---|
 | `validate` | `graph.py` | Input validation, session init, simple-query routing |
 | `plan_research` | `graph.py` | Deterministic intent classification |
+| `forced_research` | `graph.py` | Graph-chosen search so factual answers have evidence (v1.2) |
 | `agent_decide` | `graph.py` | LLM tool-or-answer decision, iteration limit |
 | `execute_tools` | `graph.py` | Tool dispatch from `TOOL_REGISTRY` |
 | `collect_evidence` | `graph.py` | Parse raw tool output into typed `EvidenceItem` objects |
 | `reflection` | `graph.py` | LLM-as-a-judge evidence sufficiency check |
 | `force_synthesis` | `graph.py` | Direct synthesis when reflection limit is reached |
 | `fast_llm_path` | `graph.py` | Direct LLM answer for simple queries |
-| `quality_check` | `graph.py` | Claim extraction, grounding, citation validation |
+| `quality_check` | `graph.py` | Claim extraction, grounding, citation validation, re-check after rewrite, verification summary |
 
 ### Conditional Edges
 The graph uses `add_conditional_edges` throughout. Routing decisions are made by functions (`route_validate`, `route_agent_decide`, `route_tools`, `route_collect`, `route_reflection`, `route_force_synthesis`, `route_quality`) that read `state["next_action"]` and `state["error"]`. This keeps routing logic separate from business logic inside nodes.
@@ -562,11 +563,11 @@ The service is deployed on Render as a web service. Render builds and runs the D
 ### Unit Tests
 ```
 python -m unittest discover
-Ran 151 tests in ~10 seconds
+Ran 157 tests in ~2 s (test time; the first run takes longer while PyTorch and ChromaDB load)
 OK
 ```
 
-All 151 tests pass offline without any network calls or real API keys. Tests use `unittest.mock` to patch provider calls, vector store responses, and tool executions.
+All 157 tests pass offline without any network calls or real API keys. Tests use `unittest.mock` to patch provider calls, vector store responses, and tool executions.
 
 ### Test Files and Categories
 
@@ -614,7 +615,7 @@ All 151 tests pass offline without any network calls or real API keys. Tests use
 
 **Problem**: Sessions are stored as a Python `dict` in process memory (`api/routes.py`). When Render restarts the container (on redeploy or inactivity), the session registry is cleared. The browser's `localStorage` retains the last `session_id` from the previous server instance. The next user message submits that stale ID, the backend returns HTTP 404, and the chat breaks.
 
-**Solution** (commit `01305b3`): `frontend/app.js` was extended with a one-time 404 recovery flow at lines 378–407:
+**Solution** (commit `01305b3`): `frontend/app.js` was extended with a one-time 404 recovery flow (originally lines 378–407; now inside `submitMessage()`):
 
 1. Detect `res.status === 404` **and** `payload.session_id` was sent (confirming the stale session is the cause, not a missing endpoint).
 2. Set `currentSessionId = null` in memory.
@@ -705,6 +706,12 @@ A full audit found and fixed these defects. Each has a regression test in `tests
 | Debug file written on every grounded answer | `debug_answers.txt` written to the working directory in production | Replaced with `logger.debug` |
 | Numeric conflict heuristic too loose | Any snippet sharing two words and a different number was flagged as a conflict, triggering needless rewrites | Requires ≥ 50% of the claim's tokens to match |
 | Full-width citation brackets ignored | gpt-oss models (via Groq) cite as `【WEB: …】`, so citations were reported as missing and the UI showed raw text | `quality_check` normalises them to `[WEB: …]` before validation (found during live testing) |
+| Greetings graded against no evidence | "Hii !" ran the full loop, scored 0% grounded and was rewritten (3+ LLM calls) | Greetings take the fast path; answers with no evidence skip grading and are labelled unverified |
+| URL citations shown as raw text | Markdown auto-linking split `[WEB: Title (https://…)]` tags | Tags converted before markdown parsing; render as linked chips |
+| Table columns squeezed mid-word | `overflow-wrap: anywhere` let tables shrink the first column ("Aspec/t") | Table cells break only at word boundaries; label column has a minimum width |
+| Verification was invisible; rewritten text never re-checked | Unsupported claims were silently rewritten, and the only score shown (in a collapsed panel) described the draft before the rewrite | v1.3: a verification summary under every answer and a `verification` object in the API; the rewritten answer is re-scored |
+
+Later additions (Nov 2026): the forced-research rule (every factual question retrieves evidence before answering) and per-request timing (`duration_ms`) in the API.
 
 The frontend was also reworked: answers render as sanitised markdown (marked + DOMPurify) with citation chips, web sources are clickable, the execution trace is a collapsible summary, the sidebar works on mobile, and the loading state shows progress.
 
@@ -765,7 +772,7 @@ The full commit history spans from initial setup to production polish. Key miles
 | Dockerfile with build-time RAG | ✅ Yes | `Dockerfile`, `scripts/build_rag.py` |
 | Docker Compose local dev | ✅ Yes | `docker-compose.yml` |
 | Production deployment (Render) | ✅ Yes | https://ai-research-agent-sj1r.onrender.com/ |
-| 151 offline unit tests | ✅ Yes | `tests/` package |
+| 157 offline unit tests | ✅ Yes | `tests/` package |
 | LangChain integration adapter | ✅ Yes | `langchain_integration.py` |
 | Evaluation framework | ✅ Yes | `evaluation/` (live only, not in unittest suite) |
 | Semantic claim verification | ❌ No | Future work |
@@ -789,7 +796,7 @@ These limitations are honestly documented and are specific to the V1.0 implement
 
 **4. No domain authority filtering.** All DuckDuckGo results are treated with equal weight regardless of source domain. A result from a personal blog carries the same weight as a result from a peer-reviewed publication.
 
-**5. Synchronous execution.** The HTTP handler blocks for the entire duration of the research loop. Complex multi-step research queries may take 30–120 seconds. There is no streaming, no progress updates, and the request may time out on slow networks or under provider rate limits.
+**5. Synchronous execution.** The HTTP handler blocks for the entire duration of the research loop. Complex multi-step research queries may take 30–120 seconds. There is no streaming; the UI shows elapsed time with time-based status text, not real progress from the server, and the request may time out on slow networks or under provider rate limits.
 
 **6. Provider rate limits.** The agent loop makes multiple LLM calls per query (planning hint, 1–5 agent iterations, reflection, synthesis, grounding gate). On free-tier Gemini or Groq accounts, extended research queries can hit rate limits (429). The tenacity retry logic handles transient rate limits in the grounding gate, but the main agent loop does not retry on 429.
 
@@ -819,7 +826,7 @@ The following features distinguish this system from a standard "call OpenAI API,
 
 **Provider abstraction with error classification**: Three LLM providers share a common Protocol. Errors are classified as retryable or fatal, enabling principled fallback and retry without duplicating error-handling logic.
 
-**151 offline unit tests**: The core algorithms (routing, grounding, chunking, citation validation, conflict detection) are tested deterministically without live APIs. This means regressions in the correctness of grounding are caught before deployment.
+**157 offline unit tests**: The core algorithms (routing, grounding, chunking, citation validation, conflict detection) are tested deterministically without live APIs. This means regressions in the correctness of grounding are caught before deployment.
 
 ---
 
@@ -831,7 +838,7 @@ So the architecture has two parts. The first is an iterative research loop built
 
 The second part is the verification pipeline. After the agent produces an answer, I extract the factual claims from it, test each one for lexical support in the retrieved evidence, identify unsupported or conflicting claims, validate every citation tag against the actual retrieved source identifiers, and then use a secondary LLM call to rewrite just the sections that have grounding problems — while leaving the good sections alone.
 
-It's not perfect. The claim assessment uses token overlap, not semantic understanding, so it has false positives and false negatives. But it's deterministic, testable, and bounded — I wrote 151 tests for it. It's deployed on Render as a Docker container that bakes the RAG knowledge base in at build time, so there's no ingestion latency on cold start. The production URL is up and working."
+It's not perfect. The claim assessment uses token overlap, not semantic understanding, so it has false positives and false negatives. But it's deterministic, testable, and bounded, and the project has 157 automated tests. It's deployed on Render as a Docker container that bakes the RAG knowledge base in at build time, so there's no ingestion latency on cold start. The production URL is up and working."
 
 ---
 
@@ -851,7 +858,7 @@ It's not perfect. The claim assessment uses token overlap, not semantic understa
 
 **Deployment**: The Docker image runs `python scripts/build_rag.py` at build time. This loads `.txt` docs, chunks them at 500 chars with 100-char overlap using a sliding window, embeds with `all-MiniLM-L6-v2` locally on CPU, and persists to ChromaDB. At runtime, the collection is already populated — no cold-start initialisation. The image is deployed to Render. Sessions are in-memory only; the frontend handles the stale-session case with a one-shot 404 retry.
 
-**Testing**: 151 unit tests, all offline, using `unittest.mock` to patch provider and store calls. Key coverage: graph routing under all error conditions, claim cap and priority ranking, overlap thresholds, chunker strict-length guarantees (the Groq 413 regression test), citation format validation, conflict detection."
+**Testing**: 157 unit tests, all offline, using `unittest.mock` to patch provider and store calls. Key coverage: graph routing under all error conditions, claim cap and priority ranking, overlap thresholds, chunker strict-length guarantees (the Groq 413 regression test), citation format validation, conflict detection."
 
 ---
 

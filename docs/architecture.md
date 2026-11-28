@@ -60,19 +60,22 @@ FastAPI serves both the REST API and the static frontend files. All routes are d
 
 The entire agent workflow is a `StateGraph` from LangGraph. Nodes are plain Python functions; edges are conditional on `next_action` values in the graph state.
 
-**Graph nodes and their responsibilities:**
+**Graph nodes and their responsibilities (10 nodes):**
 
 | Node | Function | Responsibility |
 |---|---|---|
 | `validate` | `graph.py:validate` | Sanitise input, attach session, classify simple/complex |
 | `plan_research` | `graph.py:plan_research` | Generate `ResearchPlan`, inject guidance into context |
+| `forced_research` | `graph.py:forced_research` | Graph-chosen search so factual answers have evidence (`FORCE_RESEARCH`) |
 | `fast_llm_path` | `graph.py:fast_llm_path` | Direct LLM call for simple queries, skips tool loop |
 | `agent_decide` | `graph.py:agent_decide` | LLM step — returns tool call or text answer |
 | `execute_tools` | `graph.py:execute_tools` | Dispatch tool call to `TOOL_REGISTRY` |
 | `collect_evidence` | `graph.py:collect_evidence` | Parse tool results into `EvidenceItem` list |
 | `reflection` | `graph.py:reflection` | Call `evaluate_evidence()`, route on sufficiency |
 | `force_synthesis` | `graph.py:force_synthesis` | Direct LLM synthesis when reflection limit is reached |
-| `quality_check` | `graph.py:quality_check` | Claims, grounding, citations, grounding gate |
+| `quality_check` | `graph.py:quality_check` | Claims, grounding, citations, grounding gate, re-check, verification summary |
+
+Routing: 9 `add_conditional_edges` calls (21 conditional branches) plus 2 fixed edges (`START → validate`, `forced_research → agent_decide`).
 
 **Key graph state fields (`GraphState` TypedDict):**
 

@@ -26,6 +26,10 @@ class AgentState:
     pending_tool_calls: list = field(default_factory=list)
     research_plan: Any = None
     research_quality: Any = None
+    # Grounding score of the first draft (before the self-revision), and the
+    # user-facing verification summary built by quality_check.
+    first_draft_score: float | None = None
+    verification: dict | None = None
     trace: list[TraceEvent] = field(default_factory=list)
 
     def add_trace(self, event_type: str, details: dict = None):

@@ -17,7 +17,7 @@ Groq TPM limit: 8,000 tokens
 
 **Root cause**: `_chunk_text()` in `quality.py` split the answer only on `\n\n` (double newlines). LLM-generated research answers commonly use single newlines for formatting within a paragraph. A 10 000-character section formatted with only `\n` separators was not split at all and was passed as a single grounding prompt, exceeding Groq''s 8 000-token per-message limit.
 
-**Fix**: `quality.py:_chunk_text()` was rewritten with a three-level recursive fallback:
+**Fix** (commit `912444e`; the code below is the version from that commit): `quality.py:_chunk_text()` was rewritten with a three-level recursive fallback:
 1. Split on `\n\n` (paragraph boundaries).
 2. If a paragraph exceeds `max_length`, split further on `\n` (line boundaries).
 3. If an individual line still exceeds `max_length`, hard-split by character count.
@@ -50,7 +50,9 @@ The delimiter length is included in the chunk size check (`len(chunks[-1]) + len
 
 **Commit**: `912444e perf: harden grounding chunk limits`
 
-**Verification**: `test_quality.py:test_19_chunk_text_robustness` asserts that chunks from single-newline text and from 2000-character lines are all strictly `<= 1500` characters.
+**Later change** (`8c16022`, Nov 2026): the logic now lives in `_chunk_text_with_separators()`, which also records the separator before each chunk. Re-joining rewritten chunks with `\n\n` had split long tables in two; chunks are now re-joined exactly as they were split. `_chunk_text()` still returns the same chunks.
+
+**Verification**: `tests/test_quality.py:test_19_chunk_text_robustness` asserts that chunks from single-newline text and from 2000-character lines are all strictly `<= 1500` characters.
 
 ---
 
@@ -64,7 +66,7 @@ WARNING: api.routes - Session ID <uuid> not found.
 
 **Root cause**: Sessions are stored in a plain Python `dict` in `api/routes.py` — process memory only. When Render restarts the container (e.g., after a new deploy), the session registry is cleared. The browser''s `localStorage` retains the session UUID from the previous deployment, and the next chat submission sends a stale ID that no longer exists.
 
-**Fix**: `frontend/app.js` was updated with a one-time 404 retry. The exact behavior (lines 378–407) is:
+**Fix**: `frontend/app.js` was updated with a one-time 404 retry. The behavior (originally lines 378–407 in commit `01305b3`; since the Nov 2026 UI rework it lives in `submitMessage()`, with the same logic) is:
 
 1. **Detect 404**: The 404 branch is entered only when `res.status === 404` **and** a `session_id` was included in the payload — meaning the stale session is confirmed as the cause.
 2. **Clear `currentSessionId`**: The in-memory `currentSessionId` variable is set to `null`.
@@ -74,7 +76,7 @@ WARNING: api.routes - Session ID <uuid> not found.
 6. **On retry failure**: A generic error banner is shown. No further automatic retry is attempted.
 
 ```javascript
-// app.js lines 378–407 (exact behavior)
+// app.js as of commit 01305b3 (the current submitMessage() keeps this logic)
 } else if (res.status === 404 && payload.session_id) {
     currentSessionId = null;
     const staleConv = conversations.find(c => c.id === currentConversationId);
@@ -105,6 +107,8 @@ WARNING: api.routes - Session ID <uuid> not found.
 ```
 
 **Commit**: `01305b3 fix: recover stale chat sessions`
+
+**Test coverage**: none. The retry is frontend-only and the repository has no frontend tests. The user is not told that earlier conversation context was lost.
 
 ---
 
@@ -166,6 +170,8 @@ Strict citation requirements, grounding logic, conflict detection, and evidence-
 
 **Commit**: `557ab50 refine: reduce unnecessary research hedging`
 
+**Test coverage**: none. This was a prompt-only change; no automated test checks the wording of generated answers.
+
 ---
 
 ## Common Operational Issues
@@ -175,7 +181,7 @@ Strict citation requirements, grounding logic, conflict detection, and evidence-
 The selected LLM provider does not have an API key set in the environment. Check:
 ```bash
 curl http://localhost:8000/ready
-# {"detail": "Gemini provider selected but no GEMINI_API_KEY found."}
+# {"detail": "gemini provider selected but no GEMINI_API_KEY found."}
 ```
 
 Set the correct API key or change `LLM_PROVIDER` in your `.env`.
@@ -193,7 +199,7 @@ Provider rate limits have been hit. This is common on free tiers during extended
 
 ### ChromaDB collection is empty after deployment
 
-If `docs/` contained no `.txt` files when the Docker image was built, the RAG knowledge base is empty. The agent will use web search only. To populate the knowledge base, add `.txt` documents to `docs/` and rebuild the Docker image.
+This should not happen with the provided `Dockerfile`: `scripts/build_rag.py` exits with an error when the vector store has 0 documents, so the image build fails instead of shipping an empty knowledge base. If you build differently and the collection is empty, local-knowledge searches return "local vector database is empty" and the agent falls back to web search. To populate the knowledge base, add `.txt` documents to `docs/` and rebuild the Docker image.
 
 ### HuggingFace model fails to download during build
 

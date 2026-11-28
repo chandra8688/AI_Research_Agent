@@ -269,8 +269,17 @@ def _is_claim_relevant(claim: str, chunk: str) -> bool:
     overlap = len(c_tokens.intersection(ch_tokens)) / len(c_tokens)
     return overlap >= 0.3
 
-def apply_grounding_gate(answer: str, report: ResearchQualityReport, evidence: list[EvidenceItem] = None) -> str:
+def apply_grounding_gate(answer: str, report: ResearchQualityReport, evidence: list[EvidenceItem] = None,
+                         stats: dict | None = None) -> str:
+    """Rewrites only the chunks that contain flagged claims.
+
+    If `stats` is given it is filled with counts for the verification summary:
+    sections_total, sections_flagged (needed a rewrite) and sections_rewritten
+    (the rewrite actually succeeded).
+    """
     from config import settings
+    if stats is not None:
+        stats.update({"sections_total": 0, "sections_flagged": 0, "sections_rewritten": 0})
     if report.overall_grounding_score >= settings.grounding_threshold and not report.unsupported_claims and not report.conflicts_detected:
         return answer
         
@@ -279,6 +288,8 @@ def apply_grounding_gate(answer: str, report: ResearchQualityReport, evidence: l
     provider = get_provider(provider_name)
     
     chunks = _chunk_text_with_separators(answer, max_length=1500)
+    if stats is not None:
+        stats["sections_total"] = len(chunks)
     rewritten_chunks = []  # (separator, text) pairs
     from providers.errors import RetryableProviderError
     from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
@@ -300,7 +311,9 @@ def apply_grounding_gate(answer: str, report: ResearchQualityReport, evidence: l
         if not chunk_unsupported and not chunk_conflicts:
             rewritten_chunks.append((separator, chunk))
             continue
-            
+        if stats is not None:
+            stats["sections_flagged"] += 1
+
         if len(chunk_unsupported) > 3:
             unsupported_str = "\n".join(f"- {c}" for c in chunk_unsupported[:3])
             unsupported_str += f"\n- ... and {len(chunk_unsupported) - 3} more unsupported claims."
@@ -339,6 +352,8 @@ def apply_grounding_gate(answer: str, report: ResearchQualityReport, evidence: l
             rewritten = _generate_with_retry(prompt)
             if rewritten and isinstance(rewritten, str) and rewritten.strip():
                 rewritten_chunks.append((separator, rewritten.strip()))
+                if stats is not None:
+                    stats["sections_rewritten"] += 1
             else:
                 rewritten_chunks.append((separator, chunk))
         except Exception as e:

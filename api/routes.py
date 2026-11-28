@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
 from pydantic import ValidationError
 import logging
+import time
 
 from config import settings
 from api.models import ChatRequest, ChatResponse, HealthResponse, DeleteSessionResponse, ReadyResponse, ConfigResponse
@@ -93,8 +94,19 @@ def chat_endpoint(request: ChatRequest):
 
     try:
         # Note: execute_agent returns (final_answer, state)
+        started = time.perf_counter()
         final_answer, state = execute_agent(message, session=session)
-        
+        duration_ms = int((time.perf_counter() - started) * 1000)
+        verification = getattr(state, "verification", None)
+        if not isinstance(verification, dict):
+            verification = {}
+        logger.info(
+            "chat completed in %d ms | verification=%s | claims=%s flagged=%s rewritten=%s | iterations=%d tool_calls=%d",
+            duration_ms, verification.get("status"), verification.get("claims_checked"),
+            verification.get("claims_flagged"), verification.get("sections_rewritten"),
+            state.iteration, len(state.tool_calls),
+        )
+
         sources = _collect_sources(state)
 
         # Extract trace
@@ -111,6 +123,8 @@ def chat_endpoint(request: ChatRequest):
             answer=final_answer,
             iterations=state.iteration,
             tool_calls=len(state.tool_calls),
+            duration_ms=duration_ms,
+            verification=verification or None,
             sources=sources if sources else None,
             trace=trace_list
         )
