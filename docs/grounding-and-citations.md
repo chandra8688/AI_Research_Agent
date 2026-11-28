@@ -217,8 +217,8 @@ Every answer carries a one-line **verification summary** directly under it (not 
 
 | Status | Summary shown | When |
 |---|---|---|
-| Verified against sources | "N claims checked, all supported · N citations matched to sources · 12.3 s" | Every claim supported, no conflicts, all citations valid |
-| Partly verified | "N claims checked, X supported · Y couldn't be matched to the sources · Z sections rewritten to remove or soften them · support score A% → B% after rewrite" | The grounding gate rewrote at least one section |
+| Matched to sources | "N claims checked, all supported · N citations matched to sources · 12.3 s" | Every claim supported, no conflicts, all citations valid |
+| Partly verified | "N claims checked, X supported · Y couldn't be matched to the sources · Z sections rewritten to remove or soften them · keyword match score A% → B% after rewrite" | The grounding gate rewrote at least one section |
 | Check with care | Same counts, with invalid citations | Issues remain that were not rewritten |
 | Not verified | "Quick reply from the model's own knowledge" or "No usable sources were found…" | Fast path, or nothing retrieved |
 

@@ -536,7 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const checked = plural(v.claims_checked, 'claim');
             if (v.status === 'verified') {
                 tone = 'verified';
-                title = 'Verified against sources';
+                title = 'Matched to sources';
                 parts.push(`${checked} checked, all supported`);
             } else {
                 tone = 'warning';
@@ -553,8 +553,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const before = percent(v.score_before_rewrite);
             const after = percent(v.score_after_rewrite);
-            if (before && after) parts.push(`support score ${before} → ${after} after rewrite`);
-            else if (before) parts.push(`support score ${before}`);
+            if (before && after) parts.push(`keyword match score ${before} → ${after} after rewrite`);
+            else if (before) parts.push(`keyword match score ${before}`);
         }
         if (time) parts.push(time);
         return { tone, title, detail: parts.join(' · ') };

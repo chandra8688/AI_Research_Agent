@@ -164,7 +164,7 @@ Submit a research query and receive a grounded answer.
 | `score_before_rewrite` | Grounding score of the final draft, before the grounding gate |
 | `score_after_rewrite` | Grounding score of the rewritten answer (`null` if nothing was rewritten) |
 
-The score is the fraction of claims whose meaningful words overlap the evidence by at least 35%. It is a keyword measure, not a check of meaning.
+The score is the fraction of claims whose meaningful words overlap the evidence by at least 35%. It is a keyword measure, not a check of meaning, so the UI labels `verified` as **"Matched to sources"** and the score as **"keyword match score"** rather than implying the answer is proven correct.
 
 **Error responses:**
 
