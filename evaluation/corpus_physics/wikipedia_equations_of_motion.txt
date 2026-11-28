@@ -1,0 +1,79 @@
+Source: Wikipedia, "Equations of motion" (revision 1386956605, 2026-11-21T18:13:41Z). https://en.wikipedia.org/w/index.php?oldid=1386956605
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Excerpt: lead section and sections: Kinematic equations for one particle. LaTeX wrappers removed; text otherwise unchanged.
+
+In physics, equations of motion are equations that describe the behavior of a physical system in terms of its motion as a function of time. More specifically, the equations of motion describe the behavior of a physical system as a set of mathematical functions in terms of dynamic variables. These variables are usually spatial coordinates and time, but may include momentum components. The most general choice are generalized coordinates which can be any convenient variables characteristic of the physical system. The functions are defined in a Euclidean space in classical mechanics, but are replaced by curved spaces in relativity. If the dynamics of a system is known, the equations are the solutions for the differential equations describing the motion of the dynamics.
+
+== Kinematic equations for one particle ==
+=== Kinematic quantities ===
+
+From the instantaneous position r = r(t), instantaneous meaning at an instant value of time t, the instantaneous velocity v = v(t) and acceleration a = a(t) have the general, coordinate-independent definitions;
+𝐯=d𝐫dt,𝐚=d𝐯dt=d2𝐫dt2
+Notice that velocity always points in the direction of motion, in other words for a curved path it is the tangent vector. Loosely speaking, first order derivatives are related to tangents of curves. For motion with constant speed, the acceleration is directed towards the center of curvature of the path. Again, loosely speaking, second order derivatives are related to curvature.
+The rotational analogues are the "angular vector" (angle the particle rotates about some axis) θ = θ(t), angular velocity ω = ω(t), and angular acceleration α = α(t):
+
+𝜽=θ𝐧̂,𝝎=d𝜽dt,𝜶=d𝝎dt,
+
+where n̂ is a unit vector in the direction of the axis of rotation, and θ is the angle the object turns through about the axis.
+The following relation holds for a point-like particle, orbiting about some axis with angular velocity ω:
+
+𝐯=𝝎×𝐫
+
+where r is the position vector of the particle (radial from the rotation axis) and v the tangential velocity of the particle. For a rotating continuum rigid body, these relations hold for each point in the rigid body.
+
+=== Uniform acceleration ===
+The differential equation of motion for a particle of constant or uniform acceleration in a straight line is simple: the acceleration is constant, so the second derivative of the position of the object is constant. The results of this case are summarized below.
+
+==== Constant translational acceleration in a straight line ====
+These equations apply to a particle moving linearly, in three dimensions in a straight line with constant acceleration. Since the position, velocity, and acceleration are collinear (parallel, and lie on the same line) – only the magnitudes of these vectors are necessary, and because the motion is along a straight line, the problem effectively reduces from three dimensions to one.
+v=v0+at[1]r=r0+v0t+12at2[2]r=r0+12(v+v0)t[3]v2=v02+2a(r−r0)[4]r=r0+vt−12at2[5]
+where:
+
+r0 is the particle's initial position
+r is the particle's final position
+v0 is the particle's initial velocity
+v is the particle's final velocity
+a is the particle's acceleration
+t is the time interval
+
+Here a is constant acceleration, or in the case of bodies moving under the influence of gravity, the standard gravity g is used. Note that each of the equations contains four of the five variables, so in this situation it is sufficient to know three out of the five variables to calculate the remaining two.
+In some programs, such as the IGCSE Physics and IB DP Physics programs (international programs but especially popular in the UK and Europe), the same formulae would be written with a different set of preferred variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equations, where "SUVAT" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time. In these variables, the equations of motion would be written
+v=u+at[1]s=ut+12at2[2]s=12(u+v)t[3]v2=u2+2as[4]s=vt−12at2[5]
+
+==== Constant linear acceleration in any direction ====
+
+The initial position, initial velocity, and acceleration vectors need not be collinear, and the equations of motion take an almost identical form. The only difference is that the square magnitudes of the velocities require the dot product. The derivations are essentially the same as in the collinear case,
+𝐯=𝐚t+𝐯0[1]𝐫=𝐫0+𝐯0t+12𝐚t2[2]𝐫=𝐫0+12(𝐯+𝐯0)t[3]𝐯2=𝐯02+2𝐚⋅(𝐫−𝐫0)[4]𝐫=𝐫0+𝐯t−12𝐚t2[5]
+although the Torricelli equation [4] can be derived using the distributive property of the dot product as follows:
+v2=𝐯⋅𝐯=(𝐯0+𝐚t)⋅(𝐯0+𝐚t)=v02+2t(𝐚⋅𝐯0)+a2t2
+(2𝐚)⋅(𝐫−𝐫0)=(2𝐚)⋅(𝐯0t+12𝐚t2)=2t(𝐚⋅𝐯0)+a2t2=v2−v02
+∴v2=v02+2(𝐚⋅(𝐫−𝐫0))
+
+==== Applications ====
+Elementary and frequent examples in kinematics involve projectiles, for example a ball thrown upwards into the air. Given initial velocity u, one can calculate how high the ball will travel before it begins to fall. The acceleration is local acceleration of gravity g. While these quantities appear to be scalars, the direction of displacement, speed and acceleration is important. They could in fact be considered as unidirectional vectors. Choosing s to measure up from the ground, the acceleration a must be in fact −g, since the force of gravity acts downwards and therefore also the acceleration on the ball due to it.
+At the highest point, the ball will be at rest: therefore v = 0. Using equation [4] in the set above, we have:
+s=v2−u2−2g.
+Substituting and cancelling minus signs gives:
+s=u22g.
+
+==== Constant circular acceleration ====
+The analogues of the above equations can be written for rotation. Again these axial vectors must all be parallel to the axis of rotation, so only the magnitudes of the vectors are necessary,
+ω=ω0+αtθ=θ0+ω0t+12αt2θ=θ0+12(ω0+ω)tω2=ω02+2α(θ−θ0)θ=θ0+ωt−12αt2
+where α is the constant angular acceleration, ω is the angular velocity, ω0 is the initial angular velocity, θ is the angle turned through (angular displacement), θ0 is the initial angle, and t is the time taken to rotate from the initial state to the final state.
+
+=== General planar motion ===
+
+These are the kinematic equations for a particle traversing a path in a plane, described by position r = r(t). They are simply the time derivatives of the position vector in plane polar coordinates using the definitions of physical quantities above for angular velocity ω and angular acceleration α. These are instantaneous quantities which change with time.
+The position of the particle is
+𝐫=𝐫(r(t),θ(t))=r𝐞̂r
+where êr and êθ are the polar unit vectors. Differentiating with respect to time gives the velocity
+𝐯=𝐞̂rdrdt+rω𝐞̂θ
+with radial component ⁠dr/dt⁠ and an additional component rω due to the rotation. Differentiating with respect to time again obtains the acceleration 
+𝐚=(d2rdt2−rω2)𝐞̂r+(rα+2ωdrdt)𝐞̂θ
+which breaks into the radial acceleration ⁠d2r/dt2⁠, centripetal acceleration –rω2, Coriolis acceleration 2ω⁠dr/dt⁠, and angular acceleration rα.
+Special cases of motion described by these equations are summarized qualitatively in the table below. Two have already been discussed above, in the cases that either the radial components or the angular components are zero, and the non-zero component of motion describes uniform acceleration.
+
+=== General 3D motions ===
+
+In 3D space, the equations in spherical coordinates (r, θ, φ) with corresponding unit vectors êr, êθ and êφ, the position, velocity, and acceleration generalize respectively to
+𝐫=𝐫(t)=r𝐞̂r𝐯=v𝐞̂r+rdθdt𝐞̂θ+rdφdtsin⁡θ𝐞̂φ𝐚=(a−r(dθdt)2−r(dφdt)2sin2θ)𝐞̂r+(rd2θdt2+2vdθdt−r(dφdt)2sin⁡θcos⁡θ)𝐞̂θ+(rd2φdt2sin⁡θ+2vdφdtsin⁡θ+2rdθdtdφdtcos⁡θ)𝐞̂φ
+In the case of a constant φ this reduces to the planar equations above.
