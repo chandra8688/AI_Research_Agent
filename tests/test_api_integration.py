@@ -40,15 +40,28 @@ class TestApiIntegration(unittest.TestCase):
             TraceEvent(timestamp=1, event_type="tool_call", iteration=1, details={"tool_name": "search_local_knowledge"})
         ]
         
+        mock_state.verification = {
+            "status": "rewritten", "reason": None, "claims_checked": 4, "claims_supported": 3,
+            "claims_flagged": 1, "conflicts": 0, "citations_found": 2, "invalid_citations": 0,
+            "revision_requested": True, "sections_rewritten": 1,
+            "score_first_draft": 0.5, "score_before_rewrite": 0.75, "score_after_rewrite": 1.0,
+        }
         mock_execute.return_value = ("RAG is Retrieval-Augmented Generation.", mock_state)
-        
+
         response = client.post("/chat", json={"message": "What is RAG?"})
         self.assertEqual(response.status_code, 200)
-        
+
         data = response.json()
         self.assertEqual(data["answer"], "RAG is Retrieval-Augmented Generation.")
         self.assertIsNotNone(data["session_id"])
-        
+
+        # Verification summary and timing are exposed at the top level
+        self.assertEqual(data["verification"]["status"], "rewritten")
+        self.assertEqual(data["verification"]["claims_flagged"], 1)
+        self.assertEqual(data["verification"]["score_after_rewrite"], 1.0)
+        self.assertIsInstance(data["duration_ms"], int)
+        self.assertGreaterEqual(data["duration_ms"], 0)
+
         # Verify sources parsed correctly
         self.assertIsNotNone(data["sources"])
         self.assertEqual(len(data["sources"]), 2)  # duplicate local chunk removed

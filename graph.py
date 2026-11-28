@@ -528,6 +528,8 @@ def quality_check(state: GraphState):
         # content. Record that the answer is unverified instead.
         if not state.get("is_simple", False):
             agent_state.add_trace("grounding_skipped", {"reason": "No evidence was retrieved; answer is from model knowledge."})
+        agent_state.verification = _unverified_summary(
+            "simple_question" if state.get("is_simple", False) else "no_evidence")
         agent_state.final_answer = final_text
         agent_state.add_trace("final_answer")
         agent_state.add_trace("graph_end")
@@ -554,6 +556,9 @@ def quality_check(state: GraphState):
         "grounding_score": quality_report.overall_grounding_score,
         "conflicts_detected": quality_report.conflicts_detected
     })
+
+    if agent_state.first_draft_score is None:
+        agent_state.first_draft_score = quality_report.overall_grounding_score
 
     invalid_citations = validate_citations(final_text, agent_state.multi_source_evidence)
     citations_found = len(re.findall(r'\[(?:LOCAL|WEB):\s*(.*?)\]', final_text))
@@ -582,6 +587,8 @@ def quality_check(state: GraphState):
 
         return {"agent_state": agent_state, "next_action": "agent_decide"}
 
+    gate_stats = {"sections_total": 0, "sections_flagged": 0, "sections_rewritten": 0}
+    score_after_rewrite = None
     if quality_report.overall_grounding_score < settings.grounding_threshold or quality_report.unsupported_claims or quality_report.conflicts_detected:
         from quality import apply_grounding_gate
         agent_state.add_trace("grounding_gate_triggered", {
@@ -589,8 +596,22 @@ def quality_check(state: GraphState):
             "unsupported": len(quality_report.unsupported_claims)
         })
         logger.debug("Pre-gate answer:\n%s", final_text)
-        final_text = apply_grounding_gate(final_text, quality_report, agent_state.multi_source_evidence)
+        final_text = apply_grounding_gate(final_text, quality_report, agent_state.multi_source_evidence, stats=gate_stats)
         logger.debug("Post-gate answer:\n%s", final_text)
+        if gate_stats.get("sections_rewritten"):
+            # Re-check the rewritten answer so the reported score describes what the
+            # user actually sees, not the draft that was rewritten.
+            after = assess_claims(extract_claims(final_text), agent_state.multi_source_evidence)
+            score_after_rewrite = after.overall_grounding_score
+            agent_state.add_trace("grounding_recheck", {
+                "claim_count": len(after.assessments),
+                "unsupported_claims": len(after.unsupported_claims),
+                "grounding_score": score_after_rewrite,
+            })
+
+    agent_state.verification = _build_verification(
+        quality_report, citations_found, invalid_citations, agent_state, gate_stats, score_after_rewrite)
+    agent_state.add_trace("verification_summary", dict(agent_state.verification))
 
     agent_state.final_answer = final_text
     agent_state.add_trace("final_answer")
@@ -598,6 +619,62 @@ def quality_check(state: GraphState):
 
     session.memory.add_assistant_message(final_text)
     return {"agent_state": agent_state, "next_action": "end"}
+
+
+def _unverified_summary(reason: str) -> dict:
+    """Verification summary for answers that were not checked against evidence."""
+    return {
+        "status": "unverified",
+        "reason": reason,  # "simple_question" | "no_evidence"
+        "claims_checked": 0,
+        "claims_supported": 0,
+        "claims_flagged": 0,
+        "conflicts": 0,
+        "citations_found": 0,
+        "invalid_citations": 0,
+        "revision_requested": False,
+        "sections_rewritten": 0,
+        "score_first_draft": None,
+        "score_before_rewrite": None,
+        "score_after_rewrite": None,
+    }
+
+
+def _build_verification(report, citations_found: int, invalid_citations: list, agent_state,
+                        gate_stats: dict, score_after_rewrite: float | None) -> dict:
+    """User-facing summary of what the checks found in the final draft.
+
+    status:
+      verified  — every claim supported, no conflicts, all citations valid
+      rewritten — issues were found and at least one section was rewritten
+      flagged   — issues remain that were not rewritten (e.g. invalid citations only,
+                  or the rewrite call failed)
+    """
+    claims_checked = len(report.assessments)
+    flagged = len(report.unsupported_claims)
+    clean = (not flagged and not report.conflicts_detected and not invalid_citations
+             and report.overall_grounding_score >= settings.grounding_threshold)
+    if clean:
+        status = "verified"
+    elif gate_stats.get("sections_rewritten"):
+        status = "rewritten"
+    else:
+        status = "flagged"
+    return {
+        "status": status,
+        "reason": None,
+        "claims_checked": claims_checked,
+        "claims_supported": claims_checked - flagged,
+        "claims_flagged": flagged,
+        "conflicts": len(report.conflicts_detected),
+        "citations_found": citations_found,
+        "invalid_citations": len(invalid_citations),
+        "revision_requested": agent_state.refinement_attempted,
+        "sections_rewritten": gate_stats.get("sections_rewritten", 0),
+        "score_first_draft": agent_state.first_draft_score,
+        "score_before_rewrite": report.overall_grounding_score,
+        "score_after_rewrite": score_after_rewrite,
+    }
 
 
 def _route_next(state: GraphState):

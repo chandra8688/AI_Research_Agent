@@ -29,7 +29,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="AI Research Agent API",
     description="HTTP API layer for the AI Research Agent",
-    version="1.1.0",
+    version="1.3.0",
     lifespan=lifespan,
 )
 

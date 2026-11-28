@@ -282,6 +282,106 @@ class TestForcedResearch(unittest.TestCase):
         search.assert_not_called()
 
 
+SUPPORTED = "RAG is evolving quickly according to recent reports [WEB: RAG News (https://example.com/rag)]."
+INVENTED = "RAG was invented by NASA engineers in 1998 for satellites [WEB: RAG News (https://example.com/rag)]."
+
+
+@patch("providers.get_provider")
+@patch("graph.evaluate_evidence")
+@patch("graph.TOOL_REGISTRY")
+class TestVerificationSummary(unittest.TestCase):
+    """The verification summary the UI shows must reflect what the checks found."""
+
+    def _run(self, mock_registry, mock_eval, mock_get_provider, drafts, rewrite=None, prompt="Explain RAG"):
+        provider = MagicMock()
+        mock_get_provider.return_value = provider
+        mock_eval.return_value = MagicMock(sufficient=True, reason="ok")
+        mock_registry.get.return_value = MagicMock(return_value=WEB_RESULT)
+        provider.generate_agent_step.side_effect = [
+            AgentResponse(text=None, function_calls=[_tool_call("search_web", "rag")], model_message={"role": "model"}),
+            *[AgentResponse(text=d, function_calls=[], model_message={"role": "model"}) for d in drafts],
+        ]
+        if rewrite is not None:
+            provider.generate.return_value = rewrite
+        return execute_agent_graph(prompt)
+
+    def test_fully_supported_answer_is_verified(self, mock_registry, mock_eval, mock_get_provider):
+        _, state = self._run(mock_registry, mock_eval, mock_get_provider, [SUPPORTED])
+        v = state.verification
+        self.assertEqual(v["status"], "verified")
+        self.assertEqual(v["claims_checked"], 1)
+        self.assertEqual(v["claims_supported"], 1)
+        self.assertEqual(v["claims_flagged"], 0)
+        self.assertEqual(v["citations_found"], 1)
+        self.assertEqual(v["invalid_citations"], 0)
+        self.assertFalse(v["revision_requested"])
+        self.assertEqual(v["sections_rewritten"], 0)
+        self.assertIsNone(v["score_after_rewrite"])
+
+    def test_rewritten_answer_is_rechecked(self, mock_registry, mock_eval, mock_get_provider):
+        """Previously the score shown described the draft BEFORE the rewrite and the
+        rewritten text was never re-checked."""
+        draft = SUPPORTED + "\n\n" + INVENTED
+        answer, state = self._run(mock_registry, mock_eval, mock_get_provider, [draft, draft], rewrite=SUPPORTED)
+        v = state.verification
+        self.assertEqual(answer, SUPPORTED)
+        self.assertEqual(v["status"], "rewritten")
+        self.assertTrue(v["revision_requested"])
+        self.assertEqual(v["claims_checked"], 2)
+        self.assertEqual(v["claims_flagged"], 1)
+        self.assertEqual(v["sections_rewritten"], 1)
+        self.assertAlmostEqual(v["score_first_draft"], 0.5)
+        self.assertAlmostEqual(v["score_before_rewrite"], 0.5)
+        self.assertAlmostEqual(v["score_after_rewrite"], 1.0)
+        self.assertIn("grounding_recheck", [t.event_type for t in state.trace])
+
+    def test_invalid_citation_without_rewrite_is_flagged(self, mock_registry, mock_eval, mock_get_provider):
+        bad = "RAG is evolving quickly according to recent reports [WEB: Fake Source (https://fake.example)]."
+        _, state = self._run(mock_registry, mock_eval, mock_get_provider, [bad, bad])
+        v = state.verification
+        self.assertEqual(v["status"], "flagged")
+        self.assertEqual(v["invalid_citations"], 1)
+        self.assertEqual(v["claims_flagged"], 0)
+        self.assertEqual(v["sections_rewritten"], 0)
+
+    @patch("planning.is_simple_query", return_value=True)
+    def test_fast_path_is_unverified(self, _simple, mock_registry, mock_eval, mock_get_provider):
+        provider = MagicMock()
+        mock_get_provider.return_value = provider
+        provider.generate.return_value = "Hello!"
+        _, state = execute_agent_graph("Hii !")
+        self.assertEqual(state.verification["status"], "unverified")
+        self.assertEqual(state.verification["reason"], "simple_question")
+
+
+class TestGroundingGateStats(unittest.TestCase):
+
+    @patch("providers.get_provider")
+    def test_gate_reports_flagged_and_rewritten_sections(self, mock_get_provider):
+        from quality import apply_grounding_gate, ResearchQualityReport
+        mock_get_provider.return_value.generate.return_value = "Rewritten section."
+        answer = "Clean paragraph about bananas and fruit.\n\nThe moon is made of green cheese entirely."
+        report = ResearchQualityReport(assessments=[], overall_grounding_score=0.5,
+                                       unsupported_claims=["The moon is made of green cheese entirely"],
+                                       conflicts_detected=[])
+        stats = {}
+        # max_length forces one chunk per paragraph
+        with patch("quality._chunk_text_with_separators",
+                   return_value=[("", "Clean paragraph about bananas and fruit."),
+                                 ("\n\n", "The moon is made of green cheese entirely.")]):
+            result = apply_grounding_gate(answer, report, stats=stats)
+        self.assertEqual(stats, {"sections_total": 2, "sections_flagged": 1, "sections_rewritten": 1})
+        self.assertEqual(result, "Clean paragraph about bananas and fruit.\n\nRewritten section.")
+
+    def test_gate_skipped_reports_zero(self):
+        from quality import apply_grounding_gate, ResearchQualityReport
+        report = ResearchQualityReport(assessments=[], overall_grounding_score=1.0,
+                                       unsupported_claims=[], conflicts_detected=[])
+        stats = {}
+        self.assertEqual(apply_grounding_gate("Fine.", report, stats=stats), "Fine.")
+        self.assertEqual(stats["sections_rewritten"], 0)
+
+
 class TestCitationNormalisation(unittest.TestCase):
 
     def test_fullwidth_citation_brackets_are_normalised(self):

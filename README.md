@@ -5,7 +5,7 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_Workflow-orange)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
 ![Render](https://img.shields.io/badge/Render-Deployed-000000?logo=render&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-151_Passing-success)
+![Tests](https://img.shields.io/badge/Tests-157_Passing-success)
 
 > **An autonomous research agent that gathers evidence from live web search and a local vector database, then checks every claim and citation in its answer against that evidence before returning it.**
 
@@ -31,6 +31,7 @@ LLMs write confident prose that mixes retrieved facts with things they "remember
 - Every factual claim is extracted and scored against the retrieved evidence.
 - Every `[WEB: …]` / `[LOCAL: …]` citation is checked against the sources that were actually retrieved.
 - Sections with unsupported or conflicting claims are rewritten; well-supported sections are left alone.
+- The user sees a one-line **verification summary** under every answer: how many claims were checked, how many were supported, what was rewritten, and how long it took.
 
 The pipeline avoids black-box RAG frameworks so that every decision is observable in the execution trace and covered by offline tests.
 
@@ -41,10 +42,11 @@ The pipeline avoids black-box RAG frameworks so that every decision is observabl
 ```text
 User question
    │
-   ├─ simple factual? ──► fast path (direct LLM answer)
+   ├─ greeting / simple? ──► fast path (direct LLM answer, labelled "not verified")
    │
    ▼
 Research plan (deterministic intent classification)
+   ├─ general question ──► one graph-chosen search first, so the answer can be verified
    ▼
 Agent loop (LangGraph) ── LLM chooses tools ──► web search · local RAG · calculator
    ▼
@@ -57,9 +59,9 @@ Answer synthesis with citations
 Quality check: claim extraction → claim/evidence overlap → conflict detection → citation validation
    │                          │ issues → one self-revision pass
    ▼
-Grounding gate: rewrite only the chunks with unsupported claims
+Grounding gate: rewrite only the chunks with unsupported claims, then re-check the result
    ▼
-Final answer + sources + execution trace
+Final answer + verification summary + sources + execution trace
 ```
 
 All loop limits (iterations, reflection attempts, revision passes) are enforced by the graph, not left to the model.
@@ -68,11 +70,12 @@ All loop limits (iterations, reflection attempts, revision passes) are enforced 
 
 ## Technical highlights
 
-- **[LangGraph orchestration](docs/architecture.md)** — a `StateGraph` with nine single-purpose nodes and conditional routing kept separate from node logic.
+- **[LangGraph orchestration](docs/architecture.md)** — a `StateGraph` with ten single-purpose nodes and conditional routing kept separate from node logic.
 - **[Dual-channel retrieval](docs/rag-pipeline.md)** — DuckDuckGo web search plus a ChromaDB vector store (`all-MiniLM-L6-v2` embeddings), with Pinecone fallback and optional Reciprocal Rank Fusion.
 - **[Reflection](docs/architecture.md)** — an LLM judge decides whether evidence is sufficient; the graph forces synthesis when the limit is reached.
 - **[Grounding & citation validation](docs/grounding-and-citations.md)** — deterministic claim/evidence scoring, numeric and negation conflict detection, citation verification, and a targeted LLM rewrite.
-- **[Provider abstraction](docs/architecture.md)** — Gemini, Groq and OpenRouter behind one protocol, with typed retryable/fatal errors and optional fallback.
+- **[Verification summary](docs/api.md)** — every `/chat` response includes a `verification` object (claims checked / supported / flagged, sections rewritten, grounding score before and after the rewrite) and `duration_ms`; the UI shows it as one line under the answer.
+- **[Provider abstraction](docs/architecture.md)** — Gemini, Groq and OpenRouter behind one protocol, with typed retryable/fatal errors. Optional fallback (off by default) currently covers the evidence-check step only.
 - **[Containerised deployment](docs/deployment.md)** — the knowledge base and embedding model are baked into the Docker image at build time.
 - **Web UI** — sanitised markdown answers with citation chips, clickable sources, a collapsible execution trace, chat history, and a mobile layout.
 
@@ -102,7 +105,7 @@ All loop limits (iterations, reflection attempts, revision passes) are enforced 
 | Backend | Python 3.12, FastAPI, Uvicorn, Pydantic Settings, Tenacity |
 | Frontend | Vanilla HTML/CSS/JS (no build step), marked + DOMPurify |
 | Deployment | Docker, Docker Compose, Render |
-| Testing | `unittest`, FastAPI `TestClient` — 151 offline tests |
+| Testing | `unittest`, FastAPI `TestClient` — 157 offline tests |
 
 ---
 
@@ -165,7 +168,7 @@ or `docker compose up --build` (reads keys from your shell environment). The con
 python -m unittest discover
 ```
 
-151 tests run offline in about 10 seconds: providers, vector stores and tools are mocked, so no API keys or network are needed. `tests/test_regressions.py` pins every bug fixed in the v1.1 audit.
+157 tests run offline (about 2–5 s of test time; the first run takes longer while PyTorch and ChromaDB load). Providers, vector stores and tools are mocked, so no API keys or network are needed. `tests/test_regressions.py` pins every bug fixed since the v1.1 audit.
 
 ---
 
