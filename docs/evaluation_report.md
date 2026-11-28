@@ -1,5 +1,7 @@
 # AI-240 Agent Evaluation Report
 
+> **Historical report.** These were five manual runs on 2026-08-11 against the v1.0 code (commit `e6228b0`), on Gemini and one OpenRouter free model. Timings are single runs on free tiers, not benchmarks. The pipeline has changed since (see `docs/project-writeup.md` §22.5), and the offline suite now has 157 tests (see `README.md`).
+
 ## 1. Architecture Tested
 - **Frontend** → **FastAPI** → **LangGraph** → **Planning** → **Tools** → **RAG/Web/Calculator** → **Evidence** → **Reflection** → **Quality** → **Final Answer**
 
@@ -52,4 +54,4 @@
 - **Transient Provider Error:** During OpenRouter testing, encountered an HTTP transport failure (`IncompleteRead(242 bytes read)`) requiring a simple retry.
 
 ## 11. Offline Regression Result
-- **105 / 105 tests passed.** Offline graph execution, tool routing, quality checks, fallback mechanisms, and reflection limit enforcement remain 100% robust.
+- **105 / 105 tests passed** (the full offline suite on 2026-08-11, commit `d1ad6f4`; it grew to 125 at the v1.0 freeze and 157 today). Offline graph execution, tool routing, quality checks, fallback mechanisms, and reflection limit enforcement remain 100% robust.

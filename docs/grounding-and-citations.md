@@ -74,7 +74,7 @@ A claim is marked `supported=True` if any evidence item meets the overlap thresh
 
 Two heuristics are applied:
 
-1. **Numerical contradiction**: If the claim contains numbers (`\d+(?:\.\d+)?%?`) and the evidence also contains numbers, but their sets are completely disjoint — **and** the claim and evidence share at least 2 meaningful tokens — a conflict is flagged.
+1. **Numerical contradiction**: If the claim contains numbers (`\d+(?:\.\d+)?%?`) and the evidence also contains numbers, but their sets are completely disjoint — **and** the claim and evidence share at least 2 meaningful tokens that make up **at least 50% of the claim's tokens** (so the evidence is about the same thing) — a conflict is flagged.
 
 2. **Negation mismatch**: If the claim contains a negation (`"does not"`, `"is not"`, `"cannot"`, `"will not"`) that is not present in the evidence (or vice versa), and at least 40% of the claim''s tokens overlap with the evidence, a conflict is flagged.
 
@@ -140,7 +140,7 @@ The grounding gate is invoked from `graph.py:quality_check` when any of the foll
 
 ### Chunking
 
-The answer is first split into chunks of at most **1 500 characters** by `_chunk_text()`.
+The answer is first split into chunks of at most **1 500 characters** by `_chunk_text_with_separators()` (`_chunk_text()` returns the same chunks without separators). Each chunk remembers the separator that preceded it, so after rewriting, chunks are re-joined exactly as they were split and a long table or list stays intact.
 
 The chunker applies a three-level split strategy to guarantee `len(chunk) <= max_length`:
 1. Split on `\n\n` (paragraph boundaries).
@@ -182,6 +182,14 @@ If the LLM call fails after all retries, the original unmodified chunk is used. 
 ```python
 # graph.py:quality_check (simplified)
 
+final_text = normalize_citation_brackets(final_text)  # 【WEB: …】 -> [WEB: …]
+
+# Nothing retrieved (fast path, greeting, empty search): grading against no
+# evidence would always score 0%, so skip it and label the answer unverified.
+if is_simple or not evidence:
+    verification = {"status": "unverified", ...}
+    return final_text
+
 claims = extract_claims(final_text)                   # <= 20 claims
 quality_report = assess_claims(claims, evidence)      # token-overlap grounding
 invalid_citations = validate_citations(final_text, evidence)
@@ -194,10 +202,27 @@ if not refinement_attempted and (unsupported_claims or invalid_citations):
 
 # Second attempt or clean answer: apply grounding gate if needed
 if score < threshold or unsupported or conflicts:
-    final_text = apply_grounding_gate(final_text, report, evidence)
+    final_text = apply_grounding_gate(final_text, report, evidence, stats=gate_stats)
+    if gate_stats["sections_rewritten"]:
+        # Re-score what the user will actually see
+        score_after_rewrite = assess_claims(extract_claims(final_text), evidence).overall_grounding_score
 
+verification = {"status": "verified" | "rewritten" | "flagged", ...}
 agent_state.final_answer = final_text
 ```
+
+### What the user sees
+
+Every answer carries a one-line **verification summary** directly under it (not only in the collapsed trace), built from the `verification` object returned by `POST /chat` (see `docs/api.md`):
+
+| Status | Summary shown | When |
+|---|---|---|
+| Verified against sources | "N claims checked, all supported · N citations matched to sources · 12.3 s" | Every claim supported, no conflicts, all citations valid |
+| Partly verified | "N claims checked, X supported · Y couldn't be matched to the sources · Z sections rewritten to remove or soften them · support score A% → B% after rewrite" | The grounding gate rewrote at least one section |
+| Check with care | Same counts, with invalid citations | Issues remain that were not rewritten |
+| Not verified | "Quick reply from the model's own knowledge" or "No usable sources were found…" | Fast path, or nothing retrieved |
+
+The rewrite itself still removes or softens unsupported sentences rather than marking them inline; the summary is what tells the user that happened.
 
 ---
 

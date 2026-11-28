@@ -103,6 +103,22 @@ Submit a research query and receive a grounded answer.
   "answer": "According to retrieved sources, ...",
   "iterations": 2,
   "tool_calls": 3,
+  "duration_ms": 23410,
+  "verification": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 12,
+    "claims_supported": 9,
+    "claims_flagged": 3,
+    "conflicts": 0,
+    "citations_found": 6,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 1,
+    "score_first_draft": 0.58,
+    "score_before_rewrite": 0.75,
+    "score_after_rewrite": 0.9
+  },
   "sources": [
     { "type": "local", "source": "rag_overview.txt", "chunk_index": "0" },
     { "type": "web", "source": "What is RAG?", "url": "https://example.com/rag" }
@@ -128,8 +144,27 @@ Submit a research query and receive a grounded answer.
 | `answer` | string | The final grounded answer |
 | `iterations` | int | Number of agent loop iterations used |
 | `tool_calls` | int | Total number of tool calls made |
+| `duration_ms` | int | Server-side time taken to produce the answer, in milliseconds |
+| `verification` | object or null | What the grounding checks found (see below) |
 | `sources` | array or null | Every evidence source retrieved (deduplicated). Local entries have `type: "local"`, `source` (filename) and `chunk_index`; web entries have `type: "web"`, `source` (page title) and `url` |
 | `trace` | array | Full execution trace with event types and details |
+
+**`verification` object** (shown under every answer in the UI):
+
+| Field | Meaning |
+|---|---|
+| `status` | `verified`: every claim supported, no conflicts, all citations valid. `rewritten`: issues were found and at least one section was rewritten. `flagged`: issues remain that were not rewritten (e.g. only invalid citations, or the rewrite call failed). `unverified`: nothing was checked |
+| `reason` | For `unverified`: `simple_question` (fast path) or `no_evidence` (no sources retrieved) |
+| `claims_checked` / `claims_supported` / `claims_flagged` | Claims extracted from the final draft and how many matched the evidence |
+| `conflicts` | Claims contradicted by evidence (numbers or negation) |
+| `citations_found` / `invalid_citations` | Citation tags in the draft and how many did not match a retrieved source |
+| `revision_requested` | The model was asked once to revise its draft |
+| `sections_rewritten` | Sections (≤ 1,500 characters each) rewritten by the grounding gate |
+| `score_first_draft` | Grounding score (0–1) of the first draft, before the revision |
+| `score_before_rewrite` | Grounding score of the final draft, before the grounding gate |
+| `score_after_rewrite` | Grounding score of the rewritten answer (`null` if nothing was rewritten) |
+
+The score is the fraction of claims whose meaningful words overlap the evidence by at least 35%. It is a keyword measure, not a check of meaning.
 
 **Error responses:**
 
@@ -208,6 +243,14 @@ The `trace` array in the chat response contains events emitted by `AgentState.ad
 | `graph_end` | End of graph execution |
 | `agent_error` | Any error during execution |
 | `fast_llm_path` | Fast path used |
+| `answer_without_evidence_rejected` | The model answered a factual question without retrieving anything; a search is forced |
+| `forced_research_empty` | The forced search returned no usable evidence |
+| `iteration_limit_reached` | `max_agent_iterations` hit with evidence available; answer is synthesised from it |
+| `reflection_error` | The evidence check failed; the agent continued with the evidence it had |
+| `refinement_requested` | The model was asked once to revise unsupported claims or invalid citations |
+| `grounding_skipped` | No evidence was retrieved, so claims were not graded |
+| `grounding_recheck` | The rewritten answer was re-scored after the grounding gate |
+| `verification_summary` | The final `verification` object (also returned at the top level) |
 
 ---
 
