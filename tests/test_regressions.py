@@ -318,9 +318,10 @@ class TestVerificationSummary(unittest.TestCase):
         self.assertEqual(v["sections_rewritten"], 0)
         self.assertIsNone(v["score_after_rewrite"])
 
+    @patch.object(settings, "grounding_rewrite_enabled", True)
     def test_rewritten_answer_is_rechecked(self, mock_registry, mock_eval, mock_get_provider):
         """Previously the score shown described the draft BEFORE the rewrite and the
-        rewritten text was never re-checked."""
+        rewritten text was never re-checked. (Rewrite mode, switched on explicitly.)"""
         draft = SUPPORTED + "\n\n" + INVENTED
         answer, state = self._run(mock_registry, mock_eval, mock_get_provider, [draft, draft], rewrite=SUPPORTED)
         v = state.verification
@@ -334,6 +335,32 @@ class TestVerificationSummary(unittest.TestCase):
         self.assertAlmostEqual(v["score_before_rewrite"], 0.5)
         self.assertAlmostEqual(v["score_after_rewrite"], 1.0)
         self.assertIn("grounding_recheck", [t.event_type for t in state.trace])
+
+    def test_flag_only_is_the_default(self, mock_registry, mock_eval, mock_get_provider):
+        from config import Settings
+        self.assertFalse(Settings().grounding_rewrite_enabled)
+
+    def test_flag_only_keeps_the_answer_and_reports_findings(self, mock_registry, mock_eval, mock_get_provider):
+        """Flag-only mode: unsupported claims are reported, the answer is NOT rewritten,
+        and no rewrite LLM call is made."""
+        draft = SUPPORTED + "\n\n" + INVENTED
+        with patch.object(settings, "grounding_rewrite_enabled", False):
+            answer, state = self._run(mock_registry, mock_eval, mock_get_provider, [draft, draft],
+                                      rewrite="SHOULD NOT APPEAR")
+        v = state.verification
+        self.assertEqual(answer, draft)
+        self.assertNotIn("SHOULD NOT APPEAR", answer)
+        mock_get_provider.return_value.generate.assert_not_called()
+        self.assertEqual(v["status"], "flagged")
+        self.assertEqual(v["reason"], "flag_only")
+        self.assertEqual(v["claims_checked"], 2)
+        self.assertEqual(v["claims_supported"], 1)
+        self.assertEqual(v["claims_flagged"], 1)
+        self.assertEqual(v["sections_rewritten"], 0)
+        self.assertIsNone(v["score_after_rewrite"])
+        events = [t.event_type for t in state.trace]
+        self.assertIn("grounding_rewrite_skipped", events)
+        self.assertNotIn("grounding_gate_triggered", events)
 
     def test_invalid_citation_without_rewrite_is_flagged(self, mock_registry, mock_eval, mock_get_provider):
         bad = "RAG is evolving quickly according to recent reports [WEB: Fake Source (https://fake.example)]."

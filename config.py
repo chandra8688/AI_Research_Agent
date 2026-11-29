@@ -35,6 +35,11 @@ class Settings(BaseSettings):
     max_agent_iterations: int = 5
     max_reflection_attempts: int = 2
     grounding_threshold: float = 0.70
+    # Flag-only by default: the checker still runs and the UI shows what it found, but
+    # the grounding gate does NOT rewrite the answer. In the baseline eval
+    # (eval/baseline, REPORT.md) drafts were judged correct 21/22 and rewritten final
+    # answers 11/22. Set GROUNDING_REWRITE_ENABLED=true to restore the rewrite.
+    grounding_rewrite_enabled: bool = False
     # Retrieve evidence for every factual question, even when the model would answer
     # from memory, so that every non-trivial answer can be grounded and verified.
     force_research: bool = True
