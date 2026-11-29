@@ -589,7 +589,16 @@ def quality_check(state: GraphState):
 
     gate_stats = {"sections_total": 0, "sections_flagged": 0, "sections_rewritten": 0}
     score_after_rewrite = None
-    if quality_report.overall_grounding_score < settings.grounding_threshold or quality_report.unsupported_claims or quality_report.conflicts_detected:
+    gate_needed = (quality_report.overall_grounding_score < settings.grounding_threshold
+                   or quality_report.unsupported_claims or quality_report.conflicts_detected)
+    if gate_needed and not settings.grounding_rewrite_enabled:
+        # Flag-only mode: keep the answer as written and report what the checks found.
+        agent_state.add_trace("grounding_rewrite_skipped", {
+            "reason": "flag_only",
+            "score": quality_report.overall_grounding_score,
+            "unsupported": len(quality_report.unsupported_claims)
+        })
+    elif gate_needed:
         from quality import apply_grounding_gate
         agent_state.add_trace("grounding_gate_triggered", {
             "score": quality_report.overall_grounding_score,
@@ -648,21 +657,26 @@ def _build_verification(report, citations_found: int, invalid_citations: list, a
       verified  — every claim supported, no conflicts, all citations valid
       rewritten — issues were found and at least one section was rewritten
       flagged   — issues remain that were not rewritten (e.g. invalid citations only,
-                  or the rewrite call failed)
+                  or the rewrite call failed). reason "flag_only" means the rewrite is
+                  switched off (settings.grounding_rewrite_enabled) and the answer is shown
+                  as written.
     """
     claims_checked = len(report.assessments)
     flagged = len(report.unsupported_claims)
     clean = (not flagged and not report.conflicts_detected and not invalid_citations
              and report.overall_grounding_score >= settings.grounding_threshold)
+    reason = None
     if clean:
         status = "verified"
     elif gate_stats.get("sections_rewritten"):
         status = "rewritten"
     else:
         status = "flagged"
+        if not settings.grounding_rewrite_enabled:
+            reason = "flag_only"
     return {
         "status": status,
-        "reason": None,
+        "reason": reason,
         "claims_checked": claims_checked,
         "claims_supported": claims_checked - flagged,
         "claims_flagged": flagged,

@@ -208,6 +208,7 @@ All configuration is in `config.py` via `pydantic-settings`:
 | `max_agent_iterations` | 5 | Maximum LangGraph tool iterations |
 | `max_reflection_attempts` | 2 | Maximum reflection loops before force synthesis |
 | `grounding_threshold` | 0.70 | Grounding score below which the gate triggers |
+| `grounding_rewrite_enabled` | `false` | When the gate triggers: `false` = flag-only (answer shown as written, with what the checks found); `true` = rewrite flagged sections |
 | `max_message_length` | 10000 | Maximum user message character length |
 | `vector_db` | `chroma` | Primary vector backend |
 | `vector_db_fallback_enabled` | `True` | Enable Pinecone fallback if Chroma fails |

@@ -538,6 +538,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 tone = 'verified';
                 title = 'Matched to sources';
                 parts.push(`${checked} checked, all supported`);
+            } else if (v.reason === 'flag_only') {
+                // Rewrite switched off: the answer is shown as written, with what the checks found.
+                tone = 'warning';
+                title = v.claims_supported > 0 ? 'Partly matched' : 'Not matched to sources';
+                parts.push(`${v.claims_supported} of ${checked} matched to sources`);
+                if (v.claims_flagged) parts.push('unmatched claims shown, not rewritten');
+                if (v.conflicts) parts.push(plural(v.conflicts, 'possible conflict') + ' between sources');
             } else {
                 tone = 'warning';
                 title = v.status === 'rewritten' ? 'Partly verified' : 'Check with care';
