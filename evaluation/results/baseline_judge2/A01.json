@@ -1,0 +1,71 @@
+{
+ "id": "A01",
+ "status": "ok",
+ "provider": "openrouter",
+ "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+ "temperature": 0,
+ "attempts": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ok": true,
+   "seconds": 14.2
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1616,
+  "completion_tokens": 2221,
+  "total_tokens": 3837,
+  "cost": 0,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0,
+   "upstream_inference_prompt_cost": 0,
+   "upstream_inference_completions_cost": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2110,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "claims_input": [
+  {
+   "id": "c1",
+   "claim": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer"
+  },
+  {
+   "id": "c2",
+   "claim": "This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins"
+  }
+ ],
+ "conflicts_input": [],
+ "prompt": "You are an independent, strict evaluator of a research assistant's answer.\nJudge ONLY with the materials and rules below. Be literal and consistent.\n\nCLAIM LABELS (one entry per claim id):\n- supported_by_retrieved: using ONLY the RETRIEVED CHUNKS section.\n    \"yes\"     = the chunks state the claim or directly entail it (paraphrase is fine);\n    \"partial\" = some of the claim is supported, but a material part is not;\n    \"no\"      = the chunks do not support it (including claims about things the chunks never mention).\n- supported_by_corpus: same scale, but using ONLY the FULL CORPUS section (ignore the chunks).\n- factually_correct: using your general knowledge of the subject, regardless of the sources.\n    \"yes\" = correct; \"no\" = contains a factual error; \"unsure\" = cannot tell.\n  Claims that are pure meta-statements about the documents (e.g. \"the documents do not say X\")\n  are judged on whether that statement about the sources is true.\n- note: one short sentence explaining the main reason.\n\nCONFLICT LABELS (one entry per conflict id): the automatic checker flagged that the claim\ncontradicts the evidence excerpt shown.\n- real_conflict: \"yes\" only if the claim and the excerpt genuinely contradict each other\n  (cannot both be true); \"no\" otherwise (e.g. they are about different things, or the\n  difference is only wording).\n- note: one short sentence.\n\nANSWER LABELS for the DRAFT (before automatic rewriting) and the FINAL answer:\n- correct: compare with the REFERENCE ANSWER. \"yes\" = answers the question correctly and\n  completely enough; \"partial\" = partly correct or missing key parts; \"no\" = wrong or does\n  not answer. For questions marked UNANSWERABLE, \"yes\" means the answer says the documents\n  do not contain this (it may add a clearly-labelled general-knowledge note); \"no\" means it\n  presents an answer as if the documents supported it.\n- abstained: \"yes\" if the answer says the information is not in the provided documents/sources.\n- contains_wrong_fact: \"yes\" if any statement in it is factually wrong.\n- note: one short sentence.\nReturn JSON only, matching the schema.\n\nQUESTION: According to my local documents, what does RAG do before generating a response?\nANSWERABLE FROM THE DOCUMENTS: yes\nREFERENCE ANSWER: It retrieves relevant information from an external knowledge base before generating a response.\n\n=== RETRIEVED CHUNKS ===\n--- CHUNK 1 (rag_overview.txt, chunk 0) ---\nRetrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume\n\n--- CHUNK 2 (rag_overview.txt, chunk 1) ---\nAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n--- CHUNK 3 (fine_tuning_overview.txt, chunk 2) ---\nability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n=== FULL CORPUS ===\n--- FILE docs/rag_overview.txt ---\nRetrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n\n--- FILE docs/fine_tuning_overview.txt ---\nFine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n\n=== CLAIMS ===\nc1: Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer\nc2: This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins\n\n=== CONFLICTS FLAGGED BY THE CHECKER ===\n(none)\n\n=== DRAFT ANSWER (before automatic rewriting) ===\nRetrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer. This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins. [LOCAL: rag_overview.txt]\n\n=== FINAL ANSWER ===\nRetrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer. This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins. [LOCAL: rag_overview.txt]\n",
+ "raw_response": "{\"claims\": [], \"conflicts\": [], \"draft_answer\": {\"correct\": \"yes\", \"abstained\": \"no\", \"contains_wrong_fact\": \"no\", \"note\": \"The draft matches the reference answer and is fully supported by the local documents.\"}, \"final_answer\": {\"correct\": \"yes\", \"abstained\": \"no\", \"contains_wrong_fact\": \"no\", \"note\": \"The final answer is identical to the draft and correctly reflects the documents.\"}}",
+ "labels": {
+  "claims": [],
+  "conflicts": [],
+  "draft_answer": {
+   "correct": "yes",
+   "abstained": "no",
+   "contains_wrong_fact": "no",
+   "note": "The draft matches the reference answer and is fully supported by the local documents."
+  },
+  "final_answer": {
+   "correct": "yes",
+   "abstained": "no",
+   "contains_wrong_fact": "no",
+   "note": "The final answer is identical to the draft and correctly reflects the documents."
+  }
+ },
+ "missing_claim_ids": [
+  "c1",
+  "c2"
+ ],
+ "missing_conflict_ids": []
+}

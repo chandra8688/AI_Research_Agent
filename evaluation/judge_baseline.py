@@ -174,13 +174,65 @@ def call_judge(client, prompt, models=None):
     return None, None, None, attempts, None
 
 
+class DailyLimit(Exception):
+    pass
+
+
+def call_openrouter(prompt, model):
+    """Second, independent judge via OpenRouter (same prompt and schema as the Gemini judge).
+    Raises DailyLimit on the free daily cap; retries a per-minute 429 twice."""
+    import requests
+    key = dotenv_values(os.path.join(REPO, ".env"))["OPENROUTER_API_KEY"]
+    body = {"model": model, "temperature": 0, "max_tokens": 16000,
+            "messages": [{"role": "user", "content": prompt + "\n\nReturn ONLY a JSON object."}],
+            "response_format": {"type": "json_schema",
+                                "json_schema": {"name": "Judgement", "strict": True,
+                                                "schema": Judgement.model_json_schema()}}}
+    attempts = []
+    for wait in (0, 65, 65):
+        if wait:
+            time.sleep(wait)
+        t = time.time()
+        try:
+            r = requests.post("https://openrouter.ai/api/v1/chat/completions", json=body, timeout=600,
+                              headers={"Authorization": f"Bearer {key}"})
+        except Exception as e:
+            attempts.append({"model": model, "ok": False, "seconds": round(time.time() - t, 1), "error": str(e)[:300]})
+            continue
+        text = r.text
+        if r.status_code == 429:
+            attempts.append({"model": model, "ok": False, "seconds": round(time.time() - t, 1), "error": text[:300]})
+            if "per-day" in text or "per day" in text.lower():
+                raise DailyLimit(text[:300])
+            continue
+        if not r.ok:
+            attempts.append({"model": model, "ok": False, "seconds": round(time.time() - t, 1), "error": text[:300]})
+            break
+        data = r.json()
+        raw = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+        cleaned = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        try:
+            parsed = Judgement.model_validate_json(cleaned)
+        except Exception as e:
+            attempts.append({"model": model, "ok": False, "seconds": round(time.time() - t, 1),
+                             "error": f"invalid judgement JSON: {str(e)[:250]}"})
+            return None, raw, model, attempts, data.get("usage")
+        attempts.append({"model": data.get("model", model), "ok": True, "seconds": round(time.time() - t, 1)})
+        return parsed, raw, model, attempts, data.get("usage")
+    return None, None, model, attempts, None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--models", default="", help="comma-separated judge models to use, in order (default: JUDGE_MODELS)")
+    ap.add_argument("--provider", default="gemini", choices=["gemini", "openrouter"])
+    ap.add_argument("--out", default=JUDGE_DIR, help="output folder (default: results/baseline/judge)")
     args = ap.parse_args()
     models = [m for m in args.models.split(",") if m] or None
+    if args.provider == "openrouter":
+        return main_openrouter(args, models[0] if models else "nvidia/nemotron-3-super-120b-a12b:free")
     os.makedirs(JUDGE_DIR, exist_ok=True)
     client = genai.Client(api_key=dotenv_values(os.path.join(REPO, ".env"))["GEMINI_API_KEY"])
     ids = sorted(f[:-5] for f in os.listdir(RESULTS) if f.endswith(".json"))
@@ -215,6 +267,40 @@ def main():
             result["missing_conflict_ids"] = [k["id"] for k in conflicts if k["id"] not in {x.id for x in parsed.conflicts}]
         json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"[{cid}] {result['status']} via {model} | claims {len(claims)} conflicts {len(conflicts)} | missing {result.get('missing_claim_ids')}")
+
+
+def main_openrouter(args, model):
+    out_dir = os.path.abspath(args.out)
+    assert os.path.abspath(JUDGE_DIR) != out_dir, "second judge must not write into the Gemini judge folder"
+    os.makedirs(out_dir, exist_ok=True)
+    ids = [i for i in args.only.split(",") if i]
+    done = 0
+    for cid in ids:
+        out = os.path.join(out_dir, f"{cid}.json")
+        if os.path.exists(out) and not args.force and json.load(open(out, encoding="utf-8")).get("status") == "ok":
+            print(f"[{cid}] judged already"); done += 1
+            continue
+        rec = json.load(open(os.path.join(RESULTS, f"{cid}.json"), encoding="utf-8"))
+        claims, conflicts = build_inputs(rec)
+        prompt = build_prompt(rec, claims, conflicts)
+        try:
+            parsed, raw, used, attempts, usage = call_openrouter(prompt, model)
+        except DailyLimit as e:
+            print(f"[{cid}] STOPPED: OpenRouter daily free limit reached after {done} case(s): {e}")
+            sys.exit(3)
+        result = {"id": cid, "status": "ok" if parsed else "error", "provider": "openrouter", "judge_model": model,
+                  "temperature": 0, "attempts": attempts, "usage": usage, "claims_input": claims,
+                  "conflicts_input": conflicts, "prompt": prompt, "raw_response": raw,
+                  "labels": parsed.model_dump() if parsed else None}
+        if parsed:
+            got = {c.id for c in parsed.claims}
+            result["missing_claim_ids"] = [c["id"] for c in claims if c["id"] not in got]
+            result["missing_conflict_ids"] = [k["id"] for k in conflicts if k["id"] not in {x.id for x in parsed.conflicts}]
+            done += 1
+        json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"[{cid}] {result['status']} | claims {len(claims)} conflicts {len(conflicts)} | "
+              f"missing {result.get('missing_claim_ids')} | {attempts[-1] if attempts else ''}"[:400], flush=True)
+    print(f"finished: {done}/{len(ids)} ok")
 
 
 if __name__ == "__main__":
