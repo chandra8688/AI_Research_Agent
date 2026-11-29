@@ -1,0 +1,266 @@
+{
+ "id": "B20",
+ "status": "error",
+ "commit": "1a84020",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B20",
+  "corpus": "B",
+  "type": "unanswerable",
+  "question": "According to my physics documents, what is the escape velocity from the surface of the Earth?",
+  "reference_answer": "Not stated in the documents.",
+  "reference_passages": [],
+  "answerable": false
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "duration_ms": 1979,
+   "error_type": "RetryableProviderError",
+   "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199330, Requested 1288. Please try again in 4m26.976s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+   "llm_calls": [
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936576.30511,
+     "ok": true,
+     "text": null,
+     "function_calls": [
+      {
+       "name": "search_local_knowledge",
+       "args": {
+        "query": "escape velocity from the surface of the Earth"
+       }
+      }
+     ],
+     "end": 1795936577.0152047,
+     "duration_ms": 710,
+     "usage": {
+      "prompt_tokens": 359,
+      "completion_tokens": 79,
+      "total_tokens": 438
+     }
+    },
+    {
+     "step": "reflection",
+     "method": "generate_structured",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936577.3666382,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199331, Requested 1257. Please try again in 4m14.016s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795936577.6674423,
+     "duration_ms": 300,
+     "usage": "Unknown"
+    },
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936577.8526332,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199330, Requested 1288. Please try again in 4m26.976s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795936578.1154134,
+     "duration_ms": 262,
+     "usage": "Unknown"
+    }
+   ],
+   "sdk_retries": 0
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "duration_ms": 2189,
+   "error_type": "RetryableProviderError",
+   "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199382, Requested 1283. Please try again in 4m47.28s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+   "llm_calls": [
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936638.2906523,
+     "ok": true,
+     "text": null,
+     "function_calls": [
+      {
+       "name": "search_local_knowledge",
+       "args": {
+        "query": "escape velocity Earth"
+       }
+      }
+     ],
+     "end": 1795936639.1606116,
+     "duration_ms": 869,
+     "usage": {
+      "prompt_tokens": 359,
+      "completion_tokens": 92,
+      "total_tokens": 451
+     }
+    },
+    {
+     "step": "reflection",
+     "method": "generate_structured",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936639.4732528,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199383, Requested 1240. Please try again in 4m29.136s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795936639.84549,
+     "duration_ms": 372,
+     "usage": "Unknown"
+    },
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936640.0134072,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199382, Requested 1283. Please try again in 4m47.28s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795936640.3053346,
+     "duration_ms": 291,
+     "usage": "Unknown"
+    }
+   ],
+   "sdk_retries": 0
+  },
+  {
+   "attempt": 3,
+   "ok": false,
+   "duration_ms": 2135,
+   "error_type": "RetryableProviderError",
+   "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199556, Requested 1267. Please try again in 5m55.536s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+   "llm_calls": [
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936760.4751844,
+     "ok": true,
+     "text": null,
+     "function_calls": [
+      {
+       "name": "search_local_knowledge",
+       "args": {
+        "query": "escape velocity Earth surface"
+       }
+      }
+     ],
+     "end": 1795936761.373905,
+     "duration_ms": 898,
+     "usage": {
+      "prompt_tokens": 359,
+      "completion_tokens": 97,
+      "total_tokens": 456
+     }
+    },
+    {
+     "step": "reflection",
+     "method": "generate_structured",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936761.711506,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199557, Requested 1551. Please try again in 7m58.656s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795936761.957838,
+     "duration_ms": 246,
+     "usage": "Unknown"
+    },
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795936762.1178024,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199556, Requested 1267. Please try again in 5m55.536s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795936762.442949,
+     "duration_ms": 325,
+     "usage": "Unknown"
+    }
+   ],
+   "sdk_retries": 0
+  },
+  {
+   "attempt": 4,
+   "ok": false,
+   "duration_ms": 1952,
+   "error_type": "RetryableProviderError",
+   "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199443, Requested 1587. Please try again in 7m24.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+   "llm_calls": [
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795937002.6138785,
+     "ok": true,
+     "text": null,
+     "function_calls": [
+      {
+       "name": "search_local_knowledge",
+       "args": {
+        "query": "escape velocity surface of the Earth"
+       }
+      }
+     ],
+     "end": 1795937003.2425478,
+     "duration_ms": 628,
+     "usage": {
+      "prompt_tokens": 359,
+      "completion_tokens": 87,
+      "total_tokens": 446
+     }
+    },
+    {
+     "step": "reflection",
+     "method": "generate_structured",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795937003.5165074,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199444, Requested 1558. Please try again in 7m12.864s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795937003.785208,
+     "duration_ms": 268,
+     "usage": "Unknown"
+    },
+    {
+     "step": "agent_decide",
+     "method": "generate_agent_step",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "start": 1795937003.9531796,
+     "ok": false,
+     "error_type": "RetryableProviderError",
+     "error": "Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199443, Requested 1587. Please try again in 7m24.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+     "end": 1795937004.3953297,
+     "duration_ms": 442,
+     "usage": "Unknown"
+    }
+   ],
+   "sdk_retries": 0
+  }
+ ],
+ "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>\\.venv\\Lib\\site-packages\\groq\\resources\\chat\\completions.py\", line 462, in create\n    return self._post(\n           ^^^^^^^^^^^\n  File \"<repo>\\.venv\\Lib\\site-packages\\groq\\_base_client.py\", line 1284, in post\n    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>\\.venv\\Lib\\site-packages\\groq\\_base_client.py\", line 1071, in request\n    raise self._make_status_error_from_response(err.response) from None\ngroq.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199443, Requested 1587. Please try again in 7m24.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<repo>-phaseb\\evaluation\\run_baseline.py\", line 270, in run_case\n    answer, state = execute_agent_graph(case[\"question\"])\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>-phaseb\\graph.py\", line 838, in execute_agent_graph\n    raise err\n  File \"<repo>-phaseb\\graph.py\", line 243, in agent_decide\n    response = provider.generate_agent_step(agent_state.contents, FUNCTION_DECLARATIONS)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>-phaseb\\evaluation\\run_baseline.py\", line 157, in generate_agent_step\n    return self._call(\"generate_agent_step\", *a, **k)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>-phaseb\\evaluation\\run_baseline.py\", line 129, in _call\n    result = getattr(self._real, method)(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>-phaseb\\providers\\groq.py\", line 167, in generate_agent_step\n    raise self._handle_error(e)\nproviders.errors.RetryableProviderError: Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199443, Requested 1587. Please try again in 7m24.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "WARNING:graph:Reflection failed, proceeding to synthesis: Groq Rate Limit Error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzsa0zveeqy98rmtden4qdjk` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199444, Requested 1558. Please try again in 7m12.864s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\""
+ ]
+}

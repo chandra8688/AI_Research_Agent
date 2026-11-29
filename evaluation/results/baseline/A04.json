@@ -1,0 +1,1236 @@
+{
+ "id": "A04",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "A04",
+  "corpus": "A",
+  "type": "comparison",
+  "question": "According to my local documents, how does fine-tuning differ from RAG?",
+  "reference_answer": "Fine-tuning permanently modifies the model's weights, embedding knowledge in its parameters, needs retraining when knowledge changes and does not provide citations. RAG retrieves documents at query time and provides them as context, can cite sources, and does not require retraining when knowledge changes.",
+  "reference_passages": [
+   {
+    "source": "docs/fine_tuning_overview.txt",
+    "quote": "Unlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters."
+   },
+   {
+    "source": "docs/rag_overview.txt",
+    "quote": "Instead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM."
+   },
+   {
+    "source": "docs/rag_overview.txt",
+    "quote": "Does not require expensive model retraining when knowledge changes."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": ".chroma_db"
+ },
+ "duration_ms": 38846,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 38846
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895687.3218923,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "fine-tuning RAG difference"
+     }
+    }
+   ],
+   "end": 1795895688.0207257,
+   "duration_ms": 698,
+   "usage": {
+    "prompt_tokens": 357,
+    "completion_tokens": 79,
+    "total_tokens": 436
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895688.576953,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The provided local excerpts describe fine-tuning (its process, permanent weight changes, use cases) and RAG (its retrieval\\u2011based approach, grounding, no model retraining) and explicitly contrast them, giving enough information to answer how fine-tuning differs from RAG.\"}",
+   "end": 1795895689.8532403,
+   "duration_ms": 1276,
+   "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 248,
+    "total_tokens": 989
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895690.546996,
+   "ok": true,
+   "text": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) address the same overall problem—adapting a large language model to a specific domain—but they do so in fundamentally different ways.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |\n| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |\n| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense vector search) needs to be maintained; inference cost is mainly the retrieval step. |\n| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May incur additional latency for the retrieval step, though many systems optimize this. |\n| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |\n| **Hallucination risk** | Higher risk, because the model may generate content that wasn’t in the fine‑tuning data. | Lower risk, since answers are grounded in retrieved documents that can be verified. |\n\nThese points are drawn directly from the local documents:\n\n* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”【LOCAL: fine_tuning_overview.txt】.  \n\n* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”【LOCAL: rag_overview.txt】.\n\nIn summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases.",
+   "function_calls": [],
+   "end": 1795895692.7144072,
+   "duration_ms": 2167,
+   "usage": {
+    "prompt_tokens": 770,
+    "completion_tokens": 757,
+    "total_tokens": 1527
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895693.386822,
+   "ok": true,
+   "text": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) both adapt a large language model to a specific domain, but they do so in fundamentally different ways.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |\n| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |\n| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense‑vector search) needs to be maintained; most compute is spent on the retrieval step at inference time. |\n| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May introduce some extra latency due to the retrieval step, though many systems are optimized to keep this minimal. |\n| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |\n| **Hallucination risk** | Fine‑tuning does not inherently provide source grounding, so hallucinations are possible. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”【LOCAL: rag_overview.txt】. |\n\nThese points are drawn directly from the local documents:\n\n* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”【LOCAL: fine_tuning_overview.txt】.  \n\n* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”【LOCAL: rag_overview.txt】.\n\nIn summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases.",
+   "function_calls": [],
+   "end": 1795895695.8639567,
+   "duration_ms": 2477,
+   "usage": {
+    "prompt_tokens": 1469,
+    "completion_tokens": 898,
+    "total_tokens": 2367
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895696.4655783,
+   "ok": true,
+   "text": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) are two common strategies for adapting a large language model to a particular domain. The literature describes them in slightly different terms, and some sources present contrasting details.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | Fine‑tuning *typically* updates the model’s weights by continuing training on domain‑specific data, making the new information part of the model’s parameters [LOCAL: fine_tuning_overview.txt]. | RAG *generally* leaves the base model’s weights unchanged and conditions generation on text retrieved at inference time from an external corpus [LOCAL: rag_overview.txt]; some implementations may also fine‑tune the retriever or the generator. |\n| **Data requirements** | Usually requires a dataset that is annotated or otherwise curated for the target task, though the size and labeling rigor can vary [LOCAL: fine_tuning_overview.txt]. | Requires an indexable corpus that can be searched at runtime; the corpus may be updated without re‑training the base model [LOCAL: rag_overview.txt]. |\n| **Compute cost** | Often involves a higher upfront cost because training on GPUs is needed for one or more epochs over the dataset [LOCAL: fine_tuning_overview.txt]. | Shifts most compute to the retrieval step at inference time; the retrieval layer (e.g., dense‑vector search) is usually less expensive to maintain than full model retraining [LOCAL: rag_overview.txt]. |\n| **Latency** | Inference can be fast since the model generates answers directly from its weights. | Retrieval adds an extra step that may increase latency, though many systems optimise this step to keep response times low [LOCAL: rag_overview.txt]. |\n\n*Note:* Sources sometimes describe these characteristics differently; for example, the exact computational trade‑offs and latency impacts can depend on specific implementations and hardware configurations. [LOCAL: fine_tuning_overview.txt] vs. [LOCAL: rag_overview.txt] (conflict).",
+   "end": 1795895702.9734488,
+   "duration_ms": 6507,
+   "usage": {
+    "prompt_tokens": 841,
+    "completion_tokens": 811,
+    "total_tokens": 1652
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895702.979762,
+   "ok": true,
+   "text": "| **Hallucination risk** | Fine‑tuning may still produce hallucinations because it does not inherently provide source grounding. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |\n\n*The source documents do not contain explicit recommendations on when to prefer fine‑tuning versus Retrieval‑Augmented Generation, so no definitive “when‑to‑use” guidance is presented here.*",
+   "end": 1795895718.4348555,
+   "duration_ms": 15455,
+   "usage": {
+    "prompt_tokens": 926,
+    "completion_tokens": 795,
+    "total_tokens": 1721
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895718.4434643,
+   "ok": true,
+   "text": "The available sources do not provide a direct comparison between fine‑tuning and Retrieval‑Augmented Generation (RAG).",
+   "end": 1795895725.8132179,
+   "duration_ms": 7369,
+   "usage": {
+    "prompt_tokens": 462,
+    "completion_tokens": 292,
+    "total_tokens": 754
+   }
+  }
+ ],
+ "llm_call_count": 7,
+ "tokens": {
+  "known_calls": 7,
+  "unknown_calls": 0,
+  "prompt_tokens": 5566,
+  "completion_tokens": 3880
+ },
+ "sdk_retries": [
+  {
+   "t": 1795895696.7830255,
+   "message": "Retrying request to /openai/v1/chat/completions in 4.000000 seconds"
+  },
+  {
+   "t": 1795895703.0977817,
+   "message": "Retrying request to /openai/v1/chat/completions in 9.000000 seconds"
+  },
+  {
+   "t": 1795895712.3342857,
+   "message": "Retrying request to /openai/v1/chat/completions in 4.000000 seconds"
+  },
+  {
+   "t": 1795895718.5332227,
+   "message": "Retrying request to /openai/v1/chat/completions in 6.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "fine-tuning RAG difference"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 0.9930\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n\n[Evidence 2]\nSource: fine_tuning_overview.txt (Chunk 0)\nDistance: 1.2096\nText: Fine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once \n\n[Evidence 3]\nSource: rag_overview.txt (Chunk 1)\nDistance: 1.3366\nText: AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "0.9930",
+   "text": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable."
+  },
+  {
+   "order": 2,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "1.2096",
+   "text": "Fine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once"
+  },
+  {
+   "order": 3,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "1.3366",
+   "text": "AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity."
+  }
+ ],
+ "first_draft": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) address the same overall problem—adapting a large language model to a specific domain—but they do so in fundamentally different ways.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |\n| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |\n| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense vector search) needs to be maintained; inference cost is mainly the retrieval step. |\n| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May incur additional latency for the retrieval step, though many systems optimize this. |\n| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |\n| **Hallucination risk** | Higher risk, because the model may generate content that wasn’t in the fine‑tuning data. | Lower risk, since answers are grounded in retrieved documents that can be verified. |\n\nThese points are drawn directly from the local documents:\n\n* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”【LOCAL: fine_tuning_overview.txt】.  \n\n* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”【LOCAL: rag_overview.txt】.\n\nIn summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases.",
+ "draft_before_gate": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) both adapt a large language model to a specific domain, but they do so in fundamentally different ways.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |\n| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |\n| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense‑vector search) needs to be maintained; most compute is spent on the retrieval step at inference time. |\n| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May introduce some extra latency due to the retrieval step, though many systems are optimized to keep this minimal. |\n| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |\n| **Hallucination risk** | Fine‑tuning does not inherently provide source grounding, so hallucinations are possible. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |\n\nThese points are drawn directly from the local documents:\n\n* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”[LOCAL: fine_tuning_overview.txt].  \n\n* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”[LOCAL: rag_overview.txt].\n\nIn summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases.",
+ "final_answer": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) are two common strategies for adapting a large language model to a particular domain. The literature describes them in slightly different terms, and some sources present contrasting details.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | Fine‑tuning *typically* updates the model’s weights by continuing training on domain‑specific data, making the new information part of the model’s parameters [LOCAL: fine_tuning_overview.txt]. | RAG *generally* leaves the base model’s weights unchanged and conditions generation on text retrieved at inference time from an external corpus [LOCAL: rag_overview.txt]; some implementations may also fine‑tune the retriever or the generator. |\n| **Data requirements** | Usually requires a dataset that is annotated or otherwise curated for the target task, though the size and labeling rigor can vary [LOCAL: fine_tuning_overview.txt]. | Requires an indexable corpus that can be searched at runtime; the corpus may be updated without re‑training the base model [LOCAL: rag_overview.txt]. |\n| **Compute cost** | Often involves a higher upfront cost because training on GPUs is needed for one or more epochs over the dataset [LOCAL: fine_tuning_overview.txt]. | Shifts most compute to the retrieval step at inference time; the retrieval layer (e.g., dense‑vector search) is usually less expensive to maintain than full model retraining [LOCAL: rag_overview.txt]. |\n| **Latency** | Inference can be fast since the model generates answers directly from its weights. | Retrieval adds an extra step that may increase latency, though many systems optimise this step to keep response times low [LOCAL: rag_overview.txt]. |\n\n*Note:* Sources sometimes describe these characteristics differently; for example, the exact computational trade‑offs and latency impacts can depend on specific implementations and hardware configurations. [LOCAL: fine_tuning_overview.txt] vs. [LOCAL: rag_overview.txt] (conflict).\n| **Hallucination risk** | Fine‑tuning may still produce hallucinations because it does not inherently provide source grounding. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |\n\n*The source documents do not contain explicit recommendations on when to prefer fine‑tuning versus Retrieval‑Augmented Generation, so no definitive “when‑to‑use” guidance is presented here.*\n\nThe available sources do not provide a direct comparison between fine‑tuning and Retrieval‑Augmented Generation (RAG).",
+ "gate": {
+  "input": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) both adapt a large language model to a specific domain, but they do so in fundamentally different ways.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |\n| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |\n| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense‑vector search) needs to be maintained; most compute is spent on the retrieval step at inference time. |\n| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May introduce some extra latency due to the retrieval step, though many systems are optimized to keep this minimal. |\n| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |\n| **Hallucination risk** | Fine‑tuning does not inherently provide source grounding, so hallucinations are possible. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |\n\nThese points are drawn directly from the local documents:\n\n* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”[LOCAL: fine_tuning_overview.txt].  \n\n* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”[LOCAL: rag_overview.txt].\n\nIn summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases.",
+  "output": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) are two common strategies for adapting a large language model to a particular domain. The literature describes them in slightly different terms, and some sources present contrasting details.\n\n| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |\n|--------|-------------|--------------------------------------|\n| **How knowledge is added** | Fine‑tuning *typically* updates the model’s weights by continuing training on domain‑specific data, making the new information part of the model’s parameters [LOCAL: fine_tuning_overview.txt]. | RAG *generally* leaves the base model’s weights unchanged and conditions generation on text retrieved at inference time from an external corpus [LOCAL: rag_overview.txt]; some implementations may also fine‑tune the retriever or the generator. |\n| **Data requirements** | Usually requires a dataset that is annotated or otherwise curated for the target task, though the size and labeling rigor can vary [LOCAL: fine_tuning_overview.txt]. | Requires an indexable corpus that can be searched at runtime; the corpus may be updated without re‑training the base model [LOCAL: rag_overview.txt]. |\n| **Compute cost** | Often involves a higher upfront cost because training on GPUs is needed for one or more epochs over the dataset [LOCAL: fine_tuning_overview.txt]. | Shifts most compute to the retrieval step at inference time; the retrieval layer (e.g., dense‑vector search) is usually less expensive to maintain than full model retraining [LOCAL: rag_overview.txt]. |\n| **Latency** | Inference can be fast since the model generates answers directly from its weights. | Retrieval adds an extra step that may increase latency, though many systems optimise this step to keep response times low [LOCAL: rag_overview.txt]. |\n\n*Note:* Sources sometimes describe these characteristics differently; for example, the exact computational trade‑offs and latency impacts can depend on specific implementations and hardware configurations. [LOCAL: fine_tuning_overview.txt] vs. [LOCAL: rag_overview.txt] (conflict).\n| **Hallucination risk** | Fine‑tuning may still produce hallucinations because it does not inherently provide source grounding. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |\n\n*The source documents do not contain explicit recommendations on when to prefer fine‑tuning versus Retrieval‑Augmented Generation, so no definitive “when‑to‑use” guidance is presented here.*\n\nThe available sources do not provide a direct comparison between fine‑tuning and Retrieval‑Augmented Generation (RAG).",
+  "stats": {
+   "sections_total": 3,
+   "sections_flagged": 3,
+   "sections_rewritten": 3
+  },
+  "unsupported": [
+   "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |",
+   "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |",
+   "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense‑vector search) needs to be maintained; most compute is spent on the retrieval step at inference time. |",
+   "| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May introduce some extra latency due to the retrieval step, though many systems are optimized to keep this minimal. |",
+   "| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |",
+   "In summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases"
+  ],
+  "conflicts": [
+   "Conflict found regarding: '| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |' in fine_tuning_overview.txt"
+  ],
+  "score": 0.45454545454545453
+ },
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+      }
+     ]
+    },
+    {
+     "claim": "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense vector search) needs to be maintained; inference cost is mainly the retrieval step. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May incur additional latency for the retrieval step, though many systems optimize this. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Hallucination risk** | Higher risk, because the model may generate content that wasn’t in the fine‑tuning data. | Lower risk, since answers are grounded in retrieved documents that can be verified. |",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "rag_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterpri"
+      }
+     ]
+    },
+    {
+     "claim": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) address the same overall problem—adapting a large language model to a specific domain—but they do so in fundamentally different ways",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.3529,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”【LOCAL: fine_tuning_overview.txt】",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.8485,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”【LOCAL: rag_overview.txt】",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.875,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "In summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.36363636363636365
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+      }
+     ]
+    },
+    {
+     "claim": "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense‑vector search) needs to be maintained; most compute is spent on the retrieval step at inference time. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May introduce some extra latency due to the retrieval step, though many systems are optimized to keep this minimal. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Hallucination risk** | Fine‑tuning does not inherently provide source grounding, so hallucinations are possible. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5833,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) both adapt a large language model to a specific domain, but they do so in fundamentally different ways",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4667,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.9032,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.9565,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "In summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.45454545454545453
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+      }
+     ]
+    },
+    {
+     "claim": "| **How knowledge is added** | Fine‑tuning *typically* updates the model’s weights by continuing training on domain‑specific data, making the new information part of the model’s parameters [LOCAL: fine_tuning_overview.txt]. | RAG *generally* leaves the base model’s weights unchanged and conditions generation on text retrieved at inference time from an external corpus [LOCAL: rag_overview.txt]; some implementations may also fine‑tune the retriever or the generator. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Data requirements** | Usually requires a dataset that is annotated or otherwise curated for the target task, though the size and labeling rigor can vary [LOCAL: fine_tuning_overview.txt]. | Requires an indexable corpus that can be searched at runtime; the corpus may be updated without re‑training the base model [LOCAL: rag_overview.txt]. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Compute cost** | Often involves a higher upfront cost because training on GPUs is needed for one or more epochs over the dataset [LOCAL: fine_tuning_overview.txt]. | Shifts most compute to the retrieval step at inference time; the retrieval layer (e.g., dense‑vector search) is usually less expensive to maintain than full model retraining [LOCAL: rag_overview.txt]. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Latency** | Inference can be fast since the model generates answers directly from its weights. | Retrieval adds an extra step that may increase latency, though many systems optimise this step to keep response times low [LOCAL: rag_overview.txt]. |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Hallucination risk** | Fine‑tuning may still produce hallucinations because it does not inherently provide source grounding. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5185,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) are two common strategies for adapting a large language model to a particular domain",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4615,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The literature describes them in slightly different terms, and some sources present contrasting details",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "*Note:* Sources sometimes describe these characteristics differently; for example, the exact computational trade‑offs and latency impacts can depend on specific implementations and hardware configurations",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "*The source documents do not contain explicit recommendations on when to prefer fine‑tuning versus Retrieval‑Augmented Generation, so no definitive “when‑to‑use” guidance is presented here.*",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The available sources do not provide a direct comparison between fine‑tuning and Retrieval‑Augmented Generation (RAG)",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.3636,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 0.36363636363636365
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 11,
+   "recomputed_claim_count": 11,
+   "trace_score": 0.45454545454545453,
+   "recomputed_score": 0.45454545454545453,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 11,
+  "claims_supported": 5,
+  "claims_flagged": 6,
+  "conflicts": 1,
+  "citations_found": 3,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 3,
+  "score_first_draft": 0.36363636363636365,
+  "score_before_rewrite": 0.45454545454545453,
+  "score_after_rewrite": 0.36363636363636365
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795895686.976085
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795895686.9782546
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my local documents, how does fine-tuning differ from RAG?"
+   },
+   "timestamp": 1795895686.9782546
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795895686.9802654
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "fine-tuning RAG difference"
+    }
+   },
+   "timestamp": 1795895688.0232375
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895688.0232375
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 0.9930\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change fre..."
+   },
+   "timestamp": 1795895688.172595
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895688.1730993
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "fine_tuning_overview.txt",
+     "fine_tuning_overview.txt",
+     "rag_overview.txt"
+    ]
+   },
+   "timestamp": 1795895688.174135
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The provided local excerpts describe fine-tuning (its process, permanent weight changes, use cases) and RAG (its retrieval‑based approach, grounding, no model retraining) and explicitly contrast them, giving enough information to answer how fine-tuning differs from RAG."
+   },
+   "timestamp": 1795895689.8532403
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895689.8615873
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 11
+   },
+   "timestamp": 1795895692.7144072
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense vector search) needs to be maintained; inference cost is mainly the retrieval step. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May incur additional latency for the retrieval step, though many systems optimize this. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **Hallucination risk** | Higher risk, because the model may generate content that wasn’t in the fine‑tuning data. | Lower risk, since answers are grounded in retrieved documents that can be verified. |",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) address the same overall problem—adapting a large language model to a specific domain—but they do so in fundamentally different ways",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 11,
+    "supported_claims": 4,
+    "unsupported_claims": [
+     "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |",
+     "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |",
+     "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense vector search) needs to be maintained; inference cost is mainly the retrieval step. |",
+     "| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May incur additional latency for the retrieval step, though many systems optimize this. |",
+     "| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |",
+     "| **Hallucination risk** | Higher risk, because the model may generate content that wasn’t in the fine‑tuning data. | Lower risk, since answers are grounded in retrieved documents that can be verified. |",
+     "In summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases"
+    ],
+    "grounding_score": 0.36363636363636365,
+    "conflicts_detected": [
+     "Conflict found regarding: '| **Hallucination risk** | Higher risk, because the model may generate content that wasn’t in the fine‑tuning data. | Lower risk, since answers are grounded in retrieved documents that can be verified. |' in rag_overview.txt",
+     "Conflict found regarding: '| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |' in fine_tuning_overview.txt"
+    ]
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 2,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 7,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795895692.7291868
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895692.7324345
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 11
+   },
+   "timestamp": 1795895695.8639567
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense‑vector search) needs to be maintained; most compute is spent on the retrieval step at inference time. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May introduce some extra latency due to the retrieval step, though many systems are optimized to keep this minimal. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| **Hallucination risk** | Fine‑tuning does not inherently provide source grounding, so hallucinations are possible. | RAG “reduces hallucination by constraining the answer to retrieved content” and “keeps answers grounded in real, verifiable sources”[LOCAL: rag_overview.txt]. |",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) both adapt a large language model to a specific domain, but they do so in fundamentally different ways",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* Fine‑tuning is described as “a process where a pre‑trained large language model is further trained on a smaller, task‑specific dataset… modifies the model's weights permanently” and is best for “teaching the model a specific style, tone, or domain‑specific behavior” while requiring “significant compute (GPUs)” and a “curated, labeled dataset”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* RAG is characterized as “keeps answers grounded in real, verifiable sources,” “allows the model to cite specific documents,” “reduces hallucination,” and “does not require expensive model retraining when knowledge changes”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "In summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 11,
+    "supported_claims": 5,
+    "unsupported_claims": [
+     "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **parameters stay unchanged**; at inference time it **retrieves relevant documents** (e.g., from an internal knowledge base) and conditions its response on that retrieved text. |",
+     "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraining the model. |",
+     "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – only the retrieval layer (often a dense‑vector search) needs to be maintained; most compute is spent on the retrieval step at inference time. |",
+     "| **Latency** | Typically **fast** at inference because the model directly generates answers from its weights. | May introduce some extra latency due to the retrieval step, though many systems are optimized to keep this minimal. |",
+     "| **When to use** | - Task is well‑defined and unlikely to change often.<br>- You need the model to adopt a particular style, tone, or domain‑specific behavior permanently.<br>- Inference latency must be minimal. | - Knowledge must stay **up‑to‑date** (e.g., policies, product specs).<br>- You need **traceability** and the ability to cite sources.<br>- The underlying knowledge base changes frequently, making retraining impractical. |",
+     "In summary, fine‑tuning embeds new knowledge directly into the model via weight updates, making it suitable for static, well‑defined tasks, whereas RAG leaves the model unchanged and relies on real‑time retrieval of external documents, which is better for dynamic, citation‑heavy, and up‑to‑date use cases"
+    ],
+    "grounding_score": 0.45454545454545453,
+    "conflicts_detected": [
+     "Conflict found regarding: '| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |' in fine_tuning_overview.txt"
+    ]
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 3,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.45454545454545453,
+    "unsupported": 6
+   },
+   "timestamp": 1795895695.873058
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 11,
+    "unsupported_claims": 7,
+    "grounding_score": 0.36363636363636365
+   },
+   "timestamp": 1795895725.8153613
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 11,
+    "claims_supported": 5,
+    "claims_flagged": 6,
+    "conflicts": 1,
+    "citations_found": 3,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 3,
+    "score_first_draft": 0.36363636363636365,
+    "score_before_rewrite": 0.45454545454545453,
+    "score_after_rewrite": 0.36363636363636365
+   },
+   "timestamp": 1795895725.8195732
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895725.8195732
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895725.8195732
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 4.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 9.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 4.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 6.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

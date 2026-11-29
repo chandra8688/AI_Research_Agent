@@ -1,0 +1,586 @@
+{
+ "id": "B01",
+ "status": "ok",
+ "commit": "1a84020",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B01",
+  "corpus": "B",
+  "type": "concept",
+  "question": "According to my physics documents, what does Newton's first law state?",
+  "reference_answer": "A body remains at rest, or in uniform motion in a straight line, unless acted on by a force (the principle of inertia).",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_newtons_laws_of_motion.txt",
+    "quote": "Every body continues in its state of rest, or of uniform motion in a straight line, unless it is compelled to change that state by forces impressed upon it."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>-phaseb\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 14434,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 14434
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934026.072251,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "Newton's first law"
+     }
+    }
+   ],
+   "end": 1795934026.7250378,
+   "duration_ms": 652,
+   "usage": {
+    "prompt_tokens": 355,
+    "completion_tokens": 126,
+    "total_tokens": 481
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934027.0360484,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The provided excerpts from the Wikipedia article contain the explicit statement of Newton's first law, both the original wording and a paraphrase, directly answering the query.\"}",
+   "end": 1795934028.1026201,
+   "duration_ms": 1066,
+   "usage": {
+    "prompt_tokens": 1183,
+    "completion_tokens": 185,
+    "total_tokens": 1368
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934028.2631457,
+   "ok": true,
+   "text": "Newton’s first law states that **a body will remain at rest, or will continue moving in a straight line at a constant speed, unless a net external force acts on it**. In other words, an object’s state of motion does not change unless it is “compelled to change that state by forces impressed upon it.” [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "function_calls": [],
+   "end": 1795934029.1677032,
+   "duration_ms": 904,
+   "usage": {
+    "prompt_tokens": 1210,
+    "completion_tokens": 83,
+    "total_tokens": 1293
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934029.341856,
+   "ok": true,
+   "text": "Newton’s first law states that **a body remains at rest, or continues in uniform straight‑line motion at a constant speed, unless it is compelled to change that state by a force acting on it**. [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "function_calls": [],
+   "end": 1795934040.335074,
+   "duration_ms": 10993,
+   "usage": {
+    "prompt_tokens": 1338,
+    "completion_tokens": 323,
+    "total_tokens": 1661
+   }
+  }
+ ],
+ "llm_call_count": 4,
+ "tokens": {
+  "known_calls": 4,
+  "unknown_calls": 0,
+  "prompt_tokens": 4086,
+  "completion_tokens": 717
+ },
+ "sdk_retries": [
+  {
+   "t": 1795934029.621611,
+   "message": "Retrying request to /openai/v1/chat/completions in 6.000000 seconds"
+  },
+  {
+   "t": 1795934035.9549785,
+   "message": "Retrying request to /openai/v1/chat/completions in 3.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "Newton's first law"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 0)\nDistance: 0.7709\nText: Source: Wikipedia, \"Newton's laws of motion\" (revision 1383155631, 2026-11-01T07:18:58Z). https://en.wikipedia.org/w/index.php?oldid=1383155631\nLicence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Excerpt: lead section and sections: Prerequisites, Laws, Work and energy. LaTeX wrappers removed; text otherwise unchanged.\n\nNewton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it. These laws, which \n\n[Evidence 2]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 15)\nDistance: 0.8770\nText: g than weight. The physics concept of force makes quantitative the everyday idea of a push or a pull. Forces in Newtonian mechanics are often due to strings and ropes, friction, muscle effort, gravity, and so forth. Like displacement, velocity, and acceleration, force is a vector quantity.\n\n== Laws ==\n=== First law ===\n\nEvery body continues in its state of rest, or of uniform motion in a straight line, unless it is compelled to change that state by forces impressed upon it.\nNewton's first law ex\n\n[Evidence 3]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 1)\nDistance: 0.8977\nText: ibe the relationship between the motion of an object and the forces acting on it. These laws, which provide the basis for Newtonian mechanics, can be paraphrased as follows:\n\nA body remains at rest, or in motion at a constant speed in a straight line, unless it is acted upon by a force.\nAt any instant of time, the net force on a body is equal to the body's acceleration multiplied by its mass or, equivalently, the rate at which the body's momentum is changing with time.\nIf two bodies exert forces\n\n[Evidence 4]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 2)\nDistance: 0.9118\nText: quivalently, the rate at which the body's momentum is changing with time.\nIf two bodies exert forces on each other, these forces have the same magnitude but opposite directions.\nThe three laws of motion were first stated by Isaac Newton in his Philosophiæ Naturalis Principia Mathematica (Mathematical Principles of Natural Philosophy), originally published in 1687. Newton used them to investigate and explain the motion of many physical objects and systems. In the time since Newton, new insights, \n\n[Evidence 5]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 28)\nDistance: 0.9590\nText: down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases where Newton's statement does not, for instance when force fields as well as material bodies carry momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as\n\n[Evidence 6]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 27)\nDistance: 0.9793\nText: xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" apply to different bodies. For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding "
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "0.7709",
+   "text": "Source: Wikipedia, \"Newton's laws of motion\" (revision 1383155631, 2026-11-01T07:18:58Z). https://en.wikipedia.org/w/index.php?oldid=1383155631\nLicence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Excerpt: lead section and sections: Prerequisites, Laws, Work and energy. LaTeX wrappers removed; text otherwise unchanged.\n\nNewton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it. These laws, which"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "15",
+   "distance": "0.8770",
+   "text": "g than weight. The physics concept of force makes quantitative the everyday idea of a push or a pull. Forces in Newtonian mechanics are often due to strings and ropes, friction, muscle effort, gravity, and so forth. Like displacement, velocity, and acceleration, force is a vector quantity.\n\n== Laws ==\n=== First law ===\n\nEvery body continues in its state of rest, or of uniform motion in a straight line, unless it is compelled to change that state by forces impressed upon it.\nNewton's first law ex"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "0.8977",
+   "text": "ibe the relationship between the motion of an object and the forces acting on it. These laws, which provide the basis for Newtonian mechanics, can be paraphrased as follows:\n\nA body remains at rest, or in motion at a constant speed in a straight line, unless it is acted upon by a force.\nAt any instant of time, the net force on a body is equal to the body's acceleration multiplied by its mass or, equivalently, the rate at which the body's momentum is changing with time.\nIf two bodies exert forces"
+  },
+  {
+   "order": 4,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "0.9118",
+   "text": "quivalently, the rate at which the body's momentum is changing with time.\nIf two bodies exert forces on each other, these forces have the same magnitude but opposite directions.\nThe three laws of motion were first stated by Isaac Newton in his Philosophiæ Naturalis Principia Mathematica (Mathematical Principles of Natural Philosophy), originally published in 1687. Newton used them to investigate and explain the motion of many physical objects and systems. In the time since Newton, new insights,"
+  },
+  {
+   "order": 5,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "28",
+   "distance": "0.9590",
+   "text": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases where Newton's statement does not, for instance when force fields as well as material bodies carry momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as"
+  },
+  {
+   "order": 6,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "27",
+   "distance": "0.9793",
+   "text": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" apply to different bodies. For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding"
+  }
+ ],
+ "first_draft": "Newton’s first law states that **a body will remain at rest, or will continue moving in a straight line at a constant speed, unless a net external force acts on it**. In other words, an object’s state of motion does not change unless it is “compelled to change that state by forces impressed upon it.” [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "draft_before_gate": "Newton’s first law states that **a body remains at rest, or continues in uniform straight‑line motion at a constant speed, unless it is compelled to change that state by a force acting on it**. [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "final_answer": "Newton’s first law states that **a body remains at rest, or continues in uniform straight‑line motion at a constant speed, unless it is compelled to change that state by a force acting on it**. [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "gate": null,
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "Newton’s first law states that **a body will remain at rest, or will continue moving in a straight line at a constant speed, unless a net external force acts on it**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4737,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "In other words, an object’s state of motion does not change unless it is “compelled to change that state by forces impressed upon it.”",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "g than weight. The physics concept of force makes quantitative the everyday idea of a push or a pull. Forces in Newtonian mechanics are often due to strings and ropes, friction, muscle effort, gravity, and so forth. Like displacement, velocity, and acceleration, force is a vector quantity.\n\n== Laws "
+      }
+     ]
+    }
+   ],
+   "score": 0.5
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "Newton’s first law states that **a body remains at rest, or continues in uniform straight‑line motion at a constant speed, unless it is compelled to change that state by a force acting on it**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.6842,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "Newton’s first law states that **a body remains at rest, or continues in uniform straight‑line motion at a constant speed, unless it is compelled to change that state by a force acting on it**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.6842,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 1,
+   "recomputed_claim_count": 1,
+   "trace_score": 1.0,
+   "recomputed_score": 1.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "verified",
+  "reason": null,
+  "claims_checked": 1,
+  "claims_supported": 1,
+  "claims_flagged": 0,
+  "conflicts": 0,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 0,
+  "score_first_draft": 0.5,
+  "score_before_rewrite": 1.0,
+  "score_after_rewrite": null
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795934025.9067488
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795934025.9067488
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, what does Newton's first law state?"
+   },
+   "timestamp": 1795934025.9067488
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795934025.9067488
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "Newton's first law"
+    }
+   },
+   "timestamp": 1795934026.7250378
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795934026.7250378
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 0)\nDistance: 0.7709\nText: Source: Wikipedia, \"Newton's laws of motion\" (revision 1383155631, 2026-11-01T07:18:58Z). https://en.wikipedia.org/w/index.php?oldid=1383155631\nLicence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa..."
+   },
+   "timestamp": 1795934026.80773
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795934026.80773
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795934026.8097327
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The provided excerpts from the Wikipedia article contain the explicit statement of Newton's first law, both the original wording and a paraphrase, directly answering the query."
+   },
+   "timestamp": 1795934028.1026201
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795934028.1026201
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 2
+   },
+   "timestamp": 1795934029.1677032
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Newton’s first law states that **a body will remain at rest, or will continue moving in a straight line at a constant speed, unless a net external force acts on it**",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934029.1677032
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In other words, an object’s state of motion does not change unless it is “compelled to change that state by forces impressed upon it.”",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795934029.1677032
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 2,
+    "supported_claims": 1,
+    "unsupported_claims": [
+     "In other words, an object’s state of motion does not change unless it is “compelled to change that state by forces impressed upon it.”"
+    ],
+    "grounding_score": 0.5,
+    "conflicts_detected": [
+     "Conflict found regarding: 'In other words, an object’s state of motion does not change unless it is “compelled to change that state by forces impressed upon it.”' in wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795934029.1677032
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795934029.1677032
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 1,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795934029.1677032
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934029.1677032
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 1
+   },
+   "timestamp": 1795934040.335074
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Newton’s first law states that **a body remains at rest, or continues in uniform straight‑line motion at a constant speed, unless it is compelled to change that state by a force acting on it**",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934040.335074
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 1,
+    "supported_claims": 1,
+    "unsupported_claims": [],
+    "grounding_score": 1.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795934040.335074
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795934040.335074
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "verified",
+    "reason": null,
+    "claims_checked": 1,
+    "claims_supported": 1,
+    "claims_flagged": 0,
+    "conflicts": 0,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 0,
+    "score_first_draft": 0.5,
+    "score_before_rewrite": 1.0,
+    "score_after_rewrite": null
+   },
+   "timestamp": 1795934040.335074
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934040.335074
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934040.335074
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 6.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 3.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

@@ -1,0 +1,496 @@
+{
+ "id": "B08",
+ "status": "ok",
+ "commit": "1a84020",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B08",
+  "corpus": "B",
+  "type": "concept",
+  "question": "According to my physics documents, what do the letters in 'SUVAT' stand for?",
+  "reference_answer": "s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_equations_of_motion.txt",
+    "quote": "\"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>-phaseb\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 6646,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 6646
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934253.8875525,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "SUVAT"
+     }
+    }
+   ],
+   "end": 1795934254.6052125,
+   "duration_ms": 717,
+   "usage": {
+    "prompt_tokens": 359,
+    "completion_tokens": 87,
+    "total_tokens": 446
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934254.9050844,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The evidence explicitly states that SUVAT is an acronym where s = displacement, u = initial velocity, v = final velocity, a = acceleration, and t = time, directly answering the query.\"}",
+   "end": 1795934255.837397,
+   "duration_ms": 932,
+   "usage": {
+    "prompt_tokens": 1256,
+    "completion_tokens": 168,
+    "total_tokens": 1424
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934255.9970937,
+   "ok": true,
+   "text": "The acronym **SUVAT** is formed from the five kinematic variables that appear in the constant‑acceleration equations:\n\n- **S** – displacement (often written as *s* or *Δx*)  \n- **U** – initial velocity (the symbol *u*, sometimes *v₀*)  \n- **V** – final (or instantaneous) velocity (*v*)  \n- **A** – constant acceleration (*a*)  \n- **T** – elapsed time (*t*)\n\nThese are the quantities used in the standard SUVAT equations of motion [LOCAL: wikipedia_equations_of_motion.txt].",
+   "function_calls": [],
+   "end": 1795934260.3656306,
+   "duration_ms": 4368,
+   "usage": {
+    "prompt_tokens": 1281,
+    "completion_tokens": 206,
+    "total_tokens": 1487
+   }
+  }
+ ],
+ "llm_call_count": 3,
+ "tokens": {
+  "known_calls": 3,
+  "unknown_calls": 0,
+  "prompt_tokens": 2896,
+  "completion_tokens": 461
+ },
+ "sdk_retries": [
+  {
+   "t": 1795934256.3548942,
+   "message": "Retrying request to /openai/v1/chat/completions in 3.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "SUVAT"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_equations_of_motion.txt (Chunk 10)\nDistance: 1.2124\nText: variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equations, where \"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time. In these variables, the equations of motion would be written\nv=u+at[1]s=ut+12at2[2]s=12(u+v)t[3]v2=u2+2as[4]s=vt−12at2[5]\n\n==== Constant linear acceleration in any direction ====\n\nThe initial position, initial velocity, and acceleration vectors need not be co\n\n[Evidence 2]\nSource: wikipedia_equations_of_motion.txt (Chunk 9)\nDistance: 1.3764\nText: g is used. Note that each of the equations contains four of the five variables, so in this situation it is sufficient to know three out of the five variables to calculate the remaining two.\nIn some programs, such as the IGCSE Physics and IB DP Physics programs (international programs but especially popular in the UK and Europe), the same formulae would be written with a different set of preferred variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equati\n\n[Evidence 3]\nSource: wikipedia_equations_of_motion.txt (Chunk 8)\nDistance: 1.5952\nText: 1]r=r0+v0t+12at2[2]r=r0+12(v+v0)t[3]v2=v02+2a(r−r0)[4]r=r0+vt−12at2[5]\nwhere:\n\nr0 is the particle's initial position\nr is the particle's final position\nv0 is the particle's initial velocity\nv is the particle's final velocity\na is the particle's acceleration\nt is the time interval\n\nHere a is constant acceleration, or in the case of bodies moving under the influence of gravity, the standard gravity g is used. Note that each of the equations contains four of the five variables, so in this situation\n\n[Evidence 4]\nSource: wikipedia_work_physics.txt (Chunk 14)\nDistance: 1.6599\nText: raint forces ==\nConstraint forces determine the object's displacement in the system, limiting it within a range. For example, in the case of a slope plus gravity, the object is stuck to the slope and, when attached to a taut string, it cannot move in an outwards direction to make the string any 'tauter'. It eliminates all displacements in that direction, that is, the velocity in the direction of the constraint is limited to 0, so that the constraint forces do not perform work on the system.\nFor \n\n[Evidence 5]\nSource: wikipedia_work_physics.txt (Chunk 38)\nDistance: 1.7323\nText: product of this equation with the velocity, V = (vx, vy, vz), yields\nwvz=mV˙V,\nwhere V is the magnitude of V. The constraint forces between the vehicle and the road cancel from this equation because R ⋅ V = 0, which means they do no work.\nIntegrate both sides to obtain\n∫t1t2wvzdt=m2V2(t2)−m2V2(t1).\nThe weight force w is constant along the trajectory and the integral of the vertical velocity is the vertical distance; therefore,\nwΔz=m2V2.\nRecall that V(t1) = 0. Notice that this result does not dep\n\n[Evidence 6]\nSource: wikipedia_equations_of_motion.txt (Chunk 2)\nDistance: 1.7406\nText: ient variables characteristic of the physical system. The functions are defined in a Euclidean space in classical mechanics, but are replaced by curved spaces in relativity. If the dynamics of a system is known, the equations are the solutions for the differential equations describing the motion of the dynamics.\n\n== Kinematic equations for one particle ==\n=== Kinematic quantities ===\n\nFrom the instantaneous position r = r(t), instantaneous meaning at an instant value of time t, the instantaneous"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "10",
+   "distance": "1.2124",
+   "text": "variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equations, where \"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time. In these variables, the equations of motion would be written\nv=u+at[1]s=ut+12at2[2]s=12(u+v)t[3]v2=u2+2as[4]s=vt−12at2[5]\n\n==== Constant linear acceleration in any direction ====\n\nThe initial position, initial velocity, and acceleration vectors need not be co"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "9",
+   "distance": "1.3764",
+   "text": "g is used. Note that each of the equations contains four of the five variables, so in this situation it is sufficient to know three out of the five variables to calculate the remaining two.\nIn some programs, such as the IGCSE Physics and IB DP Physics programs (international programs but especially popular in the UK and Europe), the same formulae would be written with a different set of preferred variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equati"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "8",
+   "distance": "1.5952",
+   "text": "1]r=r0+v0t+12at2[2]r=r0+12(v+v0)t[3]v2=v02+2a(r−r0)[4]r=r0+vt−12at2[5]\nwhere:\n\nr0 is the particle's initial position\nr is the particle's final position\nv0 is the particle's initial velocity\nv is the particle's final velocity\na is the particle's acceleration\nt is the time interval\n\nHere a is constant acceleration, or in the case of bodies moving under the influence of gravity, the standard gravity g is used. Note that each of the equations contains four of the five variables, so in this situation"
+  },
+  {
+   "order": 4,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "14",
+   "distance": "1.6599",
+   "text": "raint forces ==\nConstraint forces determine the object's displacement in the system, limiting it within a range. For example, in the case of a slope plus gravity, the object is stuck to the slope and, when attached to a taut string, it cannot move in an outwards direction to make the string any 'tauter'. It eliminates all displacements in that direction, that is, the velocity in the direction of the constraint is limited to 0, so that the constraint forces do not perform work on the system.\nFor"
+  },
+  {
+   "order": 5,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "38",
+   "distance": "1.7323",
+   "text": "product of this equation with the velocity, V = (vx, vy, vz), yields\nwvz=mV˙V,\nwhere V is the magnitude of V. The constraint forces between the vehicle and the road cancel from this equation because R ⋅ V = 0, which means they do no work.\nIntegrate both sides to obtain\n∫t1t2wvzdt=m2V2(t2)−m2V2(t1).\nThe weight force w is constant along the trajectory and the integral of the vertical velocity is the vertical distance; therefore,\nwΔz=m2V2.\nRecall that V(t1) = 0. Notice that this result does not dep"
+  },
+  {
+   "order": 6,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.7406",
+   "text": "ient variables characteristic of the physical system. The functions are defined in a Euclidean space in classical mechanics, but are replaced by curved spaces in relativity. If the dynamics of a system is known, the equations are the solutions for the differential equations describing the motion of the dynamics.\n\n== Kinematic equations for one particle ==\n=== Kinematic quantities ===\n\nFrom the instantaneous position r = r(t), instantaneous meaning at an instant value of time t, the instantaneous"
+  }
+ ],
+ "first_draft": "The acronym **SUVAT** is formed from the five kinematic variables that appear in the constant‑acceleration equations:\n\n- **S** – displacement (often written as *s* or *Δx*)  \n- **U** – initial velocity (the symbol *u*, sometimes *v₀*)  \n- **V** – final (or instantaneous) velocity (*v*)  \n- **A** – constant acceleration (*a*)  \n- **T** – elapsed time (*t*)\n\nThese are the quantities used in the standard SUVAT equations of motion [LOCAL: wikipedia_equations_of_motion.txt].",
+ "draft_before_gate": "The acronym **SUVAT** is formed from the five kinematic variables that appear in the constant‑acceleration equations:\n\n- **S** – displacement (often written as *s* or *Δx*)  \n- **U** – initial velocity (the symbol *u*, sometimes *v₀*)  \n- **V** – final (or instantaneous) velocity (*v*)  \n- **A** – constant acceleration (*a*)  \n- **T** – elapsed time (*t*)\n\nThese are the quantities used in the standard SUVAT equations of motion [LOCAL: wikipedia_equations_of_motion.txt].",
+ "final_answer": "The acronym **SUVAT** is formed from the five kinematic variables that appear in the constant‑acceleration equations:\n\n- **S** – displacement (often written as *s* or *Δx*)  \n- **U** – initial velocity (the symbol *u*, sometimes *v₀*)  \n- **V** – final (or instantaneous) velocity (*v*)  \n- **A** – constant acceleration (*a*)  \n- **T** – elapsed time (*t*)\n\nThese are the quantities used in the standard SUVAT equations of motion [LOCAL: wikipedia_equations_of_motion.txt].",
+ "gate": null,
+ "checker": {
+  "first_draft": {
+   "claims": null,
+   "score": null
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "- **S** – displacement (often written as *s* or *Δx*)  \n- **U** – initial velocity (the symbol *u*, sometimes *v₀*)  \n- **V** – final (or instantaneous) velocity (*v*)  \n- **A** – constant acceleration (*a*)  \n- **T** – elapsed time (*t*)",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.6923,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "These are the quantities used in the standard SUVAT equations of motion",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5714,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "- **S** – displacement (often written as *s* or *Δx*)  \n- **U** – initial velocity (the symbol *u*, sometimes *v₀*)  \n- **V** – final (or instantaneous) velocity (*v*)  \n- **A** – constant acceleration (*a*)  \n- **T** – elapsed time (*t*)",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.6923,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "These are the quantities used in the standard SUVAT equations of motion",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5714,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt",
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 2,
+   "recomputed_claim_count": 2,
+   "trace_score": 1.0,
+   "recomputed_score": 1.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_equations_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_equations_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "verified",
+  "reason": null,
+  "claims_checked": 2,
+  "claims_supported": 2,
+  "claims_flagged": 0,
+  "conflicts": 0,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": false,
+  "sections_rewritten": 0,
+  "score_first_draft": 1.0,
+  "score_before_rewrite": 1.0,
+  "score_after_rewrite": null
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795934253.7266505
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795934253.7286701
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, what do the letters in 'SUVAT' stand for?"
+   },
+   "timestamp": 1795934253.7286701
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795934253.7286701
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "SUVAT"
+    }
+   },
+   "timestamp": 1795934254.6052125
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795934254.6052125
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_equations_of_motion.txt (Chunk 10)\nDistance: 1.2124\nText: variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equations, where \"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity..."
+   },
+   "timestamp": 1795934254.6648188
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795934254.666404
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_equations_of_motion.txt",
+     "wikipedia_equations_of_motion.txt",
+     "wikipedia_equations_of_motion.txt",
+     "wikipedia_work_physics.txt",
+     "wikipedia_work_physics.txt",
+     "wikipedia_equations_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795934254.6674116
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The evidence explicitly states that SUVAT is an acronym where s = displacement, u = initial velocity, v = final velocity, a = acceleration, and t = time, directly answering the query."
+   },
+   "timestamp": 1795934255.837397
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795934255.837397
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 2
+   },
+   "timestamp": 1795934260.3656306
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "- **S** – displacement (often written as *s* or *Δx*)  \n- **U** – initial velocity (the symbol *u*, sometimes *v₀*)  \n- **V** – final (or instantaneous) velocity (*v*)  \n- **A** – constant acceleration (*a*)  \n- **T** – elapsed time (*t*)",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934260.3700984
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "These are the quantities used in the standard SUVAT equations of motion",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934260.3700984
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 2,
+    "supported_claims": 2,
+    "unsupported_claims": [],
+    "grounding_score": 1.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795934260.3700984
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795934260.3700984
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 2,
+   "details": {
+    "status": "verified",
+    "reason": null,
+    "claims_checked": 2,
+    "claims_supported": 2,
+    "claims_flagged": 0,
+    "conflicts": 0,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": false,
+    "sections_rewritten": 0,
+    "score_first_draft": 1.0,
+    "score_before_rewrite": 1.0,
+    "score_after_rewrite": null
+   },
+   "timestamp": 1795934260.3700984
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795934260.3700984
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795934260.3700984
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 3.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

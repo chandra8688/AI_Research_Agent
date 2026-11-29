@@ -1,0 +1,561 @@
+{
+ "id": "B04",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B04",
+  "corpus": "B",
+  "type": "concept",
+  "question": "According to my physics documents, what is the SI unit of work and how is it defined?",
+  "reference_answer": "The joule (J): the work done when the point of application of one newton of force moves one metre in the direction of the force.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_work_physics.txt",
+    "quote": "The SI unit of work is the joule (J), named after English physicist James Prescott Joule (1818–1889). According to the International Bureau of Weights and Measures it is defined as \"the work done when the point of application of 1 MKS unit of force [newton] moves a distance of 1 metre in the direction of the force.\""
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 4478,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 4478
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895953.643739,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "SI unit of work definition"
+     }
+    }
+   ],
+   "end": 1795895954.4635284,
+   "duration_ms": 819,
+   "usage": {
+    "prompt_tokens": 360,
+    "completion_tokens": 97,
+    "total_tokens": 457
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895955.2530327,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The supplied text explicitly states that the SI unit of work is the joule (J) and provides the definition: 'the work done when the point of application of 1 MKS unit of force [newton] moves a distance of 1 metre in the direction of the force.' This fully answers the query.\"}",
+   "end": 1795895956.1057541,
+   "duration_ms": 852,
+   "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 218,
+    "total_tokens": 1062
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895956.6549768,
+   "ok": true,
+   "text": "The SI unit of work is the **joule (J)**.  \n\nAccording to the International Bureau of Weights and Measures the joule is defined as  \n\n> “the work done when the point of application of 1 MKS unit of force (newton) moves a distance of 1 metre in the direction of the force.”  \n\nIn symbols, 1 J = 1 N · m, where the newton (N) is the SI unit of force and the metre (m) is the unit of distance. The joule is thus the same unit used for energy, because work and energy are quantitatively equivalent physical concepts.  \n\n*Source: [LOCAL: wikipedia_work_physics.txt]*",
+   "function_calls": [],
+   "end": 1795895957.558557,
+   "duration_ms": 903,
+   "usage": {
+    "prompt_tokens": 872,
+    "completion_tokens": 155,
+    "total_tokens": 1027
+   }
+  }
+ ],
+ "llm_call_count": 3,
+ "tokens": {
+  "known_calls": 3,
+  "unknown_calls": 0,
+  "prompt_tokens": 2076,
+  "completion_tokens": 470
+ },
+ "sdk_retries": [],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "SI unit of work definition"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_work_physics.txt (Chunk 5)\nDistance: 0.6869\nText: k is a scalar quantity, so it has only magnitude and no direction. Work transfers energy from one place to another, or one form to another. The SI unit of work is the joule (J), the same unit as for energy.\n\n== Units ==\nThe SI unit of work is the joule (J), named after English physicist James Prescott Joule (1818–1889). According to the International Bureau of Weights and Measures it is defined as \"the work done when the point of application of 1 MKS unit of force [newton] moves a distance of 1 \n\n[Evidence 2]\nSource: wikipedia_work_physics.txt (Chunk 6)\nDistance: 0.7053\nText:  \"the work done when the point of application of 1 MKS unit of force [newton] moves a distance of 1 metre in the direction of the force.\"\nThe dimensionally equivalent newton-metre (N⋅m) is sometimes used as the measuring unit for work, but this can be confused with the measurement unit of torque. Usage of N⋅m is discouraged by the SI authority, since it can lead to confusion as to whether the quantity expressed in newton-metres is a torque measurement, or a measurement of work.\nAnother unit for \n\n[Evidence 3]\nSource: wikipedia_work_physics.txt (Chunk 7)\nDistance: 0.7088\nText: tity expressed in newton-metres is a torque measurement, or a measurement of work.\nAnother unit for work is the foot-pound, which comes from the English system of measurement. As the unit name suggests, it is the product of pounds for the unit of force and feet for the unit of displacement. One joule is approximately equal to 0.7376 ft-lbs.\nNon-SI units of work include the erg, the foot-pound, the foot-poundal, the kilowatt hour, the litre-atmosphere, and the horsepower-hour. Due to work having "
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "5",
+   "distance": "0.6869",
+   "text": "k is a scalar quantity, so it has only magnitude and no direction. Work transfers energy from one place to another, or one form to another. The SI unit of work is the joule (J), the same unit as for energy.\n\n== Units ==\nThe SI unit of work is the joule (J), named after English physicist James Prescott Joule (1818–1889). According to the International Bureau of Weights and Measures it is defined as \"the work done when the point of application of 1 MKS unit of force [newton] moves a distance of 1"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "6",
+   "distance": "0.7053",
+   "text": "\"the work done when the point of application of 1 MKS unit of force [newton] moves a distance of 1 metre in the direction of the force.\"\nThe dimensionally equivalent newton-metre (N⋅m) is sometimes used as the measuring unit for work, but this can be confused with the measurement unit of torque. Usage of N⋅m is discouraged by the SI authority, since it can lead to confusion as to whether the quantity expressed in newton-metres is a torque measurement, or a measurement of work.\nAnother unit for"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "7",
+   "distance": "0.7088",
+   "text": "tity expressed in newton-metres is a torque measurement, or a measurement of work.\nAnother unit for work is the foot-pound, which comes from the English system of measurement. As the unit name suggests, it is the product of pounds for the unit of force and feet for the unit of displacement. One joule is approximately equal to 0.7376 ft-lbs.\nNon-SI units of work include the erg, the foot-pound, the foot-poundal, the kilowatt hour, the litre-atmosphere, and the horsepower-hour. Due to work having"
+  }
+ ],
+ "first_draft": "The SI unit of work is the **joule (J)**.  \n\nAccording to the International Bureau of Weights and Measures the joule is defined as  \n\n> “the work done when the point of application of 1 MKS unit of force (newton) moves a distance of 1 metre in the direction of the force.”  \n\nIn symbols, 1 J = 1 N · m, where the newton (N) is the SI unit of force and the metre (m) is the unit of distance. The joule is thus the same unit used for energy, because work and energy are quantitatively equivalent physical concepts.  \n\n*Source: [LOCAL: wikipedia_work_physics.txt]*",
+ "draft_before_gate": "The SI unit of work is the **joule (J)**.  \n\nAccording to the International Bureau of Weights and Measures the joule is defined as  \n\n> “the work done when the point of application of 1 MKS unit of force (newton) moves a distance of 1 metre in the direction of the force.”  \n\nIn symbols, 1 J = 1 N · m, where the newton (N) is the SI unit of force and the metre (m) is the unit of distance. The joule is thus the same unit used for energy, because work and energy are quantitatively equivalent physical concepts.  \n\n*Source: [LOCAL: wikipedia_work_physics.txt]*",
+ "final_answer": "The SI unit of work is the **joule (J)**.  \n\nAccording to the International Bureau of Weights and Measures the joule is defined as  \n\n> “the work done when the point of application of 1 MKS unit of force (newton) moves a distance of 1 metre in the direction of the force.”  \n\nIn symbols, 1 J = 1 N · m, where the newton (N) is the SI unit of force and the metre (m) is the unit of distance. The joule is thus the same unit used for energy, because work and energy are quantitatively equivalent physical concepts.  \n\n*Source: [LOCAL: wikipedia_work_physics.txt]*",
+ "gate": null,
+ "checker": {
+  "first_draft": {
+   "claims": null,
+   "score": null
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "The SI unit of work is the **joule (J)**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "According to the International Bureau of Weights and Measures the joule is defined as",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "> “the work done when the point of application of 1 MKS unit of force (newton) moves a distance of 1 metre in the direction of the force.”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "In symbols, 1 J = 1 N · m, where the newton (N) is the SI unit of force and the metre (m) is the unit of distance",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7143,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The joule is thus the same unit used for energy, because work and energy are quantitatively equivalent physical concepts",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4167,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "The SI unit of work is the **joule (J)**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "According to the International Bureau of Weights and Measures the joule is defined as",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "> “the work done when the point of application of 1 MKS unit of force (newton) moves a distance of 1 metre in the direction of the force.”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "In symbols, 1 J = 1 N · m, where the newton (N) is the SI unit of force and the metre (m) is the unit of distance",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7143,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The joule is thus the same unit used for energy, because work and energy are quantitatively equivalent physical concepts",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4167,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 5,
+   "recomputed_claim_count": 5,
+   "trace_score": 1.0,
+   "recomputed_score": 1.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "verified",
+  "reason": null,
+  "claims_checked": 5,
+  "claims_supported": 5,
+  "claims_flagged": 0,
+  "conflicts": 0,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": false,
+  "sections_rewritten": 0,
+  "score_first_draft": 1.0,
+  "score_before_rewrite": 1.0,
+  "score_after_rewrite": null
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795895953.0876896
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795895953.0888247
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, what is the SI unit of work and how is it defined?"
+   },
+   "timestamp": 1795895953.0888247
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795895953.0888247
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "SI unit of work definition"
+    }
+   },
+   "timestamp": 1795895954.4696171
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895954.4696171
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_work_physics.txt (Chunk 5)\nDistance: 0.6869\nText: k is a scalar quantity, so it has only magnitude and no direction. Work transfers energy from one place to another, or one form to another. The SI unit of work is the joule (J), the same unit as for energy.\n\n== Units ==..."
+   },
+   "timestamp": 1795895954.6446638
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895954.6446638
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_work_physics.txt",
+     "wikipedia_work_physics.txt",
+     "wikipedia_work_physics.txt"
+    ]
+   },
+   "timestamp": 1795895954.6446638
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The supplied text explicitly states that the SI unit of work is the joule (J) and provides the definition: 'the work done when the point of application of 1 MKS unit of force [newton] moves a distance of 1 metre in the direction of the force.' This fully answers the query."
+   },
+   "timestamp": 1795895956.1057541
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895956.1057541
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 5
+   },
+   "timestamp": 1795895957.5595791
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The SI unit of work is the **joule (J)**",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "According to the International Bureau of Weights and Measures the joule is defined as",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "> “the work done when the point of application of 1 MKS unit of force (newton) moves a distance of 1 metre in the direction of the force.”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In symbols, 1 J = 1 N · m, where the newton (N) is the SI unit of force and the metre (m) is the unit of distance",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The joule is thus the same unit used for energy, because work and energy are quantitatively equivalent physical concepts",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 5,
+    "supported_claims": 5,
+    "unsupported_claims": [],
+    "grounding_score": 1.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 2,
+   "details": {
+    "status": "verified",
+    "reason": null,
+    "claims_checked": 5,
+    "claims_supported": 5,
+    "claims_flagged": 0,
+    "conflicts": 0,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": false,
+    "sections_rewritten": 0,
+    "score_first_draft": 1.0,
+    "score_before_rewrite": 1.0,
+    "score_after_rewrite": null
+   },
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895957.5615985
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895957.5615985
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

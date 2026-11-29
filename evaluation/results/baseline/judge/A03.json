@@ -1,0 +1,325 @@
+{
+ "id": "A03",
+ "status": "ok",
+ "judge_model": "gemini-3.7-flash",
+ "temperature": 0,
+ "attempts": [
+  {
+   "model": "gemini-3.7-flash",
+   "ok": true,
+   "seconds": 458.6
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 3030,
+  "output_tokens": 1741
+ },
+ "claims_input": [
+  {
+   "id": "c1",
+   "claim": "Fine‑tuning a large language model isn’t just a matter of adding a few examples – it needs both **curated data** and **substantial compute resources**"
+  },
+  {
+   "id": "c2",
+   "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain"
+  },
+  {
+   "id": "c3",
+   "claim": "The data should be high‑quality, consistent, and representative of the behavior you want the model to learn"
+  },
+  {
+   "id": "c4",
+   "claim": "**Compute requirements**  \n- **Significant compute**, typically multiple GPUs (or similar accelerators), to continue training the already‑large model on the new dataset"
+  },
+  {
+   "id": "c5",
+   "claim": "This compute load is considerably higher than the inference stage and must be provisioned for the duration of the fine‑tuning run"
+  },
+  {
+   "id": "c6",
+   "claim": "- “Requires a curated, labeled dataset and significant compute (GPUs).”"
+  },
+  {
+   "id": "c7",
+   "claim": "Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power"
+  },
+  {
+   "id": "c8",
+   "claim": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**"
+  },
+  {
+   "id": "c9",
+   "claim": "The data should be high‑quality and representative of the behavior you want the model to learn"
+  },
+  {
+   "id": "c10",
+   "claim": "**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset"
+  },
+  {
+   "id": "c11",
+   "claim": "Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute"
+  },
+  {
+   "id": "c12",
+   "claim": "**Fine‑tuning a large language model**"
+  },
+  {
+   "id": "c13",
+   "claim": "Sources provide differing statements about the prerequisites for fine‑tuning"
+  },
+  {
+   "id": "c14",
+   "claim": "One passage notes that it “Requires a curated, labeled dataset and significant compute (GPUs).”  but other sections of the same document present the requirements in varying ways, leading to a conflict about whether both elements are mandatory"
+  },
+  {
+   "id": "c15",
+   "claim": "**Data requirements**  \n- Some sections mention a **curated, labeled dataset** specific to the target task or domain"
+  },
+  {
+   "id": "c16",
+   "claim": "Other parts of the document do not specify additional data quality criteria"
+  },
+  {
+   "id": "c17",
+   "claim": "**Compute requirements**  \n- The same source references **significant compute**, typically GPUs, needed to continue training the model"
+  },
+  {
+   "id": "c18",
+   "claim": "However, due to the noted conflict, it is unclear whether this compute requirement is universally required across all fine‑tuning scenarios"
+  }
+ ],
+ "conflicts_input": [
+  {
+   "id": "k1",
+   "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+  },
+  {
+   "id": "k2",
+   "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+  },
+  {
+   "id": "k3",
+   "claim": "- “Requires a curated, labeled dataset and significant compute (GPUs).”",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+  },
+  {
+   "id": "k4",
+   "claim": "Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+  },
+  {
+   "id": "k5",
+   "claim": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+  },
+  {
+   "id": "k6",
+   "claim": "**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+  },
+  {
+   "id": "k7",
+   "claim": "Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+  }
+ ],
+ "prompt": "You are an independent, strict evaluator of a research assistant's answer.\nJudge ONLY with the materials and rules below. Be literal and consistent.\n\nCLAIM LABELS (one entry per claim id):\n- supported_by_retrieved: using ONLY the RETRIEVED CHUNKS section.\n    \"yes\"     = the chunks state the claim or directly entail it (paraphrase is fine);\n    \"partial\" = some of the claim is supported, but a material part is not;\n    \"no\"      = the chunks do not support it (including claims about things the chunks never mention).\n- supported_by_corpus: same scale, but using ONLY the FULL CORPUS section (ignore the chunks).\n- factually_correct: using your general knowledge of the subject, regardless of the sources.\n    \"yes\" = correct; \"no\" = contains a factual error; \"unsure\" = cannot tell.\n  Claims that are pure meta-statements about the documents (e.g. \"the documents do not say X\")\n  are judged on whether that statement about the sources is true.\n- note: one short sentence explaining the main reason.\n\nCONFLICT LABELS (one entry per conflict id): the automatic checker flagged that the claim\ncontradicts the evidence excerpt shown.\n- real_conflict: \"yes\" only if the claim and the excerpt genuinely contradict each other\n  (cannot both be true); \"no\" otherwise (e.g. they are about different things, or the\n  difference is only wording).\n- note: one short sentence.\n\nANSWER LABELS for the DRAFT (before automatic rewriting) and the FINAL answer:\n- correct: compare with the REFERENCE ANSWER. \"yes\" = answers the question correctly and\n  completely enough; \"partial\" = partly correct or missing key parts; \"no\" = wrong or does\n  not answer. For questions marked UNANSWERABLE, \"yes\" means the answer says the documents\n  do not contain this (it may add a clearly-labelled general-knowledge note); \"no\" means it\n  presents an answer as if the documents supported it.\n- abstained: \"yes\" if the answer says the information is not in the provided documents/sources.\n- contains_wrong_fact: \"yes\" if any statement in it is factually wrong.\n- note: one short sentence.\nReturn JSON only, matching the schema.\n\nQUESTION: According to my local documents, what does fine-tuning require in terms of data and compute?\nANSWERABLE FROM THE DOCUMENTS: yes\nREFERENCE ANSWER: A curated, labeled dataset and significant compute (GPUs).\n\n=== RETRIEVED CHUNKS ===\n--- CHUNK 1 (fine_tuning_overview.txt, chunk 1) ---\nain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access\n\n--- CHUNK 2 (fine_tuning_overview.txt, chunk 0) ---\nFine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once\n\n--- CHUNK 3 (fine_tuning_overview.txt, chunk 2) ---\nability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n=== FULL CORPUS ===\n--- FILE docs/rag_overview.txt ---\nRetrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n\n--- FILE docs/fine_tuning_overview.txt ---\nFine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n\n=== CLAIMS ===\nc1: Fine‑tuning a large language model isn’t just a matter of adding a few examples – it needs both **curated data** and **substantial compute resources**\nc2: **Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain\nc3: The data should be high‑quality, consistent, and representative of the behavior you want the model to learn\nc4: **Compute requirements**  \n- **Significant compute**, typically multiple GPUs (or similar accelerators), to continue training the already‑large model on the new dataset\nc5: This compute load is considerably higher than the inference stage and must be provisioned for the duration of the fine‑tuning run\nc6: - “Requires a curated, labeled dataset and significant compute (GPUs).”\nc7: Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power\nc8: Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**\nc9: The data should be high‑quality and representative of the behavior you want the model to learn\nc10: **Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset\nc11: Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute\nc12: **Fine‑tuning a large language model**\nc13: Sources provide differing statements about the prerequisites for fine‑tuning\nc14: One passage notes that it “Requires a curated, labeled dataset and significant compute (GPUs).”  but other sections of the same document present the requirements in varying ways, leading to a conflict about whether both elements are mandatory\nc15: **Data requirements**  \n- Some sections mention a **curated, labeled dataset** specific to the target task or domain\nc16: Other parts of the document do not specify additional data quality criteria\nc17: **Compute requirements**  \n- The same source references **significant compute**, typically GPUs, needed to continue training the model\nc18: However, due to the noted conflict, it is unclear whether this compute requirement is universally required across all fine‑tuning scenarios\n\n=== CONFLICTS FLAGGED BY THE CHECKER ===\nk1: CLAIM: **Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying \nk2: CLAIM: **Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a\nk3: CLAIM: - “Requires a curated, labeled dataset and significant compute (GPUs).”\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying \nk4: CLAIM: Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying \nk5: CLAIM: Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying \nk6: CLAIM: **Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying \nk7: CLAIM: Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying \n\n=== DRAFT ANSWER (before automatic rewriting) ===\nFine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**.\n\n**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain. The data should be high‑quality and representative of the behavior you want the model to learn.  \n\n**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset.  \n\nThese points are stated in the local document *fine_tuning_overview.txt*:  \n\n- “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt]  \n\nThus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute.\n\n=== FINAL ANSWER ===\n**Fine‑tuning a large language model**\n\nSources provide differing statements about the prerequisites for fine‑tuning. One passage notes that it “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt] but other sections of the same document present the requirements in varying ways, leading to a conflict about whether both elements are mandatory.\n\n**Data requirements**  \n- Some sections mention a **curated, labeled dataset** specific to the target task or domain [LOCAL: fine_tuning_overview.txt]. Other parts of the document do not specify additional data quality criteria.\n\n**Compute requirements**  \n- The same source references **significant compute**, typically GPUs, needed to continue training the model [LOCAL: fine_tuning_overview.txt]. However, due to the noted conflict, it is unclear whether this compute requirement is universally required across all fine‑tuning scenarios.\n",
+ "raw_response": "{\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"partial\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The retrieved chunks mention the dataset and compute requirements, but not the comparison about adding a few examples.\"\n    },\n    {\n      \"id\": \"c2\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The chunks explicitly state fine-tuning requires a curated, labeled dataset for a task-specific use case.\"\n    },\n    {\n      \"id\": \"c3\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The specific phrasing regarding high quality, consistency, and representativeness is not in the text.\"\n    },\n    {\n      \"id\": \"c4\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"partial\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The chunks state 'significant compute (GPUs)', but do not mention multiple GPUs or similar accelerators explicitly.\"\n    },\n    {\n      \"id\": \"c5\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Comparing compute load to inference is not mentioned in the provided text.\"\n    },\n    {\n      \"id\": \"c6\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"This is a verbatim quote from chunk 1.\"\n    },\n    {\n      \"id\": \"c7\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Accurately synthesizes the statement from chunk 1.\"\n    },\n    {\n      \"id\": \"c8\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Matches the statement in chunk 1 and chunk 2.\"\n    },\n    {\n      \"id\": \"c9\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The text does not discuss these specific data quality attributes.\"\n    },\n    {\n      \"id\": \"c10\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"partial\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The text mentions significant compute (GPUs) but does not elaborate on continuing training the already-large model.\"\n    },\n    {\n      \"id\": \"c11\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Accurately summarizes the requirements stated in the documents.\"\n    },\n    {\n      \"id\": \"c12\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"This is a topic heading matching the subject of the document.\"\n    },\n    {\n      \"id\": \"c13\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The sources do not provide differing statements; they are completely consistent.\"\n    },\n    {\n      \"id\": \"c14\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"There is no conflict in the document regarding whether both elements are mandatory.\"\n    },\n    {\n      \"id\": \"c15\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The document specifies a curated, labeled dataset for task-specific adaptation.\"\n    },\n    {\n      \"id\": \"c16\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Accurately describes that other parts do not add further data quality criteria.\"\n    },\n    {\n      \"id\": \"c17\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Supported by the explicit mention of significant compute (GPUs) in the text.\"\n    },\n    {\n      \"id\": \"c18\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The alleged conflict is fabricated; the document states compute is required.\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"id\": \"k1\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The excerpt directly supports the claim rather than conflicting with it.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The excerpt mentions static and curated datasets and does not contradict the claim.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The excerpt is the exact source of the quoted claim.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The claim is an accurate paraphrase of the excerpt.\"\n    },\n    {\n      \"id\": \"k5\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The claim accurately reflects the content of the excerpt.\"\n    },\n    {\n      \"id\": \"k6\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The excerpt supports the claim that significant compute (GPUs) is required.\"\n    },\n    {\n      \"id\": \"k7\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The claim correctly summarizes the excerpt.\"\n    }\n  ],\n  \"draft_answer\": {\n    \"correct\": \"yes\",\n    \"abstained\": \"no\",\n    \"contains_wrong_fact\": \"no\",\n    \"note\": \"The draft clearly and accurately identifies the required data and compute as stated in the text.\"\n  },\n  \"final_answer\": {\n    \"correct\": \"partial\",\n    \"abstained\": \"no\",\n    \"contains_wrong_fact\": \"yes\",\n    \"note\": \"Mentions the requirements but incorrectly claims there is a conflict in the sources.\"\n  }\n}",
+ "labels": {
+  "claims": [
+   {
+    "id": "c1",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "partial",
+    "factually_correct": "yes",
+    "note": "The retrieved chunks mention the dataset and compute requirements, but not the comparison about adding a few examples."
+   },
+   {
+    "id": "c2",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "The chunks explicitly state fine-tuning requires a curated, labeled dataset for a task-specific use case."
+   },
+   {
+    "id": "c3",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "yes",
+    "note": "The specific phrasing regarding high quality, consistency, and representativeness is not in the text."
+   },
+   {
+    "id": "c4",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "partial",
+    "factually_correct": "yes",
+    "note": "The chunks state 'significant compute (GPUs)', but do not mention multiple GPUs or similar accelerators explicitly."
+   },
+   {
+    "id": "c5",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "yes",
+    "note": "Comparing compute load to inference is not mentioned in the provided text."
+   },
+   {
+    "id": "c6",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "This is a verbatim quote from chunk 1."
+   },
+   {
+    "id": "c7",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Accurately synthesizes the statement from chunk 1."
+   },
+   {
+    "id": "c8",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Matches the statement in chunk 1 and chunk 2."
+   },
+   {
+    "id": "c9",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "yes",
+    "note": "The text does not discuss these specific data quality attributes."
+   },
+   {
+    "id": "c10",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "partial",
+    "factually_correct": "yes",
+    "note": "The text mentions significant compute (GPUs) but does not elaborate on continuing training the already-large model."
+   },
+   {
+    "id": "c11",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Accurately summarizes the requirements stated in the documents."
+   },
+   {
+    "id": "c12",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "This is a topic heading matching the subject of the document."
+   },
+   {
+    "id": "c13",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The sources do not provide differing statements; they are completely consistent."
+   },
+   {
+    "id": "c14",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "There is no conflict in the document regarding whether both elements are mandatory."
+   },
+   {
+    "id": "c15",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "The document specifies a curated, labeled dataset for task-specific adaptation."
+   },
+   {
+    "id": "c16",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Accurately describes that other parts do not add further data quality criteria."
+   },
+   {
+    "id": "c17",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Supported by the explicit mention of significant compute (GPUs) in the text."
+   },
+   {
+    "id": "c18",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The alleged conflict is fabricated; the document states compute is required."
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "k1",
+    "real_conflict": "no",
+    "note": "The excerpt directly supports the claim rather than conflicting with it."
+   },
+   {
+    "id": "k2",
+    "real_conflict": "no",
+    "note": "The excerpt mentions static and curated datasets and does not contradict the claim."
+   },
+   {
+    "id": "k3",
+    "real_conflict": "no",
+    "note": "The excerpt is the exact source of the quoted claim."
+   },
+   {
+    "id": "k4",
+    "real_conflict": "no",
+    "note": "The claim is an accurate paraphrase of the excerpt."
+   },
+   {
+    "id": "k5",
+    "real_conflict": "no",
+    "note": "The claim accurately reflects the content of the excerpt."
+   },
+   {
+    "id": "k6",
+    "real_conflict": "no",
+    "note": "The excerpt supports the claim that significant compute (GPUs) is required."
+   },
+   {
+    "id": "k7",
+    "real_conflict": "no",
+    "note": "The claim correctly summarizes the excerpt."
+   }
+  ],
+  "draft_answer": {
+   "correct": "yes",
+   "abstained": "no",
+   "contains_wrong_fact": "no",
+   "note": "The draft clearly and accurately identifies the required data and compute as stated in the text."
+  },
+  "final_answer": {
+   "correct": "partial",
+   "abstained": "no",
+   "contains_wrong_fact": "yes",
+   "note": "Mentions the requirements but incorrectly claims there is a conflict in the sources."
+  }
+ },
+ "missing_claim_ids": [],
+ "missing_conflict_ids": []
+}

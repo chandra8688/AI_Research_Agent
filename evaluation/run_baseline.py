@@ -27,7 +27,10 @@ Corpus B uses a separate store at evaluation/.chroma_physics built from
 evaluation/corpus_physics/*.txt; only settings.chroma_persist_directory is
 pointed at it while those cases run. The production store is not modified.
 
-Usage:  python evaluation/run_baseline.py [--only A01,B14] [--force] [--pause 20]
+Usage:  python evaluation/run_baseline.py [--only A01,B14] [--force] [--pause 20] [--out DIR]
+
+Phase B re-runs: copy this file into another checkout's evaluation/ folder (with the cases file,
+corpus_physics/ and .chroma_physics/) and pass --out, so the app code under test is that checkout's.
 """
 import argparse
 import inspect
@@ -365,9 +368,10 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--pause", type=int, default=20, help="seconds between cases (free-tier quotas)")
+    ap.add_argument("--out", default=OUT_DIR, help="output folder (default: results/baseline)")
     args = ap.parse_args()
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(args.out, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     app_commit = subprocess.run(["git", "merge-base", "HEAD", "master"], capture_output=True, text=True).stdout.strip()[:7]
     cases = [json.loads(l) for l in open(CASES_FILE, encoding="utf-8")]
@@ -383,7 +387,7 @@ def main():
     embed_chunks([Document(content="warm up")])  # load the embedding model once, like a warm server
 
     for i, case in enumerate(cases):
-        path = os.path.join(OUT_DIR, f"{case['id']}.json")
+        path = os.path.join(args.out, f"{case['id']}.json")
         if os.path.exists(path) and not args.force:
             prev = json.load(open(path, encoding="utf-8"))
             if prev.get("status") == "ok":

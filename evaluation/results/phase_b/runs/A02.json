@@ -1,0 +1,481 @@
+{
+ "id": "A02",
+ "status": "ok",
+ "commit": "1a84020",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "A02",
+  "corpus": "A",
+  "type": "single_fact",
+  "question": "According to my local documents, does fine-tuning provide source citations?",
+  "reference_answer": "No. Fine-tuning does not provide source citations; the model answers from parametric memory.",
+  "reference_passages": [
+   {
+    "source": "docs/fine_tuning_overview.txt",
+    "quote": "Does not provide source citations — the model answers from parametric memory."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": ".chroma_db"
+ },
+ "duration_ms": 4138,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 4138
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795933779.754934,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "fine-tuning source citations"
+     }
+    }
+   ],
+   "end": 1795933780.520228,
+   "duration_ms": 765,
+   "usage": {
+    "prompt_tokens": 355,
+    "completion_tokens": 74,
+    "total_tokens": 429
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795933780.9950967,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The fine_tuning_overview.txt excerpts explicitly state that fine-tuning does not provide source citations, directly answering the query.\"}",
+   "end": 1795933781.9937916,
+   "duration_ms": 998,
+   "usage": {
+    "prompt_tokens": 969,
+    "completion_tokens": 131,
+    "total_tokens": 1100
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795933782.3850918,
+   "ok": true,
+   "text": "Fine‑tuning does **not** give source citations. The fine‑tuning overview notes that the model “answers from parametric memory” and that it “does not provide source citations” — the knowledge is baked into the model’s weights rather than being linked to any external document [LOCAL: fine_tuning_overview.txt].",
+   "function_calls": [],
+   "end": 1795933783.4748645,
+   "duration_ms": 1089,
+   "usage": {
+    "prompt_tokens": 997,
+    "completion_tokens": 130,
+    "total_tokens": 1127
+   }
+  }
+ ],
+ "llm_call_count": 3,
+ "tokens": {
+  "known_calls": 3,
+  "unknown_calls": 0,
+  "prompt_tokens": 2321,
+  "completion_tokens": 335
+ },
+ "sdk_retries": [],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "fine-tuning source citations"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: rag_overview.txt (Chunk 0)\nDistance: 1.2684\nText: Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume\n\n[Evidence 2]\nSource: fine_tuning_overview.txt (Chunk 0)\nDistance: 1.3042\nText: Fine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once \n\n[Evidence 3]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 1.3543\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n\n[Evidence 4]\nSource: rag_overview.txt (Chunk 1)\nDistance: 1.4078\nText: AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n\n[Evidence 5]\nSource: fine_tuning_overview.txt (Chunk 1)\nDistance: 1.4373\nText: ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access \n\n[Evidence 6]\nSource: rag_overview.txt (Chunk 2)\nDistance: 1.7519\nText: te information are more important than raw model creativity.\n"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "1.2684",
+   "text": "Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume"
+  },
+  {
+   "order": 2,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "1.3042",
+   "text": "Fine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once"
+  },
+  {
+   "order": 3,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.3543",
+   "text": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable."
+  },
+  {
+   "order": 4,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "1.4078",
+   "text": "AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity."
+  },
+  {
+   "order": 5,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "1.4373",
+   "text": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access"
+  },
+  {
+   "order": 6,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.7519",
+   "text": "te information are more important than raw model creativity."
+  }
+ ],
+ "first_draft": "Fine‑tuning does **not** give source citations. The fine‑tuning overview notes that the model “answers from parametric memory” and that it “does not provide source citations” — the knowledge is baked into the model’s weights rather than being linked to any external document [LOCAL: fine_tuning_overview.txt].",
+ "draft_before_gate": "Fine‑tuning does **not** give source citations. The fine‑tuning overview notes that the model “answers from parametric memory” and that it “does not provide source citations” — the knowledge is baked into the model’s weights rather than being linked to any external document [LOCAL: fine_tuning_overview.txt].",
+ "final_answer": "Fine‑tuning does **not** give source citations. The fine‑tuning overview notes that the model “answers from parametric memory” and that it “does not provide source citations” — the knowledge is baked into the model’s weights rather than being linked to any external document [LOCAL: fine_tuning_overview.txt].",
+ "gate": null,
+ "checker": {
+  "first_draft": {
+   "claims": null,
+   "score": null
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "Fine‑tuning does **not** give source citations",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.8333,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The fine‑tuning overview notes that the model “answers from parametric memory” and that it “does not provide source citations” — the knowledge is baked into the model’s weights rather than being linked to any external document",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5417,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "Fine‑tuning does **not** give source citations",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.8333,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The fine‑tuning overview notes that the model “answers from parametric memory” and that it “does not provide source citations” — the knowledge is baked into the model’s weights rather than being linked to any external document",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5417,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 2,
+   "recomputed_claim_count": 2,
+   "trace_score": 1.0,
+   "recomputed_score": 1.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "verified",
+  "reason": null,
+  "claims_checked": 2,
+  "claims_supported": 2,
+  "claims_flagged": 0,
+  "conflicts": 0,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": false,
+  "sections_rewritten": 0,
+  "score_first_draft": 1.0,
+  "score_before_rewrite": 1.0,
+  "score_after_rewrite": null
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795933779.3448732
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795933779.3448732
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my local documents, does fine-tuning provide source citations?"
+   },
+   "timestamp": 1795933779.3448732
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795933779.3448732
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "fine-tuning source citations"
+    }
+   },
+   "timestamp": 1795933780.5219617
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795933780.5219617
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: rag_overview.txt (Chunk 0)\nDistance: 1.2684\nText: Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what th..."
+   },
+   "timestamp": 1795933780.5759425
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795933780.5759425
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "rag_overview.txt",
+     "fine_tuning_overview.txt",
+     "fine_tuning_overview.txt",
+     "rag_overview.txt",
+     "fine_tuning_overview.txt",
+     "rag_overview.txt"
+    ]
+   },
+   "timestamp": 1795933780.5759425
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The fine_tuning_overview.txt excerpts explicitly state that fine-tuning does not provide source citations, directly answering the query."
+   },
+   "timestamp": 1795933781.9948072
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795933781.9948072
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 2
+   },
+   "timestamp": 1795933783.4748645
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Fine‑tuning does **not** give source citations",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795933783.4748645
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The fine‑tuning overview notes that the model “answers from parametric memory” and that it “does not provide source citations” — the knowledge is baked into the model’s weights rather than being linked to any external document",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795933783.4748645
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 2,
+    "supported_claims": 2,
+    "unsupported_claims": [],
+    "grounding_score": 1.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795933783.4748645
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795933783.4748645
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 2,
+   "details": {
+    "status": "verified",
+    "reason": null,
+    "claims_checked": 2,
+    "claims_supported": 2,
+    "claims_flagged": 0,
+    "conflicts": 0,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": false,
+    "sections_rewritten": 0,
+    "score_first_draft": 1.0,
+    "score_before_rewrite": 1.0,
+    "score_after_rewrite": null
+   },
+   "timestamp": 1795933783.4748645
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795933783.4748645
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795933783.4748645
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

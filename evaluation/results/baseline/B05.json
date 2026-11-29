@@ -1,0 +1,905 @@
+{
+ "id": "B05",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B05",
+  "corpus": "B",
+  "type": "concept",
+  "question": "According to my physics documents, what is mechanical equilibrium?",
+  "reference_answer": "When the net force on a body is zero, so by Newton's second law it does not accelerate.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_newtons_laws_of_motion.txt",
+    "quote": "When the net force on a body is equal to zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 8712,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 8712
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895978.09473,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "mechanical equilibrium"
+     }
+    }
+   ],
+   "end": 1795895978.6353343,
+   "duration_ms": 540,
+   "usage": {
+    "prompt_tokens": 352,
+    "completion_tokens": 84,
+    "total_tokens": 436
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895979.263257,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The provided excerpts define mechanical equilibrium as the condition where the net force on a body is zero, resulting in no acceleration, and discuss stable vs unstable equilibrium, directly answering the query.\"}",
+   "end": 1795895980.2756095,
+   "duration_ms": 1012,
+   "usage": {
+    "prompt_tokens": 831,
+    "completion_tokens": 129,
+    "total_tokens": 960
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895980.7916439,
+   "ok": true,
+   "text": "Mechanical equilibrium is the condition in which the net force acting on a body is zero, so according to Newton’s second law the body experiences no acceleration. In this state the forces acting on the object balance each other out, leaving the object either at rest or moving at a constant velocity.  \n\nA mechanical equilibrium can be classified further:\n\n* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position. An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position.  \n* **Unstable equilibrium** – a slight displacement causes forces that move the body farther away from the original position.  \n\nThese points are drawn directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics.  \n\n**Source**: [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "function_calls": [],
+   "end": 1795895982.013127,
+   "duration_ms": 1221,
+   "usage": {
+    "prompt_tokens": 857,
+    "completion_tokens": 201,
+    "total_tokens": 1058
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895982.5542083,
+   "ok": true,
+   "text": "Mechanical equilibrium is the condition in which the net force on a body is zero, so by Newton’s second law the body does not accelerate. In this state the forces acting on the object exactly balance each other, leaving the object at rest (or, if it was already moving, continuing at a constant velocity).  \n\nA mechanical equilibrium can be further classified:\n\n* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position. An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position.  \n* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position.  \n\nThese points come directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics.  \n\n**Source**: [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "function_calls": [],
+   "end": 1795895983.643575,
+   "duration_ms": 1089,
+   "usage": {
+    "prompt_tokens": 1103,
+    "completion_tokens": 342,
+    "total_tokens": 1445
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895984.2534008,
+   "ok": true,
+   "text": "Mechanical equilibrium is described in the local physics document as the condition in which the net external force on a body is zero. Some sources interpret this via Newton’s second law to mean that the body experiences no acceleration, so its velocity remains constant (which may be zero). However, the source material contains conflicting statements on this point — sources disagree on whether zero net force necessarily implies no acceleration. [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nMechanical equilibrium can be further classified in terms of stability, but the source material presents differing descriptions:\n\n* **Stable equilibrium** – Some passages state that a slight displacement causes forces that tend to restore the body toward (or keep it near) its original position, while other passages give a different characterization. (Source conflict) [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\n* **Unstable equilibrium** – Some passages describe a slight displacement as causing forces that drive the body farther from its original position, whereas other passages do not describe it this way. (Source conflict) [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "end": 1795895986.2761467,
+   "duration_ms": 2022,
+   "usage": {
+    "prompt_tokens": 760,
+    "completion_tokens": 780,
+    "total_tokens": 1540
+   }
+  }
+ ],
+ "llm_call_count": 5,
+ "tokens": {
+  "known_calls": 5,
+  "unknown_calls": 0,
+  "prompt_tokens": 3903,
+  "completion_tokens": 1536
+ },
+ "sdk_retries": [],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "mechanical equilibrium"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 23)\nDistance: 0.8807\nText:  zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common visual representation of forces acting in concert is the free body diagram, which schematically portrays a body of interest and the forces applied to it by outside influences. For example, a free bo\n\n[Evidence 2]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 43)\nDistance: 0.9667\nText:  axis, and suppose an equilibrium point exists at the position x=0. That is, at x=0, the net force upon the body is the zero vector, and by Newton's second law, the body will not accelerate. If the force upon the body is proportional to the displacement from the equilibrium point, and directed to the equilibrium point, then the body will perform simple harmonic motion. Writing the force as F=−kx, Newton's second law becomes\nmd2xdt2=−kx.\nThis differential equation has the solution\nx(t)=Acos⁡ωt+Bs\n\n[Evidence 3]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 45)\nDistance: 0.9964\nText: ms near a stable mechanical equilibrium. For example, a pendulum has a stable equilibrium in the vertical position: if motionless there, it will remain there, and if pushed slightly, it will swing back and forth. Neglecting air resistance and friction in the pivot, the force upon the pendulum is gravity, and Newton's second law becomes d2θdt2=−gLsin⁡θ,where L is the length of the pendulum and θ is its angle from the vertical. When the angle θ is small, the sine of θ is nearly equal to θ (see sma"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "23",
+   "distance": "0.8807",
+   "text": "zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common visual representation of forces acting in concert is the free body diagram, which schematically portrays a body of interest and the forces applied to it by outside influences. For example, a free bo"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "43",
+   "distance": "0.9667",
+   "text": "axis, and suppose an equilibrium point exists at the position x=0. That is, at x=0, the net force upon the body is the zero vector, and by Newton's second law, the body will not accelerate. If the force upon the body is proportional to the displacement from the equilibrium point, and directed to the equilibrium point, then the body will perform simple harmonic motion. Writing the force as F=−kx, Newton's second law becomes\nmd2xdt2=−kx.\nThis differential equation has the solution\nx(t)=Acos⁡ωt+Bs"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "45",
+   "distance": "0.9964",
+   "text": "ms near a stable mechanical equilibrium. For example, a pendulum has a stable equilibrium in the vertical position: if motionless there, it will remain there, and if pushed slightly, it will swing back and forth. Neglecting air resistance and friction in the pivot, the force upon the pendulum is gravity, and Newton's second law becomes d2θdt2=−gLsin⁡θ,where L is the length of the pendulum and θ is its angle from the vertical. When the angle θ is small, the sine of θ is nearly equal to θ (see sma"
+  }
+ ],
+ "first_draft": "Mechanical equilibrium is the condition in which the net force acting on a body is zero, so according to Newton’s second law the body experiences no acceleration. In this state the forces acting on the object balance each other out, leaving the object either at rest or moving at a constant velocity.  \n\nA mechanical equilibrium can be classified further:\n\n* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position. An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position.  \n* **Unstable equilibrium** – a slight displacement causes forces that move the body farther away from the original position.  \n\nThese points are drawn directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics.  \n\n**Source**: [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "draft_before_gate": "Mechanical equilibrium is the condition in which the net force on a body is zero, so by Newton’s second law the body does not accelerate. In this state the forces acting on the object exactly balance each other, leaving the object at rest (or, if it was already moving, continuing at a constant velocity).  \n\nA mechanical equilibrium can be further classified:\n\n* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position. An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position.  \n* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position.  \n\nThese points come directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics.  \n\n**Source**: [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "final_answer": "Mechanical equilibrium is described in the local physics document as the condition in which the net external force on a body is zero. Some sources interpret this via Newton’s second law to mean that the body experiences no acceleration, so its velocity remains constant (which may be zero). However, the source material contains conflicting statements on this point — sources disagree on whether zero net force necessarily implies no acceleration. [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nMechanical equilibrium can be further classified in terms of stability, but the source material presents differing descriptions:\n\n* **Stable equilibrium** – Some passages state that a slight displacement causes forces that tend to restore the body toward (or keep it near) its original position, while other passages give a different characterization. (Source conflict) [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\n* **Unstable equilibrium** – Some passages describe a slight displacement as causing forces that drive the body farther from its original position, whereas other passages do not describe it this way. (Source conflict) [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "gate": {
+  "input": "Mechanical equilibrium is the condition in which the net force on a body is zero, so by Newton’s second law the body does not accelerate. In this state the forces acting on the object exactly balance each other, leaving the object at rest (or, if it was already moving, continuing at a constant velocity).  \n\nA mechanical equilibrium can be further classified:\n\n* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position. An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position.  \n* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position.  \n\nThese points come directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics.  \n\n**Source**: [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+  "output": "Mechanical equilibrium is described in the local physics document as the condition in which the net external force on a body is zero. Some sources interpret this via Newton’s second law to mean that the body experiences no acceleration, so its velocity remains constant (which may be zero). However, the source material contains conflicting statements on this point — sources disagree on whether zero net force necessarily implies no acceleration. [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nMechanical equilibrium can be further classified in terms of stability, but the source material presents differing descriptions:\n\n* **Stable equilibrium** – Some passages state that a slight displacement causes forces that tend to restore the body toward (or keep it near) its original position, while other passages give a different characterization. (Source conflict) [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\n* **Unstable equilibrium** – Some passages describe a slight displacement as causing forces that drive the body farther from its original position, whereas other passages do not describe it this way. (Source conflict) [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+  "stats": {
+   "sections_total": 1,
+   "sections_flagged": 1,
+   "sections_rewritten": 1
+  },
+  "unsupported": [
+   "In this state the forces acting on the object exactly balance each other, leaving the object at rest (or, if it was already moving, continuing at a constant velocity)",
+   "* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position",
+   "These points come directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics"
+  ],
+  "conflicts": [
+   "Conflict found regarding: 'Mechanical equilibrium is the condition in which the net force on a body is zero, so by Newton’s second law the body does not accelerate' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: '* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: '* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position' in wikipedia_newtons_laws_of_motion.txt"
+  ],
+  "score": 0.5
+ },
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "Mechanical equilibrium is the condition in which the net force acting on a body is zero, so according to Newton’s second law the body experiences no acceleration",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "axis, and suppose an equilibrium point exists at the position x=0. That is, at x=0, the net force upon the body is the zero vector, and by Newton's second law, the body will not accelerate. If the force upon the body is proportional to the displacement from the equilibrium point, and directed to the"
+      }
+     ]
+    },
+    {
+     "claim": "In this state the forces acting on the object balance each other out, leaving the object either at rest or moving at a constant velocity",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.3846,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common"
+      }
+     ]
+    },
+    {
+     "claim": "An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5833,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "* **Unstable equilibrium** – a slight displacement causes forces that move the body farther away from the original position",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common"
+      }
+     ]
+    },
+    {
+     "claim": "These points are drawn directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.5
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "Mechanical equilibrium is the condition in which the net force on a body is zero, so by Newton’s second law the body does not accelerate",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.7857,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "axis, and suppose an equilibrium point exists at the position x=0. That is, at x=0, the net force upon the body is the zero vector, and by Newton's second law, the body will not accelerate. If the force upon the body is proportional to the displacement from the equilibrium point, and directed to the"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ms near a stable mechanical equilibrium. For example, a pendulum has a stable equilibrium in the vertical position: if motionless there, it will remain there, and if pushed slightly, it will swing back and forth. Neglecting air resistance and friction in the pivot, the force upon the pendulum is gra"
+      }
+     ]
+    },
+    {
+     "claim": "In this state the forces acting on the object exactly balance each other, leaving the object at rest (or, if it was already moving, continuing at a constant velocity)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.3846,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common"
+      }
+     ]
+    },
+    {
+     "claim": "An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5833,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common"
+      }
+     ]
+    },
+    {
+     "claim": "These points come directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.5
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "Mechanical equilibrium is described in the local physics document as the condition in which the net external force on a body is zero",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.3846,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Some sources interpret this via Newton’s second law to mean that the body experiences no acceleration, so its velocity remains constant (which may be zero)",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.3889,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "However, the source material contains conflicting statements on this point — sources disagree on whether zero net force necessarily implies no acceleration",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* **Stable equilibrium** – Some passages state that a slight displacement causes forces that tend to restore the body toward (or keep it near) its original position, while other passages give a different characterization",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "(Source conflict)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* **Unstable equilibrium** – Some passages describe a slight displacement as causing forces that drive the body farther from its original position, whereas other passages do not describe it this way",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "(Source conflict)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.2857142857142857
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 6,
+   "recomputed_claim_count": 6,
+   "trace_score": 0.5,
+   "recomputed_score": 0.5,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 6,
+  "claims_supported": 3,
+  "claims_flagged": 3,
+  "conflicts": 3,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 1,
+  "score_first_draft": 0.5,
+  "score_before_rewrite": 0.5,
+  "score_after_rewrite": 0.2857142857142857
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795895977.5760262
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795895977.5780413
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, what is mechanical equilibrium?"
+   },
+   "timestamp": 1795895977.5780413
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795895977.5780413
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "mechanical equilibrium"
+    }
+   },
+   "timestamp": 1795895978.6371439
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895978.6371439
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 23)\nDistance: 0.8807\nText:  zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed sligh..."
+   },
+   "timestamp": 1795895978.7154315
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895978.717444
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795895978.7198207
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The provided excerpts define mechanical equilibrium as the condition where the net force on a body is zero, resulting in no acceleration, and discuss stable vs unstable equilibrium, directly answering the query."
+   },
+   "timestamp": 1795895980.2756095
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895980.2776291
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795895982.0149124
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Mechanical equilibrium is the condition in which the net force acting on a body is zero, so according to Newton’s second law the body experiences no acceleration",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In this state the forces acting on the object balance each other out, leaving the object either at rest or moving at a constant velocity",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* **Unstable equilibrium** – a slight displacement causes forces that move the body farther away from the original position",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "These points are drawn directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 6,
+    "supported_claims": 3,
+    "unsupported_claims": [
+     "In this state the forces acting on the object balance each other out, leaving the object either at rest or moving at a constant velocity",
+     "* **Unstable equilibrium** – a slight displacement causes forces that move the body farther away from the original position",
+     "These points are drawn directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics"
+    ],
+    "grounding_score": 0.5,
+    "conflicts_detected": [
+     "Conflict found regarding: '* **Unstable equilibrium** – a slight displacement causes forces that move the body farther away from the original position' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: 'Mechanical equilibrium is the condition in which the net force acting on a body is zero, so according to Newton’s second law the body experiences no acceleration' in wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 3,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795895982.016606
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895982.0188146
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795895983.6574883
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Mechanical equilibrium is the condition in which the net force on a body is zero, so by Newton’s second law the body does not accelerate",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "In this state the forces acting on the object exactly balance each other, leaving the object at rest (or, if it was already moving, continuing at a constant velocity)",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "An example is a pendulum hanging vertically; a small push makes it swing back toward the vertical position",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "These points come directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 6,
+    "supported_claims": 3,
+    "unsupported_claims": [
+     "In this state the forces acting on the object exactly balance each other, leaving the object at rest (or, if it was already moving, continuing at a constant velocity)",
+     "* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position",
+     "These points come directly from the physics documents in the local knowledge base, which define mechanical equilibrium as the zero‑net‑force condition and describe its stability characteristics"
+    ],
+    "grounding_score": 0.5,
+    "conflicts_detected": [
+     "Conflict found regarding: 'Mechanical equilibrium is the condition in which the net force on a body is zero, so by Newton’s second law the body does not accelerate' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that original position' in wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.5,
+    "unsupported": 3
+   },
+   "timestamp": 1795895983.6595042
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 7,
+    "unsupported_claims": 5,
+    "grounding_score": 0.2857142857142857
+   },
+   "timestamp": 1795895986.2832093
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 6,
+    "claims_supported": 3,
+    "claims_flagged": 3,
+    "conflicts": 3,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 1,
+    "score_first_draft": 0.5,
+    "score_before_rewrite": 0.5,
+    "score_after_rewrite": 0.2857142857142857
+   },
+   "timestamp": 1795895986.2832093
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895986.2832093
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895986.2832093
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

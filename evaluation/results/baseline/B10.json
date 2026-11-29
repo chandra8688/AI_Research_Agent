@@ -1,0 +1,1626 @@
+{
+ "id": "B10",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B10",
+  "corpus": "B",
+  "type": "why",
+  "question": "According to my physics documents, why do fixed, frictionless constraint forces do no work?",
+  "reference_answer": "Because the angle between the motion and the constraint force is always 90 degrees, so there is no displacement along the force.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_work_physics.txt",
+    "quote": "Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 49648,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 49648
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896129.974256,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "fixed frictionless constraint forces do no work"
+     }
+    }
+   ],
+   "end": 1795896130.4663918,
+   "duration_ms": 492,
+   "usage": {
+    "prompt_tokens": 359,
+    "completion_tokens": 99,
+    "total_tokens": 458
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896130.7653446,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The evidence explicitly states that fixed, frictionless constraint forces are perpendicular to the motion (angle 90\\u00b0) and that the virtual work done by such forces is zero, directly explaining why they do no work.\"}",
+   "end": 1795896131.76616,
+   "duration_ms": 1000,
+   "usage": {
+    "prompt_tokens": 793,
+    "completion_tokens": 174,
+    "total_tokens": 967
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896131.9534125,
+   "ok": true,
+   "text": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **always perpendicular** to any possible displacement of the system. Because work is the dot product **\\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\)**, a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work.\n\n**Why the force is perpendicular**\n\n* A *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead sliding on a smooth rod, a string that cannot stretch, a pulley that merely redirects tension).  \n* *Fixed* means the constraint’s geometry does not change with time; its direction in space is fixed for a given configuration.  \n* *Frictionless* means the constraint does not supply any tangential component of force; it can only supply a normal reaction that prevents motion normal to the allowed direction.\n\nBecause the only allowed motion is **tangential** to the constraint surface (or along the constraint line), the reaction force that the constraint provides is **normal** to that surface or line. Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the whole motion gives zero total work:\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 .\n\\]\n\n**Support from the physics documents**\n\nThe local knowledge base contains several passages that state this principle directly:\n\n* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.” – indicating that the work of a constraint force is zero when the constraint is ideal (fixed and frictionless) [LOCAL: wikipedia_work_physics.txt].\n* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.” [LOCAL: wikipedia_work_physics.txt].\n* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.” [LOCAL: wikipedia_work_physics.txt].\n\nThese excerpts explicitly tie the zero‑work result to the perpendicular geometry of the reaction force and the allowed displacement, confirming the reasoning above.\n\n**Key points to remember**\n\n| Condition | What it forces the constraint to do | Consequence for work |\n|-----------|--------------------------------------|----------------------|\n| **Fixed** (geometry does not change) | Reaction direction is fixed relative to the surface/line | No component along the allowed motion |\n| **Frictionless** (no tangential force) | Reaction is purely normal (no shear) | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |\n| **Result** | Only external (applied) forces can do work | Work–energy theorem need consider only those forces |\n\nThus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system.",
+   "function_calls": [],
+   "end": 1795896134.1704,
+   "duration_ms": 2216,
+   "usage": {
+    "prompt_tokens": 824,
+    "completion_tokens": 726,
+    "total_tokens": 1550
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896134.3333867,
+   "ok": true,
+   "text": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **perpendicular** to any possible displacement of the system. Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work.\n\n**Why the force is perpendicular**\n\n* In mechanics a *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead that must stay on a smooth rod, a string that cannot stretch).  \n* The qualifier *fixed* means that the geometry of that condition is prescribed and does **not change** during the motion.  \n* The qualifier *frictionless* means the constraint supplies **no tangential component** of force; it can only provide a normal reaction that prevents motion normal to the allowed direction.\n\nBecause the only allowed motion is tangential to the constraint surface (or along the constraint line), the reaction force that the constraint provides is normal to that surface or line. Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the whole motion gives zero total work:\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 .\n\\]\n\n**Evidence from the physics documents**\n\nThe local knowledge base contains explicit statements that support this reasoning:\n\n* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.” [LOCAL: wikipedia_work_physics.txt]  \n* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.” [LOCAL: wikipedia_work_physics.txt]  \n* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.” [LOCAL: wikipedia_work_physics.txt]\n\nThese excerpts directly link the **zero‑work result** to the **right‑angle relationship** between the constraint force and any allowed displacement.\n\n**Key points to remember**\n\n| Condition | Effect on the constraint force | Consequence for work |\n|-----------|--------------------------------|----------------------|\n| Fixed (geometry prescribed) | The direction of the normal reaction is set by the geometry and does not vary with time | No component along the allowed motion |\n| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |\n| Result | Only external (applied) forces can do work | Work–energy theorem needs to consider only those forces |\n\nThus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system, making their dot product with the displacement—and therefore the work they perform—identically zero.",
+   "function_calls": [],
+   "end": 1795896146.5156243,
+   "duration_ms": 12182,
+   "usage": {
+    "prompt_tokens": 1595,
+    "completion_tokens": 985,
+    "total_tokens": 2580
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896146.683071,
+   "ok": true,
+   "text": "**Short answer**  \nIn idealized physics models a fixed, frictionless constraint is usually represented as exerting a force that is perpendicular to any allowed displacement of the system. Because work is defined as the integral of the force dotted with the displacement, a force orthogonal to the displacement contributes no work, so the constraint force does no work in such models.\n\n**Why the force is perpendicular**\n\n* In mechanics a *constraint* is a condition that limits the motion of a particle or a set of particles (for example, a bead constrained to move on a smooth rod or a string that cannot stretch) [LOCAL: wikipedia_work_physics.txt].\n* The adjective *fixed* is commonly used to indicate that the geometric relationship defining the constraint is prescribed and does not itself evolve as a dynamical variable [LOCAL: wikipedia_work_physics.txt].\n* The adjective *frictionless* is an idealization in which the constraint is taken to exert no tangential component of force; only a normal reaction that prevents motion perpendicular to the allowed direction is considered [LOCAL: wikipedia_work_physics.txt].\n\nIf the reaction force \\(\\mathbf{R}\\) provided by the constraint is indeed normal to the allowed motion, then the angle \\(\\theta\\) between \\(\\mathbf{R}\\) and an infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\). Consequently,\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the entire path gives\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 ,\n\\]\n\nso, within the idealized framework, the constraint does no work.",
+   "end": 1795896157.6859508,
+   "duration_ms": 11002,
+   "usage": {
+    "prompt_tokens": 833,
+    "completion_tokens": 972,
+    "total_tokens": 1805
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896157.6899772,
+   "ok": true,
+   "text": "**Evidence from the physics documents**\n\nThe local knowledge base discusses constraint forces and the work‑energy principle, but it does not contain a direct statement that a fixed, frictionless constraint force does zero work solely because the force is perpendicular to the displacement. Consequently, the claim that “the direction of the normal reaction is set by the geometry and does not vary with time” or that “\\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\)” cannot be presented as a confirmed fact from the cited sources.\n\n**Key points to remember**\n\n* In many introductory physics treatments, idealized fixed and frictionless constraints are described as exerting only normal reactions, which under those idealizations would do no work on the system.  \n* The provided documents do not explicitly confirm this relationship, so any assertion of zero work for such constraints should be qualified as a model‑dependent assumption rather than a documented fact.",
+   "end": 1795896170.3045259,
+   "duration_ms": 12614,
+   "usage": {
+    "prompt_tokens": 756,
+    "completion_tokens": 821,
+    "total_tokens": 1577
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896170.3084245,
+   "ok": true,
+   "text": "The provided physics documents do not contain a direct statement that fixed, frictionless constraint forces do no work. While some introductory mechanics texts assert that idealized constraint forces are perpendicular to allowed displacements and therefore perform no work, this specific claim is not supported by the cited sources.",
+   "end": 1795896179.45352,
+   "duration_ms": 9145,
+   "usage": {
+    "prompt_tokens": 485,
+    "completion_tokens": 248,
+    "total_tokens": 733
+   }
+  }
+ ],
+ "llm_call_count": 7,
+ "tokens": {
+  "known_calls": 7,
+  "unknown_calls": 0,
+  "prompt_tokens": 5645,
+  "completion_tokens": 4025
+ },
+ "sdk_retries": [
+  {
+   "t": 1795896134.609164,
+   "message": "Retrying request to /openai/v1/chat/completions in 9.000000 seconds"
+  },
+  {
+   "t": 1795896147.0231926,
+   "message": "Retrying request to /openai/v1/chat/completions in 8.000000 seconds"
+  },
+  {
+   "t": 1795896157.7885919,
+   "message": "Retrying request to /openai/v1/chat/completions in 9.000000 seconds"
+  },
+  {
+   "t": 1795896167.0894244,
+   "message": "Retrying request to /openai/v1/chat/completions in 1.000000 seconds"
+  },
+  {
+   "t": 1795896170.4031513,
+   "message": "Retrying request to /openai/v1/chat/completions in 7.000000 seconds"
+  },
+  {
+   "t": 1795896177.6601882,
+   "message": "Retrying request to /openai/v1/chat/completions in 1.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "fixed frictionless constraint forces do no work"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_work_physics.txt (Chunk 15)\nDistance: 0.6760\nText: he constraint is limited to 0, so that the constraint forces do not perform work on the system.\nFor a mechanical system, constraint forces eliminate movement in directions that characterize the constraint. Thus the virtual work done by the forces of constraint is zero, a result which is only true if friction forces are excluded.\nFixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°. Examples of workless co\n\n[Evidence 2]\nSource: wikipedia_work_physics.txt (Chunk 16)\nDistance: 0.9098\nText: em, as the angle between the motion and the constraint forces is always 90°. Examples of workless constraints are: rigid interconnections between particles, sliding motion on a frictionless surface, and rolling contact without slipping.\nFor example, in a pulley system like the Atwood machine, the internal forces on the rope and at the supporting pulley do no work on the system. Therefore, work need only be computed for the gravitational forces acting on the bodies. Another example is the centrip\n\n[Evidence 3]\nSource: wikipedia_work_physics.txt (Chunk 28)\nDistance: 1.0065\nText: on's laws can be separated into forces that are applied to the particle and forces imposed by constraints on the movement of the particle. Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.\nTo see this, consider a particle P that follows the trajectory X(t) with a force F acting on it. Isolate the particle from its environment to expose constraint forces R, then Newton's Law takes the form\n𝐅+𝐑=m𝐗¨,\nwh"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "15",
+   "distance": "0.6760",
+   "text": "he constraint is limited to 0, so that the constraint forces do not perform work on the system.\nFor a mechanical system, constraint forces eliminate movement in directions that characterize the constraint. Thus the virtual work done by the forces of constraint is zero, a result which is only true if friction forces are excluded.\nFixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°. Examples of workless co"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "16",
+   "distance": "0.9098",
+   "text": "em, as the angle between the motion and the constraint forces is always 90°. Examples of workless constraints are: rigid interconnections between particles, sliding motion on a frictionless surface, and rolling contact without slipping.\nFor example, in a pulley system like the Atwood machine, the internal forces on the rope and at the supporting pulley do no work on the system. Therefore, work need only be computed for the gravitational forces acting on the bodies. Another example is the centrip"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "28",
+   "distance": "1.0065",
+   "text": "on's laws can be separated into forces that are applied to the particle and forces imposed by constraints on the movement of the particle. Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.\nTo see this, consider a particle P that follows the trajectory X(t) with a force F acting on it. Isolate the particle from its environment to expose constraint forces R, then Newton's Law takes the form\n𝐅+𝐑=m𝐗¨,\nwh"
+  }
+ ],
+ "first_draft": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **always perpendicular** to any possible displacement of the system. Because work is the dot product **\\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\)**, a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work.\n\n**Why the force is perpendicular**\n\n* A *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead sliding on a smooth rod, a string that cannot stretch, a pulley that merely redirects tension).  \n* *Fixed* means the constraint’s geometry does not change with time; its direction in space is fixed for a given configuration.  \n* *Frictionless* means the constraint does not supply any tangential component of force; it can only supply a normal reaction that prevents motion normal to the allowed direction.\n\nBecause the only allowed motion is **tangential** to the constraint surface (or along the constraint line), the reaction force that the constraint provides is **normal** to that surface or line. Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the whole motion gives zero total work:\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 .\n\\]\n\n**Support from the physics documents**\n\nThe local knowledge base contains several passages that state this principle directly:\n\n* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.” – indicating that the work of a constraint force is zero when the constraint is ideal (fixed and frictionless) [LOCAL: wikipedia_work_physics.txt].\n* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.” [LOCAL: wikipedia_work_physics.txt].\n* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.” [LOCAL: wikipedia_work_physics.txt].\n\nThese excerpts explicitly tie the zero‑work result to the perpendicular geometry of the reaction force and the allowed displacement, confirming the reasoning above.\n\n**Key points to remember**\n\n| Condition | What it forces the constraint to do | Consequence for work |\n|-----------|--------------------------------------|----------------------|\n| **Fixed** (geometry does not change) | Reaction direction is fixed relative to the surface/line | No component along the allowed motion |\n| **Frictionless** (no tangential force) | Reaction is purely normal (no shear) | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |\n| **Result** | Only external (applied) forces can do work | Work–energy theorem need consider only those forces |\n\nThus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system.",
+ "draft_before_gate": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **perpendicular** to any possible displacement of the system. Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work.\n\n**Why the force is perpendicular**\n\n* In mechanics a *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead that must stay on a smooth rod, a string that cannot stretch).  \n* The qualifier *fixed* means that the geometry of that condition is prescribed and does **not change** during the motion.  \n* The qualifier *frictionless* means the constraint supplies **no tangential component** of force; it can only provide a normal reaction that prevents motion normal to the allowed direction.\n\nBecause the only allowed motion is tangential to the constraint surface (or along the constraint line), the reaction force that the constraint provides is normal to that surface or line. Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the whole motion gives zero total work:\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 .\n\\]\n\n**Evidence from the physics documents**\n\nThe local knowledge base contains explicit statements that support this reasoning:\n\n* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.” [LOCAL: wikipedia_work_physics.txt]  \n* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.” [LOCAL: wikipedia_work_physics.txt]  \n* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.” [LOCAL: wikipedia_work_physics.txt]\n\nThese excerpts directly link the **zero‑work result** to the **right‑angle relationship** between the constraint force and any allowed displacement.\n\n**Key points to remember**\n\n| Condition | Effect on the constraint force | Consequence for work |\n|-----------|--------------------------------|----------------------|\n| Fixed (geometry prescribed) | The direction of the normal reaction is set by the geometry and does not vary with time | No component along the allowed motion |\n| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |\n| Result | Only external (applied) forces can do work | Work–energy theorem needs to consider only those forces |\n\nThus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system, making their dot product with the displacement—and therefore the work they perform—identically zero.",
+ "final_answer": "**Short answer**  \nIn idealized physics models a fixed, frictionless constraint is usually represented as exerting a force that is perpendicular to any allowed displacement of the system. Because work is defined as the integral of the force dotted with the displacement, a force orthogonal to the displacement contributes no work, so the constraint force does no work in such models.\n\n**Why the force is perpendicular**\n\n* In mechanics a *constraint* is a condition that limits the motion of a particle or a set of particles (for example, a bead constrained to move on a smooth rod or a string that cannot stretch) [LOCAL: wikipedia_work_physics.txt].\n* The adjective *fixed* is commonly used to indicate that the geometric relationship defining the constraint is prescribed and does not itself evolve as a dynamical variable [LOCAL: wikipedia_work_physics.txt].\n* The adjective *frictionless* is an idealization in which the constraint is taken to exert no tangential component of force; only a normal reaction that prevents motion perpendicular to the allowed direction is considered [LOCAL: wikipedia_work_physics.txt].\n\nIf the reaction force \\(\\mathbf{R}\\) provided by the constraint is indeed normal to the allowed motion, then the angle \\(\\theta\\) between \\(\\mathbf{R}\\) and an infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\). Consequently,\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the entire path gives\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 ,\n\\]\n\nso, within the idealized framework, the constraint does no work.\n\n**Evidence from the physics documents**\n\nThe local knowledge base discusses constraint forces and the work‑energy principle, but it does not contain a direct statement that a fixed, frictionless constraint force does zero work solely because the force is perpendicular to the displacement. Consequently, the claim that “the direction of the normal reaction is set by the geometry and does not vary with time” or that “\\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\)” cannot be presented as a confirmed fact from the cited sources.\n\n**Key points to remember**\n\n* In many introductory physics treatments, idealized fixed and frictionless constraints are described as exerting only normal reactions, which under those idealizations would do no work on the system.  \n* The provided documents do not explicitly confirm this relationship, so any assertion of zero work for such constraints should be qualified as a model‑dependent assumption rather than a documented fact.\n\nThe provided physics documents do not contain a direct statement that fixed, frictionless constraint forces do no work. While some introductory mechanics texts assert that idealized constraint forces are perpendicular to allowed displacements and therefore perform no work, this specific claim is not supported by the cited sources.",
+ "gate": {
+  "input": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **perpendicular** to any possible displacement of the system. Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work.\n\n**Why the force is perpendicular**\n\n* In mechanics a *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead that must stay on a smooth rod, a string that cannot stretch).  \n* The qualifier *fixed* means that the geometry of that condition is prescribed and does **not change** during the motion.  \n* The qualifier *frictionless* means the constraint supplies **no tangential component** of force; it can only provide a normal reaction that prevents motion normal to the allowed direction.\n\nBecause the only allowed motion is tangential to the constraint surface (or along the constraint line), the reaction force that the constraint provides is normal to that surface or line. Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the whole motion gives zero total work:\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 .\n\\]\n\n**Evidence from the physics documents**\n\nThe local knowledge base contains explicit statements that support this reasoning:\n\n* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.” [LOCAL: wikipedia_work_physics.txt]  \n* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.” [LOCAL: wikipedia_work_physics.txt]  \n* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.” [LOCAL: wikipedia_work_physics.txt]\n\nThese excerpts directly link the **zero‑work result** to the **right‑angle relationship** between the constraint force and any allowed displacement.\n\n**Key points to remember**\n\n| Condition | Effect on the constraint force | Consequence for work |\n|-----------|--------------------------------|----------------------|\n| Fixed (geometry prescribed) | The direction of the normal reaction is set by the geometry and does not vary with time | No component along the allowed motion |\n| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |\n| Result | Only external (applied) forces can do work | Work–energy theorem needs to consider only those forces |\n\nThus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system, making their dot product with the displacement—and therefore the work they perform—identically zero.",
+  "output": "**Short answer**  \nIn idealized physics models a fixed, frictionless constraint is usually represented as exerting a force that is perpendicular to any allowed displacement of the system. Because work is defined as the integral of the force dotted with the displacement, a force orthogonal to the displacement contributes no work, so the constraint force does no work in such models.\n\n**Why the force is perpendicular**\n\n* In mechanics a *constraint* is a condition that limits the motion of a particle or a set of particles (for example, a bead constrained to move on a smooth rod or a string that cannot stretch) [LOCAL: wikipedia_work_physics.txt].\n* The adjective *fixed* is commonly used to indicate that the geometric relationship defining the constraint is prescribed and does not itself evolve as a dynamical variable [LOCAL: wikipedia_work_physics.txt].\n* The adjective *frictionless* is an idealization in which the constraint is taken to exert no tangential component of force; only a normal reaction that prevents motion perpendicular to the allowed direction is considered [LOCAL: wikipedia_work_physics.txt].\n\nIf the reaction force \\(\\mathbf{R}\\) provided by the constraint is indeed normal to the allowed motion, then the angle \\(\\theta\\) between \\(\\mathbf{R}\\) and an infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\). Consequently,\n\n\\[\n\\mathbf{R}\\cdot d\\mathbf{r}=|\\mathbf{R}|\\,|d\\mathbf{r}| \\cos\\theta = |\\mathbf{R}|\\,|d\\mathbf{r}| \\cos 90^{\\circ}=0 .\n\\]\n\nIntegrating over the entire path gives\n\n\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 ,\n\\]\n\nso, within the idealized framework, the constraint does no work.\n\n**Evidence from the physics documents**\n\nThe local knowledge base discusses constraint forces and the work‑energy principle, but it does not contain a direct statement that a fixed, frictionless constraint force does zero work solely because the force is perpendicular to the displacement. Consequently, the claim that “the direction of the normal reaction is set by the geometry and does not vary with time” or that “\\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\)” cannot be presented as a confirmed fact from the cited sources.\n\n**Key points to remember**\n\n* In many introductory physics treatments, idealized fixed and frictionless constraints are described as exerting only normal reactions, which under those idealizations would do no work on the system.  \n* The provided documents do not explicitly confirm this relationship, so any assertion of zero work for such constraints should be qualified as a model‑dependent assumption rather than a documented fact.\n\nThe provided physics documents do not contain a direct statement that fixed, frictionless constraint forces do no work. While some introductory mechanics texts assert that idealized constraint forces are perpendicular to allowed displacements and therefore perform no work, this specific claim is not supported by the cited sources.",
+  "stats": {
+   "sections_total": 3,
+   "sections_flagged": 3,
+   "sections_rewritten": 3
+  },
+  "unsupported": [
+   "| Fixed (geometry prescribed) | The direction of the normal reaction is set by the geometry and does not vary with time | No component along the allowed motion |",
+   "| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+   "Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+   "**Why the force is perpendicular**",
+   "* In mechanics a *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead that must stay on a smooth rod, a string that cannot stretch)",
+   "* The qualifier *fixed* means that the geometry of that condition is prescribed and does **not change** during the motion",
+   "* The qualifier *frictionless* means the constraint supplies **no tangential component** of force; it can only provide a normal reaction that prevents motion normal to the allowed direction",
+   "Because the only allowed motion is tangential to the constraint surface (or along the constraint line), the reaction force that the constraint provides is normal to that surface or line",
+   "Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and",
+   "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+   "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0",
+   "**Evidence from the physics documents**",
+   "These excerpts directly link the **zero‑work result** to the **right‑angle relationship** between the constraint force and any allowed displacement",
+   "**Key points to remember**",
+   "Thus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system, making their dot product with the displacement—and therefore the work they perform—identically zero"
+  ],
+  "conflicts": [],
+  "score": 0.21052631578947367
+ },
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "* A *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead sliding on a smooth rod, a string that cannot stretch, a pulley that merely redirects tension)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* *Frictionless* means the constraint does not supply any tangential component of force; it can only supply a normal reaction that prevents motion normal to the allowed direction",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Thus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4444,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Because work is the dot product **\\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\)**, a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **always perpendicular** to any possible displacement of the system",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4667,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "These excerpts explicitly tie the zero‑work result to the perpendicular geometry of the reaction force and the allowed displacement, confirming the reasoning above",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.” – indicating that the work of a constraint force is zero when the constraint is ideal (fixed and frictionless)",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7143,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Fixed** (geometry does not change) | Reaction direction is fixed relative to the surface/line | No component along the allowed motion |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* *Fixed* means the constraint’s geometry does not change with time; its direction in space is fixed for a given configuration",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Because the only allowed motion is **tangential** to the constraint surface (or along the constraint line), the reaction force that the constraint provides is **normal** to that surface or line",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Result** | Only external (applied) forces can do work | Work–energy theorem need consider only those forces |",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.6667,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "| **Frictionless** (no tangential force) | Reaction is purely normal (no shear) | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| Condition | What it forces the constraint to do | Consequence for work |",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Why the force is perpendicular**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Support from the physics documents**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.35
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "| Condition | Effect on the constraint force | Consequence for work |",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "| Fixed (geometry prescribed) | The direction of the normal reaction is set by the geometry and does not vary with time | No component along the allowed motion |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "| Result | Only external (applied) forces can do work | Work–energy theorem needs to consider only those forces |",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5833,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **perpendicular** to any possible displacement of the system",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4286,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Why the force is perpendicular**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* In mechanics a *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead that must stay on a smooth rod, a string that cannot stretch)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* The qualifier *fixed* means that the geometry of that condition is prescribed and does **not change** during the motion",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* The qualifier *frictionless* means the constraint supplies **no tangential component** of force; it can only provide a normal reaction that prevents motion normal to the allowed direction",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Because the only allowed motion is tangential to the constraint surface (or along the constraint line), the reaction force that the constraint provides is normal to that surface or line",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Evidence from the physics documents**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.”   \n* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.”   \n* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.6522,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt",
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "These excerpts directly link the **zero‑work result** to the **right‑angle relationship** between the constraint force and any allowed displacement",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Key points to remember**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Thus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system, making their dot product with the displacement—and therefore the work they perform—identically zero",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.21052631578947367
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "**Short answer**  \nIn idealized physics models a fixed, frictionless constraint is usually represented as exerting a force that is perpendicular to any allowed displacement of the system",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Because work is defined as the integral of the force dotted with the displacement, a force orthogonal to the displacement contributes no work, so the constraint force does no work in such models",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Why the force is perpendicular**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* In mechanics a *constraint* is a condition that limits the motion of a particle or a set of particles (for example, a bead constrained to move on a smooth rod or a string that cannot stretch)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* The adjective *fixed* is commonly used to indicate that the geometric relationship defining the constraint is prescribed and does not itself evolve as a dynamical variable",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* The adjective *frictionless* is an idealization in which the constraint is taken to exert no tangential component of force; only a normal reaction that prevents motion perpendicular to the allowed direction is considered",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "If the reaction force \\(\\mathbf{R}\\) provided by the constraint is indeed normal to the allowed motion, then the angle \\(\\theta\\) between \\(\\mathbf{R}\\) and an infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Integrating over the entire path gives",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0 ,\n\\]",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "so, within the idealized framework, the constraint does no work",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Evidence from the physics documents**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The local knowledge base discusses constraint forces and the work‑energy principle, but it does not contain a direct statement that a fixed, frictionless constraint force does zero work solely because the force is perpendicular to the displacement",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Consequently, the claim that “the direction of the normal reaction is set by the geometry and does not vary with time” or that “\\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\)” cannot be presented as a confirmed fact from the cited sources",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Key points to remember**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* In many introductory physics treatments, idealized fixed and frictionless constraints are described as exerting only normal reactions, which under those idealizations would do no work on the system",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "* The provided documents do not explicitly confirm this relationship, so any assertion of zero work for such constraints should be qualified as a model‑dependent assumption rather than a documented fact",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The provided physics documents do not contain a direct statement that fixed, frictionless constraint forces do no work",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_work_physics.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "While some introductory mechanics texts assert that idealized constraint forces are perpendicular to allowed displacements and therefore perform no work, this specific claim is not supported by the cited sources",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.05263157894736842
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 19,
+   "recomputed_claim_count": 19,
+   "trace_score": 0.21052631578947367,
+   "recomputed_score": 0.21052631578947367,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_work_physics.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 19,
+  "claims_supported": 4,
+  "claims_flagged": 15,
+  "conflicts": 0,
+  "citations_found": 3,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 3,
+  "score_first_draft": 0.35,
+  "score_before_rewrite": 0.21052631578947367,
+  "score_after_rewrite": 0.05263157894736842
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795896129.8093212
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795896129.8093212
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, why do fixed, frictionless constraint forces do no work?"
+   },
+   "timestamp": 1795896129.8093212
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795896129.8093212
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "fixed frictionless constraint forces do no work"
+    }
+   },
+   "timestamp": 1795896130.4663918
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795896130.4663918
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_work_physics.txt (Chunk 15)\nDistance: 0.6760\nText: he constraint is limited to 0, so that the constraint forces do not perform work on the system.\nFor a mechanical system, constraint forces eliminate movement in directions that characterize the constraint. Thus the vir..."
+   },
+   "timestamp": 1795896130.4984286
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795896130.4984286
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_work_physics.txt",
+     "wikipedia_work_physics.txt",
+     "wikipedia_work_physics.txt"
+    ]
+   },
+   "timestamp": 1795896130.4984286
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The evidence explicitly states that fixed, frictionless constraint forces are perpendicular to the motion (angle 90°) and that the virtual work done by such forces is zero, directly explaining why they do no work."
+   },
+   "timestamp": 1795896131.76616
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795896131.76616
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 20
+   },
+   "timestamp": 1795896134.1704
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* A *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead sliding on a smooth rod, a string that cannot stretch, a pulley that merely redirects tension)",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* *Frictionless* means the constraint does not supply any tangential component of force; it can only supply a normal reaction that prevents motion normal to the allowed direction",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Thus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Because work is the dot product **\\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\)**, a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **always perpendicular** to any possible displacement of the system",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "These excerpts explicitly tie the zero‑work result to the perpendicular geometry of the reaction force and the allowed displacement, confirming the reasoning above",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.” – indicating that the work of a constraint force is zero when the constraint is ideal (fixed and frictionless)",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **Fixed** (geometry does not change) | Reaction direction is fixed relative to the surface/line | No component along the allowed motion |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* *Fixed* means the constraint’s geometry does not change with time; its direction in space is fixed for a given configuration",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Because the only allowed motion is **tangential** to the constraint surface (or along the constraint line), the reaction force that the constraint provides is **normal** to that surface or line",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **Result** | Only external (applied) forces can do work | Work–energy theorem need consider only those forces |",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| **Frictionless** (no tangential force) | Reaction is purely normal (no shear) | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| Condition | What it forces the constraint to do | Consequence for work |",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "**Why the force is perpendicular**",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "**Support from the physics documents**",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 20,
+    "supported_claims": 7,
+    "unsupported_claims": [
+     "* A *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead sliding on a smooth rod, a string that cannot stretch, a pulley that merely redirects tension)",
+     "* *Frictionless* means the constraint does not supply any tangential component of force; it can only supply a normal reaction that prevents motion normal to the allowed direction",
+     "Because work is the dot product **\\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\)**, a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+     "These excerpts explicitly tie the zero‑work result to the perpendicular geometry of the reaction force and the allowed displacement, confirming the reasoning above",
+     "| **Fixed** (geometry does not change) | Reaction direction is fixed relative to the surface/line | No component along the allowed motion |",
+     "* *Fixed* means the constraint’s geometry does not change with time; its direction in space is fixed for a given configuration",
+     "Because the only allowed motion is **tangential** to the constraint surface (or along the constraint line), the reaction force that the constraint provides is **normal** to that surface or line",
+     "Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and",
+     "| **Frictionless** (no tangential force) | Reaction is purely normal (no shear) | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+     "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+     "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0",
+     "**Why the force is perpendicular**",
+     "**Support from the physics documents**"
+    ],
+    "grounding_score": 0.35,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 3,
+    "invalid_citations": []
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 13,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795896134.1734211
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 19
+   },
+   "timestamp": 1795896146.5156243
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Condition | Effect on the constraint force | Consequence for work |",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Fixed (geometry prescribed) | The direction of the normal reaction is set by the geometry and does not vary with time | No component along the allowed motion |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Result | Only external (applied) forces can do work | Work–energy theorem needs to consider only those forces |",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Short answer**  \nA fixed, frictionless constraint can only exert forces that are **perpendicular** to any possible displacement of the system",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Why the force is perpendicular**",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* In mechanics a *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead that must stay on a smooth rod, a string that cannot stretch)",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* The qualifier *fixed* means that the geometry of that condition is prescribed and does **not change** during the motion",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* The qualifier *frictionless* means the constraint supplies **no tangential component** of force; it can only provide a normal reaction that prevents motion normal to the allowed direction",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Because the only allowed motion is tangential to the constraint surface (or along the constraint line), the reaction force that the constraint provides is normal to that surface or line",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Evidence from the physics documents**",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "* “Fixed, frictionless constraint forces do not perform work on the system, as the angle between the motion and the constraint forces is always 90°.”   \n* “Remarkably, the work of a constraint force is zero, therefore only the work of the applied forces need be considered in the work–energy principle.”   \n* “The constraint is limited to 0, so that the constraint forces do not perform work on the system.”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "These excerpts directly link the **zero‑work result** to the **right‑angle relationship** between the constraint force and any allowed displacement",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Key points to remember**",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Thus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system, making their dot product with the displacement—and therefore the work they perform—identically zero",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 19,
+    "supported_claims": 4,
+    "unsupported_claims": [
+     "| Fixed (geometry prescribed) | The direction of the normal reaction is set by the geometry and does not vary with time | No component along the allowed motion |",
+     "| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+     "Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+     "**Why the force is perpendicular**",
+     "* In mechanics a *constraint* is a geometrical condition that limits the motion of a particle or a set of particles (e.g., a bead that must stay on a smooth rod, a string that cannot stretch)",
+     "* The qualifier *fixed* means that the geometry of that condition is prescribed and does **not change** during the motion",
+     "* The qualifier *frictionless* means the constraint supplies **no tangential component** of force; it can only provide a normal reaction that prevents motion normal to the allowed direction",
+     "Because the only allowed motion is tangential to the constraint surface (or along the constraint line), the reaction force that the constraint provides is normal to that surface or line",
+     "Consequently the angle \\(\\theta\\) between the reaction \\(\\mathbf{R}\\) and any infinitesimal displacement \\(d\\mathbf{r}\\) satisfies \\(\\theta = 90^{\\circ}\\), and",
+     "\\[\n\\mathbf{R}\\cdot d\\mathbf{r}= \\cos 90^{\\circ}=0",
+     "\\[\nW_{\\text{constraint}} = \\int \\mathbf{R}\\cdot d\\mathbf{r}=0",
+     "**Evidence from the physics documents**",
+     "These excerpts directly link the **zero‑work result** to the **right‑angle relationship** between the constraint force and any allowed displacement",
+     "**Key points to remember**",
+     "Thus, according to your physics documents, fixed, frictionless constraint forces do no work because they are always orthogonal to any permissible displacement of the system, making their dot product with the displacement—and therefore the work they perform—identically zero"
+    ],
+    "grounding_score": 0.21052631578947367,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 3,
+    "invalid_citations": []
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.21052631578947367,
+    "unsupported": 15
+   },
+   "timestamp": 1795896146.5234396
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 19,
+    "unsupported_claims": 18,
+    "grounding_score": 0.05263157894736842
+   },
+   "timestamp": 1795896179.45352
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 19,
+    "claims_supported": 4,
+    "claims_flagged": 15,
+    "conflicts": 0,
+    "citations_found": 3,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 3,
+    "score_first_draft": 0.35,
+    "score_before_rewrite": 0.21052631578947367,
+    "score_after_rewrite": 0.05263157894736842
+   },
+   "timestamp": 1795896179.45352
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795896179.45352
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795896179.45352
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 9.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 8.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 9.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 1.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 7.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 1.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

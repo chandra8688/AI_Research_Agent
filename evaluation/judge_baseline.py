@@ -138,9 +138,15 @@ def build_prompt(rec, claims, conflicts):
             f"=== FINAL ANSWER ===\n{rec['final_answer']}\n")
 
 
-def call_judge(client, prompt):
+class DailyQuotaExhausted(Exception):
+    def __init__(self, model, message):
+        super().__init__(f"{model}: daily free-tier quota exhausted")
+        self.model, self.message = model, message
+
+
+def call_judge(client, prompt, models=None):
     attempts = []
-    for model in JUDGE_MODELS:
+    for model in models or JUDGE_MODELS:
         for wait in (0, 30, 90, 180):
             if wait:
                 time.sleep(wait)
@@ -158,7 +164,12 @@ def call_judge(client, prompt):
             except Exception as e:
                 attempts.append({"model": model, "ok": False, "seconds": round(time.time() - t, 1),
                                  "error": str(e)[:300]})
-                if not any(code in str(e) for code in ("429", "503", "500", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "timed out")):
+                if "per day" in str(e).lower() or "PerDay" in str(e):
+                    # Daily free-tier quota: retrying won't help until it resets. Stop the whole run.
+                    raise DailyQuotaExhausted(model, str(e)) from e
+                transient = ("429", "503", "500", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "timed out",
+                             "getaddrinfo", "disconnected", "Connection", "connection")
+                if not any(code in str(e) for code in transient):
                     break  # not transient (e.g. invalid JSON): try the next model
     return None, None, None, attempts, None
 
@@ -167,7 +178,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--models", default="", help="comma-separated judge models to use, in order (default: JUDGE_MODELS)")
     args = ap.parse_args()
+    models = [m for m in args.models.split(",") if m] or None
     os.makedirs(JUDGE_DIR, exist_ok=True)
     client = genai.Client(api_key=dotenv_values(os.path.join(REPO, ".env"))["GEMINI_API_KEY"])
     ids = sorted(f[:-5] for f in os.listdir(RESULTS) if f.endswith(".json"))
@@ -185,7 +198,13 @@ def main():
             continue
         claims, conflicts = build_inputs(rec)
         prompt = build_prompt(rec, claims, conflicts)
-        parsed, raw, model, attempts, usage = call_judge(client, prompt)
+        try:
+            parsed, raw, model, attempts, usage = call_judge(client, prompt, models)
+        except DailyQuotaExhausted as q:
+            i = q.message.find("Please retry in")
+            print(f"[{cid}] STOPPED: {q} ({q.message[i:i + 40] if i >= 0 else 'reset time unknown'}). "
+                  f"Cases without an ok judge file are unchanged; rerun later.")
+            sys.exit(3)
         result = {"id": cid, "status": "ok" if parsed else "error", "judge_model": model, "temperature": 0,
                   "attempts": attempts, "usage": usage, "claims_input": claims, "conflicts_input": conflicts,
                   "prompt": prompt, "raw_response": raw,

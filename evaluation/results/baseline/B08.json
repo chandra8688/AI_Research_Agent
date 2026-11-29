@@ -1,0 +1,454 @@
+{
+ "id": "B08",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B08",
+  "corpus": "B",
+  "type": "concept",
+  "question": "According to my physics documents, what do the letters in 'SUVAT' stand for?",
+  "reference_answer": "s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_equations_of_motion.txt",
+    "quote": "\"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 3764,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 3764
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896070.4130445,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "SUVAT physics letters meaning"
+     }
+    }
+   ],
+   "end": 1795896071.3192437,
+   "duration_ms": 906,
+   "usage": {
+    "prompt_tokens": 359,
+    "completion_tokens": 115,
+    "total_tokens": 474
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896071.9141357,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The evidence explicitly states that SUVAT is an acronym where s = displacement, u = initial velocity, v = final velocity, a = acceleration, and t = time, directly answering the query.\"}",
+   "end": 1795896072.583221,
+   "duration_ms": 669,
+   "usage": {
+    "prompt_tokens": 831,
+    "completion_tokens": 160,
+    "total_tokens": 991
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795896072.9846883,
+   "ok": true,
+   "text": "The letters in **SUVAT** are simply the symbols used for the five kinematic variables that appear in the constant‑acceleration equations of motion:\n\n- **S** – displacement (often written as s)  \n- **U** – initial velocity (u)  \n- **V** – final (or instantaneous) velocity (v)  \n- **A** – constant acceleration (a)  \n- **T** – time (t)\n\nThese five symbols give the acronym “SUVAT,” which is used in many physics curricula to refer to the set of kinematic equations that relate these variables [LOCAL: wikipedia_equations_of_motion.txt].",
+   "function_calls": [],
+   "end": 1795896073.65363,
+   "duration_ms": 668,
+   "usage": {
+    "prompt_tokens": 859,
+    "completion_tokens": 135,
+    "total_tokens": 994
+   }
+  }
+ ],
+ "llm_call_count": 3,
+ "tokens": {
+  "known_calls": 3,
+  "unknown_calls": 0,
+  "prompt_tokens": 2049,
+  "completion_tokens": 410
+ },
+ "sdk_retries": [],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "SUVAT physics letters meaning"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_equations_of_motion.txt (Chunk 10)\nDistance: 0.9568\nText: variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equations, where \"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time. In these variables, the equations of motion would be written\nv=u+at[1]s=ut+12at2[2]s=12(u+v)t[3]v2=u2+2as[4]s=vt−12at2[5]\n\n==== Constant linear acceleration in any direction ====\n\nThe initial position, initial velocity, and acceleration vectors need not be co\n\n[Evidence 2]\nSource: wikipedia_equations_of_motion.txt (Chunk 9)\nDistance: 1.1082\nText: g is used. Note that each of the equations contains four of the five variables, so in this situation it is sufficient to know three out of the five variables to calculate the remaining two.\nIn some programs, such as the IGCSE Physics and IB DP Physics programs (international programs but especially popular in the UK and Europe), the same formulae would be written with a different set of preferred variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equati\n\n[Evidence 3]\nSource: wikipedia_equations_of_motion.txt (Chunk 2)\nDistance: 1.2702\nText: ient variables characteristic of the physical system. The functions are defined in a Euclidean space in classical mechanics, but are replaced by curved spaces in relativity. If the dynamics of a system is known, the equations are the solutions for the differential equations describing the motion of the dynamics.\n\n== Kinematic equations for one particle ==\n=== Kinematic quantities ===\n\nFrom the instantaneous position r = r(t), instantaneous meaning at an instant value of time t, the instantaneous"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "10",
+   "distance": "0.9568",
+   "text": "variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equations, where \"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity, a = acceleration, t = time. In these variables, the equations of motion would be written\nv=u+at[1]s=ut+12at2[2]s=12(u+v)t[3]v2=u2+2as[4]s=vt−12at2[5]\n\n==== Constant linear acceleration in any direction ====\n\nThe initial position, initial velocity, and acceleration vectors need not be co"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "9",
+   "distance": "1.1082",
+   "text": "g is used. Note that each of the equations contains four of the five variables, so in this situation it is sufficient to know three out of the five variables to calculate the remaining two.\nIn some programs, such as the IGCSE Physics and IB DP Physics programs (international programs but especially popular in the UK and Europe), the same formulae would be written with a different set of preferred variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equati"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.2702",
+   "text": "ient variables characteristic of the physical system. The functions are defined in a Euclidean space in classical mechanics, but are replaced by curved spaces in relativity. If the dynamics of a system is known, the equations are the solutions for the differential equations describing the motion of the dynamics.\n\n== Kinematic equations for one particle ==\n=== Kinematic quantities ===\n\nFrom the instantaneous position r = r(t), instantaneous meaning at an instant value of time t, the instantaneous"
+  }
+ ],
+ "first_draft": "The letters in **SUVAT** are simply the symbols used for the five kinematic variables that appear in the constant‑acceleration equations of motion:\n\n- **S** – displacement (often written as s)  \n- **U** – initial velocity (u)  \n- **V** – final (or instantaneous) velocity (v)  \n- **A** – constant acceleration (a)  \n- **T** – time (t)\n\nThese five symbols give the acronym “SUVAT,” which is used in many physics curricula to refer to the set of kinematic equations that relate these variables [LOCAL: wikipedia_equations_of_motion.txt].",
+ "draft_before_gate": "The letters in **SUVAT** are simply the symbols used for the five kinematic variables that appear in the constant‑acceleration equations of motion:\n\n- **S** – displacement (often written as s)  \n- **U** – initial velocity (u)  \n- **V** – final (or instantaneous) velocity (v)  \n- **A** – constant acceleration (a)  \n- **T** – time (t)\n\nThese five symbols give the acronym “SUVAT,” which is used in many physics curricula to refer to the set of kinematic equations that relate these variables [LOCAL: wikipedia_equations_of_motion.txt].",
+ "final_answer": "The letters in **SUVAT** are simply the symbols used for the five kinematic variables that appear in the constant‑acceleration equations of motion:\n\n- **S** – displacement (often written as s)  \n- **U** – initial velocity (u)  \n- **V** – final (or instantaneous) velocity (v)  \n- **A** – constant acceleration (a)  \n- **T** – time (t)\n\nThese five symbols give the acronym “SUVAT,” which is used in many physics curricula to refer to the set of kinematic equations that relate these variables [LOCAL: wikipedia_equations_of_motion.txt].",
+ "gate": null,
+ "checker": {
+  "first_draft": {
+   "claims": null,
+   "score": null
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "- **S** – displacement (often written as s)  \n- **U** – initial velocity (u)  \n- **V** – final (or instantaneous) velocity (v)  \n- **A** – constant acceleration (a)  \n- **T** – time (t)",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.9,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "These five symbols give the acronym “SUVAT,” which is used in many physics curricula to refer to the set of kinematic equations that relate these variables",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4118,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "- **S** – displacement (often written as s)  \n- **U** – initial velocity (u)  \n- **V** – final (or instantaneous) velocity (v)  \n- **A** – constant acceleration (a)  \n- **T** – time (t)",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.9,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "These five symbols give the acronym “SUVAT,” which is used in many physics curricula to refer to the set of kinematic equations that relate these variables",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4118,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_equations_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 2,
+   "recomputed_claim_count": 2,
+   "trace_score": 1.0,
+   "recomputed_score": 1.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_equations_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_equations_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "verified",
+  "reason": null,
+  "claims_checked": 2,
+  "claims_supported": 2,
+  "claims_flagged": 0,
+  "conflicts": 0,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": false,
+  "sections_rewritten": 0,
+  "score_first_draft": 1.0,
+  "score_before_rewrite": 1.0,
+  "score_after_rewrite": null
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795896069.899904
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795896069.899904
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, what do the letters in 'SUVAT' stand for?"
+   },
+   "timestamp": 1795896069.899904
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795896069.9033422
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "SUVAT physics letters meaning"
+    }
+   },
+   "timestamp": 1795896071.3192437
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795896071.3192437
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_equations_of_motion.txt (Chunk 10)\nDistance: 0.9568\nText: variables. There u replaces v0 and s replaces r - r0. They are often referred to as the SUVAT equations, where \"SUVAT\" is an acronym from the variables: s = displacement, u = initial velocity, v = final velocity..."
+   },
+   "timestamp": 1795896071.4190936
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795896071.4190936
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_equations_of_motion.txt",
+     "wikipedia_equations_of_motion.txt",
+     "wikipedia_equations_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795896071.423131
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The evidence explicitly states that SUVAT is an acronym where s = displacement, u = initial velocity, v = final velocity, a = acceleration, and t = time, directly answering the query."
+   },
+   "timestamp": 1795896072.583221
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795896072.583221
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 2
+   },
+   "timestamp": 1795896073.65363
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "- **S** – displacement (often written as s)  \n- **U** – initial velocity (u)  \n- **V** – final (or instantaneous) velocity (v)  \n- **A** – constant acceleration (a)  \n- **T** – time (t)",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896073.65363
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "These five symbols give the acronym “SUVAT,” which is used in many physics curricula to refer to the set of kinematic equations that relate these variables",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795896073.65363
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 2,
+    "supported_claims": 2,
+    "unsupported_claims": [],
+    "grounding_score": 1.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795896073.65363
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795896073.65363
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 2,
+   "details": {
+    "status": "verified",
+    "reason": null,
+    "claims_checked": 2,
+    "claims_supported": 2,
+    "claims_flagged": 0,
+    "conflicts": 0,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": false,
+    "sections_rewritten": 0,
+    "score_first_draft": 1.0,
+    "score_before_rewrite": 1.0,
+    "score_after_rewrite": null
+   },
+   "timestamp": 1795896073.65363
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795896073.65363
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795896073.65363
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

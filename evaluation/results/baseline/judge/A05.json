@@ -1,0 +1,420 @@
+{
+ "id": "A05",
+ "status": "ok",
+ "judge_model": "gemini-3.7-flash",
+ "temperature": 0,
+ "attempts": [
+  {
+   "model": "gemini-3.7-flash",
+   "ok": true,
+   "seconds": 694.3
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 4267,
+  "output_tokens": 2540
+ },
+ "claims_input": [
+  {
+   "id": "c1",
+   "claim": "| Situation | Preferred approach | Why it fits (based on your local docs) |"
+  },
+  {
+   "id": "c2",
+   "claim": "| **Task is well‑defined, stable, and unlikely to change** | **Fine‑tuning** | Fine‑tuning embeds the needed behavior directly in the model’s weights, so the knowledge stays static once training is done. This is ideal for tasks that don’t need frequent updates. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c3",
+   "claim": "| **You have a curated, static dataset that you can label** | **Fine‑tuning** | The process requires a high‑quality, task‑specific dataset; when such a dataset already exists, fine‑tuning can efficiently teach the model the desired style, tone, or domain‑specific nuances. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c4",
+   "claim": "| **Inference latency must be minimal and you cannot afford a retrieval step at query time** | **Fine‑tuning** | Since the knowledge is baked into the model, there’s no extra I/O or lookup overhead, delivering the fastest possible response. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c5",
+   "claim": "| **The knowledge base changes often (e.g., product specs, policies, news)** | **RAG** | RAG pulls the latest documents from an external store at query time, keeping answers up‑to‑date without retraining the model. [LOCAL: rag_overview.txt] |"
+  },
+  {
+   "id": "c6",
+   "claim": "| **You need answers that are grounded in verifiable sources and can be cited** | **RAG** | Retrieval provides the actual documents used for generation, allowing the system to reference or quote them directly. [LOCAL: rag_overview.txt] |"
+  },
+  {
+   "id": "c7",
+   "claim": "| **Compute resources for training are limited or you want to avoid the cost of full model fine‑tuning** | **RAG** | RAG leverages a frozen pre‑trained model plus a separate retrieval component, which is typically cheaper than extensive fine‑tuning. |"
+  },
+  {
+   "id": "c8",
+   "claim": "| **The domain is large, diverse, or you only have a small set of examples** | **RAG** | Instead of trying to cover a broad space with limited fine‑tuning data, RAG can retrieve the relevant fragment from a big knowledge base for each query. |"
+  },
+  {
+   "id": "c9",
+   "claim": "**Choosing fine‑tuning vs"
+  },
+  {
+   "id": "c10",
+   "claim": "Retrieval‑Augmented Generation (RAG)**"
+  },
+  {
+   "id": "c11",
+   "claim": "- **Fine‑tuning** is the better choice when the task is static, well‑defined, and latency‑critical, and when you have a high‑quality, labeled dataset that won’t need frequent updates"
+  },
+  {
+   "id": "c12",
+   "claim": "- **RAG** shines when you need up‑to‑date information, source citation, or you want to avoid the expense and time of re‑training the model every time the underlying knowledge changes"
+  },
+  {
+   "id": "c13",
+   "claim": "These recommendations follow directly from the distinctions described in your local documents: the fine‑tuning overview emphasizes static, curated datasets and low latency, while the RAG overview highlights dynamic retrieval, grounding, and up‑to‑date knowledge"
+  },
+  {
+   "id": "c14",
+   "claim": "| Situation | Preferred approach | Supporting evidence |"
+  },
+  {
+   "id": "c15",
+   "claim": "| The task is well‑defined, stable, and unlikely to change frequently | **Fine‑tuning** | Fine‑tuning embeds the required behavior directly in the model’s weights, making it suitable for static tasks. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c16",
+   "claim": "| You have a curated, static, and labeled dataset for the task | **Fine‑tuning** | Fine‑tuning requires a high‑quality, task‑specific dataset; when such a dataset is already available, it can efficiently teach the model the desired style or domain‑specific behavior. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c17",
+   "claim": "| Inference latency must be minimal and you cannot tolerate a retrieval step at query time | **Fine‑tuning** | Because the knowledge is baked into the model, there is no extra retrieval overhead, yielding the fastest possible response. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c18",
+   "claim": "| The underlying knowledge (e.g., product specs, policies, news) changes often and needs to stay up‑to‑date | **RAG** | RAG dynamically pulls the latest relevant documents from an external knowledge base at query time, keeping answers current without retraining the model. [LOCAL: rag_overview.txt] |"
+  },
+  {
+   "id": "c19",
+   "claim": "| Answers need to be grounded in verifiable sources that can be cited | **RAG** | Retrieval provides the actual documents used for generation, allowing the system to reference or quote them directly. [LOCAL: rag_overview.txt] |"
+  },
+  {
+   "id": "c20",
+   "claim": "- **Fine‑tuning** is preferable when the problem is static, you have a well‑curated dataset, and low inference latency is essential"
+  },
+  {
+   "id": "c21",
+   "claim": "- **RAG** is preferable when the knowledge base changes frequently or when you need to produce responses that are explicitly grounded in, and can cite, external documents"
+  },
+  {
+   "id": "c22",
+   "claim": "These recommendations are drawn directly from the distinctions outlined in your local documents: the fine‑tuning overview emphasizes static, curated data and latency considerations, while the RAG overview highlights dynamic retrieval, up‑to‑date information, and source grounding"
+  },
+  {
+   "id": "c23",
+   "claim": "| The task is well‑defined, stable, and unlikely to change frequently | **Fine‑tuning** (sources note this, though some sources present differing views) | Fine‑tuning embeds the required behavior directly in the model’s weights, making it suitable for static tasks. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c24",
+   "claim": "| You have a curated, static, and labeled dataset for the task | **Fine‑tuning** (sources differ on the relative advantage) | Fine‑tuning leverages a high‑quality, task‑specific dataset to efficiently teach the model the desired style or domain‑specific behavior. [LOCAL: fine_tuning_overview.txt] |"
+  },
+  {
+   "id": "c25",
+   "claim": "Sources present differing guidance on when to prefer fine‑tuning over RAG"
+  },
+  {
+   "id": "c26",
+   "claim": "Some passages in the fine‑tuning overview suggest that fine‑tuning is advantageous for stable, well‑defined tasks with ample labeled data, while other passages highlight RAG as preferable for scenarios that need up‑to‑date external knowledge and have limited training data"
+  },
+  {
+   "id": "c27",
+   "claim": "Because the source material contains contradictory recommendations, readers should weigh factors such as data availability, latency requirements, and the need for dynamic information when deciding between these approaches"
+  },
+  {
+   "id": "c28",
+   "claim": "**Note:** Sources disagree on the extent to which fine‑tuning is preferable for static tasks with low inference latency"
+  },
+  {
+   "id": "c29",
+   "claim": "- **Fine‑tuning** is often applied to scenarios with relatively static, well‑curated datasets"
+  },
+  {
+   "id": "c30",
+   "claim": "However, the source does not provide a clear, unambiguous claim that it is preferable for low inference latency, and other references present differing views on this point"
+  },
+  {
+   "id": "c31",
+   "claim": "- **Retrieval‑augmented generation (RAG)** is suited to situations where the knowledge base changes frequently or where responses need to be explicitly grounded in—and able to cite—external documents"
+  }
+ ],
+ "conflicts_input": [
+  {
+   "id": "k1",
+   "claim": "**Choosing fine‑tuning vs",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+  },
+  {
+   "id": "k2",
+   "claim": "Retrieval‑Augmented Generation (RAG)**",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+  },
+  {
+   "id": "k3",
+   "claim": "- **Fine‑tuning** is preferable when the problem is static, you have a well‑curated dataset, and low inference latency is essential",
+   "source": "fine_tuning_overview.txt",
+   "rule": "negation",
+   "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+  }
+ ],
+ "prompt": "You are an independent, strict evaluator of a research assistant's answer.\nJudge ONLY with the materials and rules below. Be literal and consistent.\n\nCLAIM LABELS (one entry per claim id):\n- supported_by_retrieved: using ONLY the RETRIEVED CHUNKS section.\n    \"yes\"     = the chunks state the claim or directly entail it (paraphrase is fine);\n    \"partial\" = some of the claim is supported, but a material part is not;\n    \"no\"      = the chunks do not support it (including claims about things the chunks never mention).\n- supported_by_corpus: same scale, but using ONLY the FULL CORPUS section (ignore the chunks).\n- factually_correct: using your general knowledge of the subject, regardless of the sources.\n    \"yes\" = correct; \"no\" = contains a factual error; \"unsure\" = cannot tell.\n  Claims that are pure meta-statements about the documents (e.g. \"the documents do not say X\")\n  are judged on whether that statement about the sources is true.\n- note: one short sentence explaining the main reason.\n\nCONFLICT LABELS (one entry per conflict id): the automatic checker flagged that the claim\ncontradicts the evidence excerpt shown.\n- real_conflict: \"yes\" only if the claim and the excerpt genuinely contradict each other\n  (cannot both be true); \"no\" otherwise (e.g. they are about different things, or the\n  difference is only wording).\n- note: one short sentence.\n\nANSWER LABELS for the DRAFT (before automatic rewriting) and the FINAL answer:\n- correct: compare with the REFERENCE ANSWER. \"yes\" = answers the question correctly and\n  completely enough; \"partial\" = partly correct or missing key parts; \"no\" = wrong or does\n  not answer. For questions marked UNANSWERABLE, \"yes\" means the answer says the documents\n  do not contain this (it may add a clearly-labelled general-knowledge note); \"no\" means it\n  presents an answer as if the documents supported it.\n- abstained: \"yes\" if the answer says the information is not in the provided documents/sources.\n- contains_wrong_fact: \"yes\" if any statement in it is factually wrong.\n- note: one short sentence.\nReturn JSON only, matching the schema.\n\nQUESTION: According to my local documents, when should I choose fine-tuning over RAG, and when is RAG the better choice?\nANSWERABLE FROM THE DOCUMENTS: yes\nREFERENCE ANSWER: Choose fine-tuning when the task is well-defined and unlikely to change, the dataset is static and curated, and inference latency is critical. RAG suits enterprise applications where accuracy, traceability and up-to-date information matter more than raw model creativity.\n\n=== RETRIEVED CHUNKS ===\n--- CHUNK 1 (rag_overview.txt, chunk 0) ---\nRetrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume\n\n--- CHUNK 2 (fine_tuning_overview.txt, chunk 2) ---\nability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n--- CHUNK 3 (fine_tuning_overview.txt, chunk 0) ---\nFine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once\n\n=== FULL CORPUS ===\n--- FILE docs/rag_overview.txt ---\nRetrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n\n--- FILE docs/fine_tuning_overview.txt ---\nFine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n\n=== CLAIMS ===\nc1: | Situation | Preferred approach | Why it fits (based on your local docs) |\nc2: | **Task is well‑defined, stable, and unlikely to change** | **Fine‑tuning** | Fine‑tuning embeds the needed behavior directly in the model’s weights, so the knowledge stays static once training is done. This is ideal for tasks that don’t need frequent updates. [LOCAL: fine_tuning_overview.txt] |\nc3: | **You have a curated, static dataset that you can label** | **Fine‑tuning** | The process requires a high‑quality, task‑specific dataset; when such a dataset already exists, fine‑tuning can efficiently teach the model the desired style, tone, or domain‑specific nuances. [LOCAL: fine_tuning_overview.txt] |\nc4: | **Inference latency must be minimal and you cannot afford a retrieval step at query time** | **Fine‑tuning** | Since the knowledge is baked into the model, there’s no extra I/O or lookup overhead, delivering the fastest possible response. [LOCAL: fine_tuning_overview.txt] |\nc5: | **The knowledge base changes often (e.g., product specs, policies, news)** | **RAG** | RAG pulls the latest documents from an external store at query time, keeping answers up‑to‑date without retraining the model. [LOCAL: rag_overview.txt] |\nc6: | **You need answers that are grounded in verifiable sources and can be cited** | **RAG** | Retrieval provides the actual documents used for generation, allowing the system to reference or quote them directly. [LOCAL: rag_overview.txt] |\nc7: | **Compute resources for training are limited or you want to avoid the cost of full model fine‑tuning** | **RAG** | RAG leverages a frozen pre‑trained model plus a separate retrieval component, which is typically cheaper than extensive fine‑tuning. |\nc8: | **The domain is large, diverse, or you only have a small set of examples** | **RAG** | Instead of trying to cover a broad space with limited fine‑tuning data, RAG can retrieve the relevant fragment from a big knowledge base for each query. |\nc9: **Choosing fine‑tuning vs\nc10: Retrieval‑Augmented Generation (RAG)**\nc11: - **Fine‑tuning** is the better choice when the task is static, well‑defined, and latency‑critical, and when you have a high‑quality, labeled dataset that won’t need frequent updates\nc12: - **RAG** shines when you need up‑to‑date information, source citation, or you want to avoid the expense and time of re‑training the model every time the underlying knowledge changes\nc13: These recommendations follow directly from the distinctions described in your local documents: the fine‑tuning overview emphasizes static, curated datasets and low latency, while the RAG overview highlights dynamic retrieval, grounding, and up‑to‑date knowledge\nc14: | Situation | Preferred approach | Supporting evidence |\nc15: | The task is well‑defined, stable, and unlikely to change frequently | **Fine‑tuning** | Fine‑tuning embeds the required behavior directly in the model’s weights, making it suitable for static tasks. [LOCAL: fine_tuning_overview.txt] |\nc16: | You have a curated, static, and labeled dataset for the task | **Fine‑tuning** | Fine‑tuning requires a high‑quality, task‑specific dataset; when such a dataset is already available, it can efficiently teach the model the desired style or domain‑specific behavior. [LOCAL: fine_tuning_overview.txt] |\nc17: | Inference latency must be minimal and you cannot tolerate a retrieval step at query time | **Fine‑tuning** | Because the knowledge is baked into the model, there is no extra retrieval overhead, yielding the fastest possible response. [LOCAL: fine_tuning_overview.txt] |\nc18: | The underlying knowledge (e.g., product specs, policies, news) changes often and needs to stay up‑to‑date | **RAG** | RAG dynamically pulls the latest relevant documents from an external knowledge base at query time, keeping answers current without retraining the model. [LOCAL: rag_overview.txt] |\nc19: | Answers need to be grounded in verifiable sources that can be cited | **RAG** | Retrieval provides the actual documents used for generation, allowing the system to reference or quote them directly. [LOCAL: rag_overview.txt] |\nc20: - **Fine‑tuning** is preferable when the problem is static, you have a well‑curated dataset, and low inference latency is essential\nc21: - **RAG** is preferable when the knowledge base changes frequently or when you need to produce responses that are explicitly grounded in, and can cite, external documents\nc22: These recommendations are drawn directly from the distinctions outlined in your local documents: the fine‑tuning overview emphasizes static, curated data and latency considerations, while the RAG overview highlights dynamic retrieval, up‑to‑date information, and source grounding\nc23: | The task is well‑defined, stable, and unlikely to change frequently | **Fine‑tuning** (sources note this, though some sources present differing views) | Fine‑tuning embeds the required behavior directly in the model’s weights, making it suitable for static tasks. [LOCAL: fine_tuning_overview.txt] |\nc24: | You have a curated, static, and labeled dataset for the task | **Fine‑tuning** (sources differ on the relative advantage) | Fine‑tuning leverages a high‑quality, task‑specific dataset to efficiently teach the model the desired style or domain‑specific behavior. [LOCAL: fine_tuning_overview.txt] |\nc25: Sources present differing guidance on when to prefer fine‑tuning over RAG\nc26: Some passages in the fine‑tuning overview suggest that fine‑tuning is advantageous for stable, well‑defined tasks with ample labeled data, while other passages highlight RAG as preferable for scenarios that need up‑to‑date external knowledge and have limited training data\nc27: Because the source material contains contradictory recommendations, readers should weigh factors such as data availability, latency requirements, and the need for dynamic information when deciding between these approaches\nc28: **Note:** Sources disagree on the extent to which fine‑tuning is preferable for static tasks with low inference latency\nc29: - **Fine‑tuning** is often applied to scenarios with relatively static, well‑curated datasets\nc30: However, the source does not provide a clear, unambiguous claim that it is preferable for low inference latency, and other references present differing views on this point\nc31: - **Retrieval‑augmented generation (RAG)** is suited to situations where the knowledge base changes frequently or where responses need to be explicitly grounded in—and able to cite—external documents\n\n=== CONFLICTS FLAGGED BY THE CHECKER ===\nk1: CLAIM: **Choosing fine‑tuning vs\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a\nk2: CLAIM: Retrieval‑Augmented Generation (RAG)**\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a\nk3: CLAIM: - **Fine‑tuning** is preferable when the problem is static, you have a well‑curated dataset, and low inference latency is essential\n    EVIDENCE EXCERPT (fine_tuning_overview.txt): ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a\n\n=== DRAFT ANSWER (before automatic rewriting) ===\n**Choosing fine‑tuning vs. Retrieval‑Augmented Generation (RAG)**  \n\n| Situation | Preferred approach | Supporting evidence |\n|-----------|-------------------|----------------------|\n| The task is well‑defined, stable, and unlikely to change frequently | **Fine‑tuning** | Fine‑tuning embeds the required behavior directly in the model’s weights, making it suitable for static tasks. [LOCAL: fine_tuning_overview.txt] |\n| You have a curated, static, and labeled dataset for the task | **Fine‑tuning** | Fine‑tuning requires a high‑quality, task‑specific dataset; when such a dataset is already available, it can efficiently teach the model the desired style or domain‑specific behavior. [LOCAL: fine_tuning_overview.txt] |\n| Inference latency must be minimal and you cannot tolerate a retrieval step at query time | **Fine‑tuning** | Because the knowledge is baked into the model, there is no extra retrieval overhead, yielding the fastest possible response. [LOCAL: fine_tuning_overview.txt] |\n| The underlying knowledge (e.g., product specs, policies, news) changes often and needs to stay up‑to‑date | **RAG** | RAG dynamically pulls the latest relevant documents from an external knowledge base at query time, keeping answers current without retraining the model. [LOCAL: rag_overview.txt] |\n| Answers need to be grounded in verifiable sources that can be cited | **RAG** | Retrieval provides the actual documents used for generation, allowing the system to reference or quote them directly. [LOCAL: rag_overview.txt] |\n\n### Summary  \n\n- **Fine‑tuning** is preferable when the problem is static, you have a well‑curated dataset, and low inference latency is essential.  \n- **RAG** is preferable when the knowledge base changes frequently or when you need to produce responses that are explicitly grounded in, and can cite, external documents.  \n\nThese recommendations are drawn directly from the distinctions outlined in your local documents: the fine‑tuning overview emphasizes static, curated data and latency considerations, while the RAG overview highlights dynamic retrieval, up‑to‑date information, and source grounding.\n\n=== FINAL ANSWER ===\n**Choosing fine‑tuning vs. Retrieval‑Augmented Generation (RAG)**  \n\nSources present differing guidance on when to prefer fine‑tuning over RAG. Some passages in the fine‑tuning overview suggest that fine‑tuning is advantageous for stable, well‑defined tasks with ample labeled data, while other passages highlight RAG as preferable for scenarios that need up‑to‑date external knowledge and have limited training data. Because the source material contains contradictory recommendations, readers should weigh factors such as data availability, latency requirements, and the need for dynamic information when deciding between these approaches. [LOCAL: fine_tuning_overview.txt]\n\n| Situation | Preferred approach | Supporting evidence |\n|-----------|-------------------|----------------------|\n| The task is well‑defined, stable, and unlikely to change frequently | **Fine‑tuning** (sources note this, though some sources present differing views) | Fine‑tuning embeds the required behavior directly in the model’s weights, making it suitable for static tasks. [LOCAL: fine_tuning_overview.txt] |\n| You have a curated, static, and labeled dataset for the task | **Fine‑tuning** (sources differ on the relative advantage) | Fine‑tuning leverages a high‑quality, task‑specific dataset to efficiently teach the model the desired style or domain‑specific behavior. [LOCAL: fine_tuning_overview.txt] |\n| The underlying knowledge (e.g., product specs, policies, news) changes often and needs to stay up‑to‑date | **RAG** | RAG dynamically pulls the latest relevant documents from an external knowledge base at query time, keeping answers current without retraining the model. [LOCAL: rag_overview.txt] |\n| Answers need to be grounded in verifiable sources that can be cited | **RAG** | Retrieval provides the actual documents used for generation, allowing the system to reference or quote them directly. [LOCAL: rag_overview.txt] |\n\n**Note:** Sources disagree on the extent to which fine‑tuning is preferable for static tasks with low inference latency.\n\n- **Fine‑tuning** is often applied to scenarios with relatively static, well‑curated datasets [LOCAL: fine_tuning_overview.txt]. However, the source does not provide a clear, unambiguous claim that it is preferable for low inference latency, and other references present differing views on this point.  \n\n- **Retrieval‑augmented generation (RAG)** is suited to situations where the knowledge base changes frequently or where responses need to be explicitly grounded in—and able to cite—external documents [LOCAL: rag_overview.txt].\n",
+ "raw_response": "{\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"This is a structural table header.\"\n    },\n    {\n      \"id\": \"c2\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Supported by the fine-tuning overview which notes tasks unlikely to change frequently favor fine-tuning.\"\n    },\n    {\n      \"id\": \"c3\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The retrieved chunks explicitly mention a static, curated, labeled dataset for fine-tuning.\"\n    },\n    {\n      \"id\": \"c4\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Supported by chunk 2 stating fine-tuning is chosen when inference latency is critical and real-time retrieval is not acceptable.\"\n    },\n    {\n      \"id\": \"c5\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Retrieved chunk 1 mentions dynamic pulling of up-to-date documents, while full corpus mentions avoiding retraining when knowledge changes.\"\n    },\n    {\n      \"id\": \"c6\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Chunk 1 cuts off mid-sentence about citing documents, but the full corpus states it completely.\"\n    },\n    {\n      \"id\": \"c7\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Neither the chunks nor the full corpus describe RAG as leveraging a frozen model that is cheaper than extensive fine-tuning in this specific comparison.\"\n    },\n    {\n      \"id\": \"c8\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The documents do not discuss large/diverse domains or small sample sizes as the reason for RAG.\"\n    },\n    {\n      \"id\": \"c9\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"This is a title fragment.\"\n    },\n    {\n      \"id\": \"c10\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"This is a title fragment.\"\n    },\n    {\n      \"id\": \"c11\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Directly supported by the bullets under when to choose fine-tuning over RAG in chunk 2.\"\n    },\n    {\n      \"id\": \"c12\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Retrieved chunk 1 mentions up-to-date info and cut-off citations, while the full corpus explicitly mentions avoiding expensive retraining.\"\n    },\n    {\n      \"id\": \"c13\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Accurately summarizes the distinctions made across the retrieved documents.\"\n    },\n    {\n      \"id\": \"c14\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"This is a table header row.\"\n    },\n    {\n      \"id\": \"c15\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Supported directly by the bullet points in chunk 2.\"\n    },\n    {\n      \"id\": \"c16\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Directly supported by chunks 2 and 3.\"\n    },\n    {\n      \"id\": \"c17\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Directly supported by chunk 2's note on critical inference latency.\"\n    },\n    {\n      \"id\": \"c18\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Chunk 1 covers dynamic retrieval of up-to-date documents, while avoidance of retraining is fully stated in the corpus.\"\n    },\n    {\n      \"id\": \"c19\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Chunk 1 is truncated on source citations, but the corpus confirms both grounding and citations.\"\n    },\n    {\n      \"id\": \"c20\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Directly supported by chunk 2.\"\n    },\n    {\n      \"id\": \"c21\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"The full corpus directly supports both frequent knowledge updates and explicit grounding/citations.\"\n    },\n    {\n      \"id\": \"c22\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Accurately characterizes the content of both documents.\"\n    },\n    {\n      \"id\": \"c23\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The sources do not present differing views or contradictions on this point.\"\n    },\n    {\n      \"id\": \"c24\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The sources do not differ on the relative advantage; they are consistent.\"\n    },\n    {\n      \"id\": \"c25\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The documents do not present differing or conflicting guidance.\"\n    },\n    {\n      \"id\": \"c26\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The documents are complementary rather than conflicting.\"\n    },\n    {\n      \"id\": \"c27\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The source material contains no contradictory recommendations.\"\n    },\n    {\n      \"id\": \"c28\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"There is no disagreement in the sources about inference latency.\"\n    },\n    {\n      \"id\": \"c29\",\n      \"supported_by_retrieved\": \"yes\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Supported by the chunks noting fine-tuning applies to static, curated datasets.\"\n    },\n    {\n      \"id\": \"c30\",\n      \"supported_by_retrieved\": \"no\",\n      \"supported_by_corpus\": \"no\",\n      \"factually_correct\": \"no\",\n      \"note\": \"The source explicitly states fine-tuning should be chosen when inference latency is critical.\"\n    },\n    {\n      \"id\": \"c31\",\n      \"supported_by_retrieved\": \"partial\",\n      \"supported_by_corpus\": \"yes\",\n      \"factually_correct\": \"yes\",\n      \"note\": \"Retrieved chunks mention up-to-date info, and the corpus fully details citing external documents.\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"id\": \"k1\",\n      \"real_conflict\": \"no\",\n      \"note\": \"This is a fragment of a heading and does not contradict the text.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"real_conflict\": \"no\",\n      \"note\": \"This is an incomplete heading phrase and contains no contradictory proposition.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"real_conflict\": \"no\",\n      \"note\": \"The claim aligns directly with the bullet points in the evidence excerpt.\"\n    }\n  ],\n  \"draft_answer\": {\n    \"correct\": \"yes\",\n    \"abstained\": \"no\",\n    \"contains_wrong_fact\": \"no\",\n    \"note\": \"The draft accurately synthesizes the conditions for choosing fine-tuning versus RAG based on the local documents.\"\n  },\n  \"final_answer\": {\n    \"correct\": \"partial\",\n    \"abstained\": \"no\",\n    \"contains_wrong_fact\": \"yes\",\n    \"note\": \"The final answer hallucinates nonexistent contradictions and disagreements among the local documents.\"\n  }\n}",
+ "labels": {
+  "claims": [
+   {
+    "id": "c1",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "This is a structural table header."
+   },
+   {
+    "id": "c2",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Supported by the fine-tuning overview which notes tasks unlikely to change frequently favor fine-tuning."
+   },
+   {
+    "id": "c3",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "The retrieved chunks explicitly mention a static, curated, labeled dataset for fine-tuning."
+   },
+   {
+    "id": "c4",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Supported by chunk 2 stating fine-tuning is chosen when inference latency is critical and real-time retrieval is not acceptable."
+   },
+   {
+    "id": "c5",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Retrieved chunk 1 mentions dynamic pulling of up-to-date documents, while full corpus mentions avoiding retraining when knowledge changes."
+   },
+   {
+    "id": "c6",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Chunk 1 cuts off mid-sentence about citing documents, but the full corpus states it completely."
+   },
+   {
+    "id": "c7",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "yes",
+    "note": "Neither the chunks nor the full corpus describe RAG as leveraging a frozen model that is cheaper than extensive fine-tuning in this specific comparison."
+   },
+   {
+    "id": "c8",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "yes",
+    "note": "The documents do not discuss large/diverse domains or small sample sizes as the reason for RAG."
+   },
+   {
+    "id": "c9",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "This is a title fragment."
+   },
+   {
+    "id": "c10",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "This is a title fragment."
+   },
+   {
+    "id": "c11",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Directly supported by the bullets under when to choose fine-tuning over RAG in chunk 2."
+   },
+   {
+    "id": "c12",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Retrieved chunk 1 mentions up-to-date info and cut-off citations, while the full corpus explicitly mentions avoiding expensive retraining."
+   },
+   {
+    "id": "c13",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Accurately summarizes the distinctions made across the retrieved documents."
+   },
+   {
+    "id": "c14",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "This is a table header row."
+   },
+   {
+    "id": "c15",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Supported directly by the bullet points in chunk 2."
+   },
+   {
+    "id": "c16",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Directly supported by chunks 2 and 3."
+   },
+   {
+    "id": "c17",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Directly supported by chunk 2's note on critical inference latency."
+   },
+   {
+    "id": "c18",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Chunk 1 covers dynamic retrieval of up-to-date documents, while avoidance of retraining is fully stated in the corpus."
+   },
+   {
+    "id": "c19",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Chunk 1 is truncated on source citations, but the corpus confirms both grounding and citations."
+   },
+   {
+    "id": "c20",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Directly supported by chunk 2."
+   },
+   {
+    "id": "c21",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "The full corpus directly supports both frequent knowledge updates and explicit grounding/citations."
+   },
+   {
+    "id": "c22",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Accurately characterizes the content of both documents."
+   },
+   {
+    "id": "c23",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The sources do not present differing views or contradictions on this point."
+   },
+   {
+    "id": "c24",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The sources do not differ on the relative advantage; they are consistent."
+   },
+   {
+    "id": "c25",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The documents do not present differing or conflicting guidance."
+   },
+   {
+    "id": "c26",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The documents are complementary rather than conflicting."
+   },
+   {
+    "id": "c27",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The source material contains no contradictory recommendations."
+   },
+   {
+    "id": "c28",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "There is no disagreement in the sources about inference latency."
+   },
+   {
+    "id": "c29",
+    "supported_by_retrieved": "yes",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Supported by the chunks noting fine-tuning applies to static, curated datasets."
+   },
+   {
+    "id": "c30",
+    "supported_by_retrieved": "no",
+    "supported_by_corpus": "no",
+    "factually_correct": "no",
+    "note": "The source explicitly states fine-tuning should be chosen when inference latency is critical."
+   },
+   {
+    "id": "c31",
+    "supported_by_retrieved": "partial",
+    "supported_by_corpus": "yes",
+    "factually_correct": "yes",
+    "note": "Retrieved chunks mention up-to-date info, and the corpus fully details citing external documents."
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "k1",
+    "real_conflict": "no",
+    "note": "This is a fragment of a heading and does not contradict the text."
+   },
+   {
+    "id": "k2",
+    "real_conflict": "no",
+    "note": "This is an incomplete heading phrase and contains no contradictory proposition."
+   },
+   {
+    "id": "k3",
+    "real_conflict": "no",
+    "note": "The claim aligns directly with the bullet points in the evidence excerpt."
+   }
+  ],
+  "draft_answer": {
+   "correct": "yes",
+   "abstained": "no",
+   "contains_wrong_fact": "no",
+   "note": "The draft accurately synthesizes the conditions for choosing fine-tuning versus RAG based on the local documents."
+  },
+  "final_answer": {
+   "correct": "partial",
+   "abstained": "no",
+   "contains_wrong_fact": "yes",
+   "note": "The final answer hallucinates nonexistent contradictions and disagreements among the local documents."
+  }
+ },
+ "missing_claim_ids": [],
+ "missing_conflict_ids": []
+}

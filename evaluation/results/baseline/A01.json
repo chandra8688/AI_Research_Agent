@@ -1,0 +1,454 @@
+{
+ "id": "A01",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "A01",
+  "corpus": "A",
+  "type": "single_fact",
+  "question": "According to my local documents, what does RAG do before generating a response?",
+  "reference_answer": "It retrieves relevant information from an external knowledge base before generating a response.",
+  "reference_passages": [
+   {
+    "source": "docs/rag_overview.txt",
+    "quote": "Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": ".chroma_db"
+ },
+ "duration_ms": 4613,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 4613
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895553.8932512,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "RAG before generating a response"
+     }
+    }
+   ],
+   "end": 1795895554.7146513,
+   "duration_ms": 821,
+   "usage": {
+    "prompt_tokens": 357,
+    "completion_tokens": 87,
+    "total_tokens": 444
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895555.3636813,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The provided rag_overview.txt explicitly states that RAG retrieves relevant information from an external knowledge base before generating a response, directly answering the query.\"}",
+   "end": 1795895556.1431477,
+   "duration_ms": 779,
+   "usage": {
+    "prompt_tokens": 739,
+    "completion_tokens": 165,
+    "total_tokens": 904
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895556.474072,
+   "ok": true,
+   "text": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer. This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins. [LOCAL: rag_overview.txt]",
+   "function_calls": [],
+   "end": 1795895557.6742587,
+   "duration_ms": 1200,
+   "usage": {
+    "prompt_tokens": 768,
+    "completion_tokens": 166,
+    "total_tokens": 934
+   }
+  }
+ ],
+ "llm_call_count": 3,
+ "tokens": {
+  "known_calls": 3,
+  "unknown_calls": 0,
+  "prompt_tokens": 1864,
+  "completion_tokens": 418
+ },
+ "sdk_retries": [],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "RAG before generating a response"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: rag_overview.txt (Chunk 0)\nDistance: 1.1447\nText: Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume\n\n[Evidence 2]\nSource: rag_overview.txt (Chunk 1)\nDistance: 1.2308\nText: AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n\n[Evidence 3]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 1.2776\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "1.1447",
+   "text": "Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume"
+  },
+  {
+   "order": 2,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "1.2308",
+   "text": "AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity."
+  },
+  {
+   "order": 3,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.2776",
+   "text": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable."
+  }
+ ],
+ "first_draft": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer. This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins. [LOCAL: rag_overview.txt]",
+ "draft_before_gate": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer. This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins. [LOCAL: rag_overview.txt]",
+ "final_answer": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer. This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins. [LOCAL: rag_overview.txt]",
+ "gate": null,
+ "checker": {
+  "first_draft": {
+   "claims": null,
+   "score": null
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4348,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5455,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4348,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5455,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 2,
+   "recomputed_claim_count": 2,
+   "trace_score": 1.0,
+   "recomputed_score": 1.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "verified",
+  "reason": null,
+  "claims_checked": 2,
+  "claims_supported": 2,
+  "claims_flagged": 0,
+  "conflicts": 0,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": false,
+  "sections_rewritten": 0,
+  "score_first_draft": 1.0,
+  "score_before_rewrite": 1.0,
+  "score_after_rewrite": null
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795895553.0749536
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795895553.0749536
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my local documents, what does RAG do before generating a response?"
+   },
+   "timestamp": 1795895553.0749536
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795895553.0795012
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "RAG before generating a response"
+    }
+   },
+   "timestamp": 1795895554.7146513
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895554.7146513
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: rag_overview.txt (Chunk 0)\nDistance: 1.1447\nText: Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what th..."
+   },
+   "timestamp": 1795895554.8694372
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895554.871442
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "rag_overview.txt",
+     "rag_overview.txt",
+     "fine_tuning_overview.txt"
+    ]
+   },
+   "timestamp": 1795895554.871442
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The provided rag_overview.txt explicitly states that RAG retrieves relevant information from an external knowledge base before generating a response, directly answering the query."
+   },
+   "timestamp": 1795895556.1431477
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895556.1466742
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 2
+   },
+   "timestamp": 1795895557.6742587
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Retrieval‑Augmented Generation first **retrieves relevant information** from an external knowledge base (or document store) and feeds that retrieved content to the language model as context — and only then does the model generate its answer",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895557.679968
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "This retrieval step ensures the response is grounded in up‑to‑date, domain‑specific material before generation begins",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895557.679968
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 2,
+    "supported_claims": 2,
+    "unsupported_claims": [],
+    "grounding_score": 1.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795895557.679968
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895557.6813903
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 2,
+   "details": {
+    "status": "verified",
+    "reason": null,
+    "claims_checked": 2,
+    "claims_supported": 2,
+    "claims_flagged": 0,
+    "conflicts": 0,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": false,
+    "sections_rewritten": 0,
+    "score_first_draft": 1.0,
+    "score_before_rewrite": 1.0,
+    "score_after_rewrite": null
+   },
+   "timestamp": 1795895557.6813903
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895557.6813903
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895557.6813903
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

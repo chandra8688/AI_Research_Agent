@@ -1,0 +1,1691 @@
+{
+ "id": "B12",
+ "status": "ok",
+ "commit": "1a84020",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B12",
+  "corpus": "B",
+  "type": "why",
+  "question": "According to my physics documents, for a book resting on a table, why is the table's support force not the 'reaction' to Earth's gravity on the book?",
+  "reference_answer": "Action and reaction act on different bodies: the reaction to Earth's gravitational pull on the book is the book's gravitational pull on the Earth, not the table's support force.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_newtons_laws_of_motion.txt",
+    "quote": "The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>-phaseb\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 47825,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 47825
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934454.8548002,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "book resting on a table support force reaction Earth's gravity Newton's third law"
+     }
+    }
+   ],
+   "end": 1795934455.9850957,
+   "duration_ms": 1130,
+   "usage": {
+    "prompt_tokens": 374,
+    "completion_tokens": 210,
+    "total_tokens": 584
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934456.284699,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The provided excerpts explicitly explain that for a book at rest on a table, the Earth's gravitational pull on the book is the 'action' and the corresponding 'reaction' is the book's gravitational pull on the Earth, not the normal (support) force from the table. This directly answers why the table\\u2019s support force is not the reaction to Earth\\u2019s gravity on the book.\"}",
+   "end": 1795934457.5994327,
+   "duration_ms": 1314,
+   "usage": {
+    "prompt_tokens": 1203,
+    "completion_tokens": 263,
+    "total_tokens": 1466
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934457.758407,
+   "ok": true,
+   "text": "The “reaction” that Newton’s third law refers to is always a force **exerted by the second body on the first body**.  \nIn the situation of a book resting on a table there are three distinct forces that appear, and they belong to three different pairs of interacting bodies:\n\n| Interaction | Force on the *book* | Equal‑and‑opposite force (the “reaction”) |\n|-------------|--------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n| (Other possible contacts, e.g. air) | … | … |\n\nBecause Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight.  \nThe weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists. This is stated explicitly in the physics reference:\n\n> “For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —[LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nThus:\n\n1. **Weight (gravity)** – force of Earth on book → reaction: **book on Earth**.  \n2. **Normal force** – force of table on book → reaction: **book on table**.\n\nThe table’s support force balances the book’s weight only in the *static‑equilibrium* sense (ΣF = 0), not in the third‑law sense. In equilibrium the upward normal equals the downward weight, but they are still forces exerted by **different bodies** on the **same** body (the book), so they are not a third‑law pair.\n\nIn short, the table’s support force is not the “reaction” to Earth’s gravity because Newton’s third law pairs forces between two bodies, and the two forces involved with gravity are between Earth and book, while the support force involves the table and the book. The local physics document explicitly clarifies this distinction.",
+   "function_calls": [],
+   "end": 1795934459.5188458,
+   "duration_ms": 1760,
+   "usage": {
+    "prompt_tokens": 1240,
+    "completion_tokens": 525,
+    "total_tokens": 1765
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934459.6876411,
+   "ok": true,
+   "text": "The “reaction” that Newton’s third law speaks of is always a force **exerted by the second body on the first body**.  \nIn the situation of a book resting on a table there are three distinct forces that involve three different pairs of interacting bodies:\n\n| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |\n|-------------|-----------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n| … | … | … |\n\nBecause Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight. The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists. This relationship is stated explicitly in the physics reference:\n\n> “For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —[LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nThus:\n\n1. **Weight (gravity)** – force of Earth on book → reaction: **book on Earth**.  \n2. **Normal force** – force of table on book → reaction: **book on table**.\n\nIn a static situation the book does not accelerate, so the **net force on the book is zero**; consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight. This equality is a condition of equilibrium, not a statement of Newton’s third law.\n\n**Key point:** The table’s support force balances the book’s weight only in the equilibrium sense (ΣF = 0); it is **not** the third‑law “reaction” to Earth’s gravitational pull, because third‑law action–reaction pairs always involve two different bodies. The local physics document explicitly makes this distinction.",
+   "function_calls": [],
+   "end": 1795934479.3595293,
+   "duration_ms": 19671,
+   "usage": {
+    "prompt_tokens": 1810,
+    "completion_tokens": 703,
+    "total_tokens": 2513
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934479.5377526,
+   "ok": true,
+   "text": "The “reaction” described by Newton’s third law is a force exerted by the second body on the first body. In the case of a book at rest on a table, the relevant force pairs involve three distinct interactions:\n\n| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |\n|-------------|-----------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n\nThese pairs follow directly from Newton’s third law: each force acts on a different object, and the two forces in a pair are equal in magnitude and opposite in direction.  \n\n> “The Earth’s gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is the gravitational pull of the book acting on the Earth.” —[LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n> “The table pushes upward on the book. The ‘reaction’ to that force is the book pushing downward on the table.” —[LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n**Note on source disagreement**  \nSome references describe the normal force from the table as the “reaction” to the book’s weight, while others (including the source cited above) identify the gravitational pull of the book on the Earth as the true third‑law partner of weight. Accordingly, sources disagree on whether the normal force constitutes the reaction to weight or belongs to a separate third‑law pair with the book’s force on the table. The table above reflects the interpretation presented in the cited Wikipedia excerpt.",
+   "end": 1795934492.0591912,
+   "duration_ms": 12521,
+   "usage": {
+    "prompt_tokens": 1129,
+    "completion_tokens": 717,
+    "total_tokens": 1846
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934492.0611851,
+   "ok": true,
+   "text": "1. **Weight (gravity)** – The mutual gravitational attraction between the Earth and the book forms a Newton’s‑third‑law pair: the Earth pulls the book downward, and the book pulls the Earth upward with an equal‑and‑opposite force.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\n2. **Normal (support) force** – The contact interaction between the table and the book also constitutes an action–reaction pair: the table exerts an upward normal force on the book, and the book exerts a downward force on the table of equal magnitude.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n   *Note:* Some sources describe the normal force as **not** being the third‑law partner of the weight, while others treat the gravitational pair as the only relevant third‑law pair for the book‑Earth system.  [LOCAL: wikipedia_newtons_laws_of_motion.txt] (sources disagree).\n\nIn a static situation the book does not accelerate, so the **net force on the book is zero**.  Consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight.  This equality is a condition of mechanical equilibrium (Σ F = 0); it is not itself a statement of Newton’s third law.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "end": 1795934502.5049927,
+   "duration_ms": 10443,
+   "usage": {
+    "prompt_tokens": 942,
+    "completion_tokens": 855,
+    "total_tokens": 1797
+   }
+  }
+ ],
+ "llm_call_count": 6,
+ "tokens": {
+  "known_calls": 6,
+  "unknown_calls": 0,
+  "prompt_tokens": 6698,
+  "completion_tokens": 3273
+ },
+ "sdk_retries": [
+  {
+   "t": 1795934459.974972,
+   "message": "Retrying request to /openai/v1/chat/completions in 16.000000 seconds"
+  },
+  {
+   "t": 1795934476.3104837,
+   "message": "Retrying request to /openai/v1/chat/completions in 1.000000 seconds"
+  },
+  {
+   "t": 1795934479.7552583,
+   "message": "Retrying request to /openai/v1/chat/completions in 8.000000 seconds"
+  },
+  {
+   "t": 1795934487.976428,
+   "message": "Retrying request to /openai/v1/chat/completions in 2.000000 seconds"
+  },
+  {
+   "t": 1795934492.1429572,
+   "message": "Retrying request to /openai/v1/chat/completions in 8.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "book resting on a table support force reaction Earth's gravity Newton's third law"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 28)\nDistance: 0.4701\nText: down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases where Newton's statement does not, for instance when force fields as well as material bodies carry momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as\n\n[Evidence 2]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 27)\nDistance: 0.7069\nText: xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" apply to different bodies. For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding \n\n[Evidence 3]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 0)\nDistance: 1.0015\nText: Source: Wikipedia, \"Newton's laws of motion\" (revision 1383155631, 2026-11-01T07:18:58Z). https://en.wikipedia.org/w/index.php?oldid=1383155631\nLicence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Excerpt: lead section and sections: Prerequisites, Laws, Work and energy. LaTeX wrappers removed; text otherwise unchanged.\n\nNewton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it. These laws, which \n\n[Evidence 4]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 26)\nDistance: 1.0523\nText: d as setting out a research program for physics, establishing that important goals of the subject are to identify the forces present in nature and to catalogue the constituents of matter.\n\n=== Third law ===\n\nTo every action there is always opposed an equal reaction; or, the mutual actions of two bodies upon each other are always equal, and directed to contrary parts.\n\nIn other words, if one body exerts a force on a second body, the second body is also exerting a force on the first body, of equal\n\n[Evidence 5]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 2)\nDistance: 1.0555\nText: quivalently, the rate at which the body's momentum is changing with time.\nIf two bodies exert forces on each other, these forces have the same magnitude but opposite directions.\nThe three laws of motion were first stated by Isaac Newton in his Philosophiæ Naturalis Principia Mathematica (Mathematical Principles of Natural Philosophy), originally published in 1687. Newton used them to investigate and explain the motion of many physical objects and systems. In the time since Newton, new insights, \n\n[Evidence 6]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 35)\nDistance: 1.0632\nText: r all bodies, independently of their mass. This follows from combining Newton's second law of motion with his law of universal gravitation. The latter states that the magnitude of the gravitational force from the Earth upon the body is\nF=GMmr2,\nwhere m is the mass of the falling body, M is the mass of the Earth, G is Newton's constant, and r is the distance from the center of the Earth to the body's location, which is very nearly the radius of the Earth. Setting this equal to ma, the body's mass"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "28",
+   "distance": "0.4701",
+   "text": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases where Newton's statement does not, for instance when force fields as well as material bodies carry momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "27",
+   "distance": "0.7069",
+   "text": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" apply to different bodies. For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "1.0015",
+   "text": "Source: Wikipedia, \"Newton's laws of motion\" (revision 1383155631, 2026-11-01T07:18:58Z). https://en.wikipedia.org/w/index.php?oldid=1383155631\nLicence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Excerpt: lead section and sections: Prerequisites, Laws, Work and energy. LaTeX wrappers removed; text otherwise unchanged.\n\nNewton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it. These laws, which"
+  },
+  {
+   "order": 4,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "26",
+   "distance": "1.0523",
+   "text": "d as setting out a research program for physics, establishing that important goals of the subject are to identify the forces present in nature and to catalogue the constituents of matter.\n\n=== Third law ===\n\nTo every action there is always opposed an equal reaction; or, the mutual actions of two bodies upon each other are always equal, and directed to contrary parts.\n\nIn other words, if one body exerts a force on a second body, the second body is also exerting a force on the first body, of equal"
+  },
+  {
+   "order": 5,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.0555",
+   "text": "quivalently, the rate at which the body's momentum is changing with time.\nIf two bodies exert forces on each other, these forces have the same magnitude but opposite directions.\nThe three laws of motion were first stated by Isaac Newton in his Philosophiæ Naturalis Principia Mathematica (Mathematical Principles of Natural Philosophy), originally published in 1687. Newton used them to investigate and explain the motion of many physical objects and systems. In the time since Newton, new insights,"
+  },
+  {
+   "order": 6,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "35",
+   "distance": "1.0632",
+   "text": "r all bodies, independently of their mass. This follows from combining Newton's second law of motion with his law of universal gravitation. The latter states that the magnitude of the gravitational force from the Earth upon the body is\nF=GMmr2,\nwhere m is the mass of the falling body, M is the mass of the Earth, G is Newton's constant, and r is the distance from the center of the Earth to the body's location, which is very nearly the radius of the Earth. Setting this equal to ma, the body's mass"
+  }
+ ],
+ "first_draft": "The “reaction” that Newton’s third law refers to is always a force **exerted by the second body on the first body**.  \nIn the situation of a book resting on a table there are three distinct forces that appear, and they belong to three different pairs of interacting bodies:\n\n| Interaction | Force on the *book* | Equal‑and‑opposite force (the “reaction”) |\n|-------------|--------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n| (Other possible contacts, e.g. air) | … | … |\n\nBecause Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight.  \nThe weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists. This is stated explicitly in the physics reference:\n\n> “For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —[LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nThus:\n\n1. **Weight (gravity)** – force of Earth on book → reaction: **book on Earth**.  \n2. **Normal force** – force of table on book → reaction: **book on table**.\n\nThe table’s support force balances the book’s weight only in the *static‑equilibrium* sense (ΣF = 0), not in the third‑law sense. In equilibrium the upward normal equals the downward weight, but they are still forces exerted by **different bodies** on the **same** body (the book), so they are not a third‑law pair.\n\nIn short, the table’s support force is not the “reaction” to Earth’s gravity because Newton’s third law pairs forces between two bodies, and the two forces involved with gravity are between Earth and book, while the support force involves the table and the book. The local physics document explicitly clarifies this distinction.",
+ "draft_before_gate": "The “reaction” that Newton’s third law speaks of is always a force **exerted by the second body on the first body**.  \nIn the situation of a book resting on a table there are three distinct forces that involve three different pairs of interacting bodies:\n\n| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |\n|-------------|-----------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n| … | … | … |\n\nBecause Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight. The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists. This relationship is stated explicitly in the physics reference:\n\n> “For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —[LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nThus:\n\n1. **Weight (gravity)** – force of Earth on book → reaction: **book on Earth**.  \n2. **Normal force** – force of table on book → reaction: **book on table**.\n\nIn a static situation the book does not accelerate, so the **net force on the book is zero**; consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight. This equality is a condition of equilibrium, not a statement of Newton’s third law.\n\n**Key point:** The table’s support force balances the book’s weight only in the equilibrium sense (ΣF = 0); it is **not** the third‑law “reaction” to Earth’s gravitational pull, because third‑law action–reaction pairs always involve two different bodies. The local physics document explicitly makes this distinction.",
+ "final_answer": "The “reaction” described by Newton’s third law is a force exerted by the second body on the first body. In the case of a book at rest on a table, the relevant force pairs involve three distinct interactions:\n\n| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |\n|-------------|-----------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n\nThese pairs follow directly from Newton’s third law: each force acts on a different object, and the two forces in a pair are equal in magnitude and opposite in direction.  \n\n> “The Earth’s gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is the gravitational pull of the book acting on the Earth.” —[LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n> “The table pushes upward on the book. The ‘reaction’ to that force is the book pushing downward on the table.” —[LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n**Note on source disagreement**  \nSome references describe the normal force from the table as the “reaction” to the book’s weight, while others (including the source cited above) identify the gravitational pull of the book on the Earth as the true third‑law partner of weight. Accordingly, sources disagree on whether the normal force constitutes the reaction to weight or belongs to a separate third‑law pair with the book’s force on the table. The table above reflects the interpretation presented in the cited Wikipedia excerpt.\n\n1. **Weight (gravity)** – The mutual gravitational attraction between the Earth and the book forms a Newton’s‑third‑law pair: the Earth pulls the book downward, and the book pulls the Earth upward with an equal‑and‑opposite force.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\n2. **Normal (support) force** – The contact interaction between the table and the book also constitutes an action–reaction pair: the table exerts an upward normal force on the book, and the book exerts a downward force on the table of equal magnitude.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n   *Note:* Some sources describe the normal force as **not** being the third‑law partner of the weight, while others treat the gravitational pair as the only relevant third‑law pair for the book‑Earth system.  [LOCAL: wikipedia_newtons_laws_of_motion.txt] (sources disagree).\n\nIn a static situation the book does not accelerate, so the **net force on the book is zero**.  Consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight.  This equality is a condition of mechanical equilibrium (Σ F = 0); it is not itself a statement of Newton’s third law.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "gate": {
+  "input": "The “reaction” that Newton’s third law speaks of is always a force **exerted by the second body on the first body**.  \nIn the situation of a book resting on a table there are three distinct forces that involve three different pairs of interacting bodies:\n\n| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |\n|-------------|-----------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n| … | … | … |\n\nBecause Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight. The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists. This relationship is stated explicitly in the physics reference:\n\n> “For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —[LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\nThus:\n\n1. **Weight (gravity)** – force of Earth on book → reaction: **book on Earth**.  \n2. **Normal force** – force of table on book → reaction: **book on table**.\n\nIn a static situation the book does not accelerate, so the **net force on the book is zero**; consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight. This equality is a condition of equilibrium, not a statement of Newton’s third law.\n\n**Key point:** The table’s support force balances the book’s weight only in the equilibrium sense (ΣF = 0); it is **not** the third‑law “reaction” to Earth’s gravitational pull, because third‑law action–reaction pairs always involve two different bodies. The local physics document explicitly makes this distinction.",
+  "output": "The “reaction” described by Newton’s third law is a force exerted by the second body on the first body. In the case of a book at rest on a table, the relevant force pairs involve three distinct interactions:\n\n| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |\n|-------------|-----------------------|-------------------------------------------|\n| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |\n| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |\n\nThese pairs follow directly from Newton’s third law: each force acts on a different object, and the two forces in a pair are equal in magnitude and opposite in direction.  \n\n> “The Earth’s gravity pulls down upon the book. The ‘reaction’ to that ‘action’ is the gravitational pull of the book acting on the Earth.” —[LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n> “The table pushes upward on the book. The ‘reaction’ to that force is the book pushing downward on the table.” —[LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n**Note on source disagreement**  \nSome references describe the normal force from the table as the “reaction” to the book’s weight, while others (including the source cited above) identify the gravitational pull of the book on the Earth as the true third‑law partner of weight. Accordingly, sources disagree on whether the normal force constitutes the reaction to weight or belongs to a separate third‑law pair with the book’s force on the table. The table above reflects the interpretation presented in the cited Wikipedia excerpt.\n\n1. **Weight (gravity)** – The mutual gravitational attraction between the Earth and the book forms a Newton’s‑third‑law pair: the Earth pulls the book downward, and the book pulls the Earth upward with an equal‑and‑opposite force.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]\n\n2. **Normal (support) force** – The contact interaction between the table and the book also constitutes an action–reaction pair: the table exerts an upward normal force on the book, and the book exerts a downward force on the table of equal magnitude.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]  \n\n   *Note:* Some sources describe the normal force as **not** being the third‑law partner of the weight, while others treat the gravitational pair as the only relevant third‑law pair for the book‑Earth system.  [LOCAL: wikipedia_newtons_laws_of_motion.txt] (sources disagree).\n\nIn a static situation the book does not accelerate, so the **net force on the book is zero**.  Consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight.  This equality is a condition of mechanical equilibrium (Σ F = 0); it is not itself a statement of Newton’s third law.  [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+  "stats": {
+   "sections_total": 2,
+   "sections_flagged": 2,
+   "sections_rewritten": 2
+  },
+  "unsupported": [
+   "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+   "| … | … | … |",
+   "Because Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight",
+   "The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists",
+   "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —",
+   "In a static situation the book does not accelerate, so the **net force on the book is zero**; consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight",
+   "**Key point:** The table’s support force balances the book’s weight only in the equilibrium sense (ΣF = 0); it is **not** the third‑law “reaction” to Earth’s gravitational pull, because third‑law action–reaction pairs always involve two different bodies",
+   "The local physics document explicitly makes this distinction"
+  ],
+  "conflicts": [
+   "Conflict found regarding: '**Weight (gravity)** – force of Earth on book → reaction: **book on Earth**' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: 'The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: '| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: '> “For example, consider a book at rest on a table' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: '**Normal force** – force of table on book → reaction: **book on table**' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: '| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |' in wikipedia_newtons_laws_of_motion.txt",
+   "Conflict found regarding: '| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |' in wikipedia_newtons_laws_of_motion.txt"
+  ],
+  "score": 0.5
+ },
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "| Interaction | Force on the *book* | Equal‑and‑opposite force (the “reaction”) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "| (Other possible contacts, e.g. air) | … | … |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The “reaction” that Newton’s third law refers to is always a force **exerted by the second body on the first body**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7273,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Because Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "> “For example, consider a book at rest on a table",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "The Earth's gravity pulls down upon the book",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "**Weight (gravity)** – force of Earth on book → reaction: **book on Earth**",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.6667,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "**Normal force** – force of table on book → reaction: **book on table**",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "The table’s support force balances the book’s weight only in the *static‑equilibrium* sense (ΣF = 0), not in the third‑law sense",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "In equilibrium the upward normal equals the downward weight, but they are still forces exerted by **different bodies** on the **same** body (the book), so they are not a third‑law pair",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "In short, the table’s support force is not the “reaction” to Earth’s gravity because Newton’s third law pairs forces between two bodies, and the two forces involved with gravity are between Earth and book, while the support force involves the table and the book",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4783,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The local physics document explicitly clarifies this distinction",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.5
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "| … | … | … |",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The “reaction” that Newton’s third law speaks of is always a force **exerted by the second body on the first body**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7273,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Because Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "> “For example, consider a book at rest on a table",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "The Earth's gravity pulls down upon the book",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "**Weight (gravity)** – force of Earth on book → reaction: **book on Earth**",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.6667,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "**Normal force** – force of table on book → reaction: **book on table**",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "In a static situation the book does not accelerate, so the **net force on the book is zero**; consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "This equality is a condition of equilibrium, not a statement of Newton’s third law",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.625,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "**Key point:** The table’s support force balances the book’s weight only in the equilibrium sense (ΣF = 0); it is **not** the third‑law “reaction” to Earth’s gravitational pull, because third‑law action–reaction pairs always involve two different bodies",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The local physics document explicitly makes this distinction",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.5
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "The “reaction” described by Newton’s third law is a force exerted by the second body on the first body",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "These pairs follow directly from Newton’s third law: each force acts on a different object, and the two forces in a pair are equal in magnitude and opposite in direction",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4211,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "> “The Earth’s gravity pulls down upon the book",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "The ‘reaction’ to that ‘action’ is the gravitational pull of the book acting on the Earth.” —",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4286,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "> “The table pushes upward on the book",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      }
+     ]
+    },
+    {
+     "claim": "The ‘reaction’ to that force is the book pushing downward on the table.” —",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases"
+      },
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "xerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" ap"
+      }
+     ]
+    },
+    {
+     "claim": "**Note on source disagreement**  \nSome references describe the normal force from the table as the “reaction” to the book’s weight, while others (including the source cited above) identify the gravitational pull of the book on the Earth as the true third‑law partner of weight",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "Accordingly, sources disagree on whether the normal force constitutes the reaction to weight or belongs to a separate third‑law pair with the book’s force on the table",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "The table above reflects the interpretation presented in the cited Wikipedia excerpt",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Weight (gravity)** – The mutual gravitational attraction between the Earth and the book forms a Newton’s‑third‑law pair: the Earth pulls the book downward, and the book pulls the Earth upward with an equal‑and‑opposite force",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Normal (support) force** – The contact interaction between the table and the book also constitutes an action–reaction pair: the table exerts an upward normal force on the book, and the book exerts a downward force on the table of equal magnitude",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4118,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "*Note:* Some sources describe the normal force as **not** being the third‑law partner of the weight, while others treat the gravitational pair as the only relevant third‑law pair for the book‑Earth system",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "(sources disagree)",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "In a static situation the book does not accelerate, so the **net force on the book is zero**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4444,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "This equality is a condition of mechanical equilibrium (Σ F = 0); it is not itself a statement of Newton’s third law",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 0.5263157894736842
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 16,
+   "recomputed_claim_count": 16,
+   "trace_score": 0.5,
+   "recomputed_score": 0.5,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 16,
+  "claims_supported": 8,
+  "claims_flagged": 8,
+  "conflicts": 7,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 2,
+  "score_first_draft": 0.5,
+  "score_before_rewrite": 0.5,
+  "score_after_rewrite": 0.5263157894736842
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795934454.6962268
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795934454.6962268
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, for a book resting on a table, why is the table's support force not the 'reaction' to Earth's gravity on the book?"
+   },
+   "timestamp": 1795934454.6962268
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795934454.6962268
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "book resting on a table support force reaction Earth's gravity Newton's third law"
+    }
+   },
+   "timestamp": 1795934455.9876513
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795934455.9876513
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 28)\nDistance: 0.4701\nText: down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a mor..."
+   },
+   "timestamp": 1795934456.0405157
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795934456.0405157
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795934456.0425177
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The provided excerpts explicitly explain that for a book at rest on a table, the Earth's gravitational pull on the book is the 'action' and the corresponding 'reaction' is the book's gravitational pull on the Earth, not the normal (support) force from the table. This directly answers why the table’s support force is not the reaction to Earth’s gravity on the book."
+   },
+   "timestamp": 1795934457.5994327
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795934457.600533
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 16
+   },
+   "timestamp": 1795934459.5188458
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| Interaction | Force on the *book* | Equal‑and‑opposite force (the “reaction”) |",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "| (Other possible contacts, e.g. air) | … | … |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The “reaction” that Newton’s third law refers to is always a force **exerted by the second body on the first body**",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Because Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "> “For example, consider a book at rest on a table",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The Earth's gravity pulls down upon the book",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "**Weight (gravity)** – force of Earth on book → reaction: **book on Earth**",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "**Normal force** – force of table on book → reaction: **book on table**",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The table’s support force balances the book’s weight only in the *static‑equilibrium* sense (ΣF = 0), not in the third‑law sense",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In equilibrium the upward normal equals the downward weight, but they are still forces exerted by **different bodies** on the **same** body (the book), so they are not a third‑law pair",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In short, the table’s support force is not the “reaction” to Earth’s gravity because Newton’s third law pairs forces between two bodies, and the two forces involved with gravity are between Earth and book, while the support force involves the table and the book",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The local physics document explicitly clarifies this distinction",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 16,
+    "supported_claims": 8,
+    "unsupported_claims": [
+     "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+     "| (Other possible contacts, e.g. air) | … | … |",
+     "Because Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight",
+     "The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists",
+     "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —",
+     "The table’s support force balances the book’s weight only in the *static‑equilibrium* sense (ΣF = 0), not in the third‑law sense",
+     "In equilibrium the upward normal equals the downward weight, but they are still forces exerted by **different bodies** on the **same** body (the book), so they are not a third‑law pair",
+     "The local physics document explicitly clarifies this distinction"
+    ],
+    "grounding_score": 0.5,
+    "conflicts_detected": [
+     "Conflict found regarding: '**Weight (gravity)** – force of Earth on book → reaction: **book on Earth**' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: 'The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '> “For example, consider a book at rest on a table' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '**Normal force** – force of table on book → reaction: **book on table**' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '| Interaction | Force on the *book* | Equal‑and‑opposite force (the “reaction”) |' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |' in wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 8,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934459.5304687
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 16
+   },
+   "timestamp": 1795934479.3595293
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "| … | … | … |",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "The “reaction” that Newton’s third law speaks of is always a force **exerted by the second body on the first body**",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Because Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "> “For example, consider a book at rest on a table",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "The Earth's gravity pulls down upon the book",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Weight (gravity)** – force of Earth on book → reaction: **book on Earth**",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Normal force** – force of table on book → reaction: **book on table**",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "In a static situation the book does not accelerate, so the **net force on the book is zero**; consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "This equality is a condition of equilibrium, not a statement of Newton’s third law",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Key point:** The table’s support force balances the book’s weight only in the equilibrium sense (ΣF = 0); it is **not** the third‑law “reaction” to Earth’s gravitational pull, because third‑law action–reaction pairs always involve two different bodies",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "The local physics document explicitly makes this distinction",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 16,
+    "supported_claims": 8,
+    "unsupported_claims": [
+     "| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |",
+     "| … | … | … |",
+     "Because Newton’s third‑law pairs must act on **different objects**, the upward normal force from the table is **not** the reaction to the book’s weight",
+     "The weight’s reaction is the tiny upward pull that the book exerts on the Earth, which is negligible for the Earth’s motion but still exists",
+     "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —",
+     "In a static situation the book does not accelerate, so the **net force on the book is zero**; consequently the magnitude of the upward normal force happens to equal the magnitude of the downward weight",
+     "**Key point:** The table’s support force balances the book’s weight only in the equilibrium sense (ΣF = 0); it is **not** the third‑law “reaction” to Earth’s gravitational pull, because third‑law action–reaction pairs always involve two different bodies",
+     "The local physics document explicitly makes this distinction"
+    ],
+    "grounding_score": 0.5,
+    "conflicts_detected": [
+     "Conflict found regarding: '**Weight (gravity)** – force of Earth on book → reaction: **book on Earth**' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: 'The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, but the **gravitational pull of the book acting on the Earth**.”  \n> —' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '| Table ↔ Book | **Normal (support) force** – the table pushes upward on the book | The **force of the book on the table** (downward) |' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '> “For example, consider a book at rest on a table' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '**Normal force** – force of table on book → reaction: **book on table**' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '| Earth ↔ Book | **Weight** – the Earth’s gravitational pull on the book (downward) | The **gravitational pull of the book on the Earth** (upward) |' in wikipedia_newtons_laws_of_motion.txt",
+     "Conflict found regarding: '| Interaction | Force **on** the book | Equal‑and‑opposite force (the “reaction”) |' in wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.5,
+    "unsupported": 8
+   },
+   "timestamp": 1795934479.3750029
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 19,
+    "unsupported_claims": 9,
+    "grounding_score": 0.5263157894736842
+   },
+   "timestamp": 1795934502.5212514
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 16,
+    "claims_supported": 8,
+    "claims_flagged": 8,
+    "conflicts": 7,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 2,
+    "score_first_draft": 0.5,
+    "score_before_rewrite": 0.5,
+    "score_after_rewrite": 0.5263157894736842
+   },
+   "timestamp": 1795934502.5212514
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934502.5212514
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934502.5212514
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 16.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 1.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 8.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 2.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 8.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

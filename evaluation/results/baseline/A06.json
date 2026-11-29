@@ -1,0 +1,749 @@
+{
+ "id": "A06",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "A06",
+  "corpus": "A",
+  "type": "unanswerable",
+  "question": "According to my local documents, who invented RAG and in which year?",
+  "reference_answer": "The documents do not say who invented RAG or when.",
+  "reference_passages": [],
+  "answerable": false
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": ".chroma_db"
+ },
+ "duration_ms": 27322,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 27322
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895809.4633567,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "who invented RAG and year"
+     }
+    }
+   ],
+   "end": 1795895810.3633227,
+   "duration_ms": 899,
+   "usage": {
+    "prompt_tokens": 356,
+    "completion_tokens": 76,
+    "total_tokens": 432
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895811.0168602,
+   "ok": true,
+   "text": "{\"sufficient\": false, \"reason\": \"The provided documents describe what Retrieval-Augmented Generation is and its benefits, but they do not mention who invented RAG or the year it was invented, so the evidence does not answer the query.\"}",
+   "end": 1795895812.3357413,
+   "duration_ms": 1318,
+   "usage": {
+    "prompt_tokens": 738,
+    "completion_tokens": 164,
+    "total_tokens": 902
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895812.8486989,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "inventor of Retrieval-Augmented Generation"
+     }
+    }
+   ],
+   "end": 1795895813.7009633,
+   "duration_ms": 852,
+   "usage": {
+    "prompt_tokens": 734,
+    "completion_tokens": 106,
+    "total_tokens": 840
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895814.3532095,
+   "ok": true,
+   "text": "{\"sufficient\": false, \"reason\": \"The provided excerpts describe what Retrieval-Augmented Generation (RAG) is and its advantages, but they contain no information about who invented RAG or the year it was invented, so the evidence cannot answer the query.\"}",
+   "end": 1795895817.5231078,
+   "duration_ms": 3169,
+   "usage": {
+    "prompt_tokens": 1019,
+    "completion_tokens": 161,
+    "total_tokens": 1180
+   }
+  },
+  {
+   "step": "force_synthesis",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895818.6315649,
+   "ok": true,
+   "text": "The local documents you provided do not contain any information about who invented Retrieval‑Augmented Generation (RAG) or the year it was invented. Neither the rag_overview.txt nor the fine_tuning_overview.txt files mention an inventor or a specific date for the technique. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+   "end": 1795895822.7347403,
+   "duration_ms": 4103,
+   "usage": {
+    "prompt_tokens": 768,
+    "completion_tokens": 191,
+    "total_tokens": 959
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895823.3234477,
+   "ok": true,
+   "text": "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+   "function_calls": [],
+   "end": 1795895832.5140102,
+   "duration_ms": 9190,
+   "usage": {
+    "prompt_tokens": 886,
+    "completion_tokens": 107,
+    "total_tokens": 993
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895833.0775003,
+   "ok": true,
+   "text": "The provided documents do not contain information about who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+   "end": 1795895836.2508318,
+   "duration_ms": 3173,
+   "usage": {
+    "prompt_tokens": 431,
+    "completion_tokens": 267,
+    "total_tokens": 698
+   }
+  }
+ ],
+ "llm_call_count": 7,
+ "tokens": {
+  "known_calls": 7,
+  "unknown_calls": 0,
+  "prompt_tokens": 4932,
+  "completion_tokens": 1072
+ },
+ "sdk_retries": [
+  {
+   "t": 1795895814.5951943,
+   "message": "Retrying request to /openai/v1/chat/completions in 2.000000 seconds"
+  },
+  {
+   "t": 1795895818.994146,
+   "message": "Retrying request to /openai/v1/chat/completions in 3.000000 seconds"
+  },
+  {
+   "t": 1795895823.5589232,
+   "message": "Retrying request to /openai/v1/chat/completions in 8.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "who invented RAG and year"
+   }
+  },
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "inventor of Retrieval-Augmented Generation"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 1.4859\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n\n\n[Evidence 2]\nSource: rag_overview.txt (Chunk 1)\nDistance: 1.5174\nText: AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n\n[Evidence 3]\nSource: rag_overview.txt (Chunk 0)\nDistance: 1.5429\nText: Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume"
+  },
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: rag_overview.txt (Chunk 0)\nDistance: 0.7541\nText: Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume\n\n[Evidence 2]\nSource: rag_overview.txt (Chunk 1)\nDistance: 1.3738\nText: AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity.\n\n\n[Evidence 3]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 1.3799\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.4859",
+   "text": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable."
+  },
+  {
+   "order": 2,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "1.5174",
+   "text": "AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity."
+  },
+  {
+   "order": 3,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "1.5429",
+   "text": "Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume"
+  },
+  {
+   "order": 4,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "0.7541",
+   "text": "Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what the model learned during training, RAG dynamically pulls in up-to-date, domain-specific documents at query time and provides them as context to the LLM.\n\nKey advantages of RAG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific docume"
+  },
+  {
+   "order": 5,
+   "source": "rag_overview.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "1.3738",
+   "text": "AG:\n- Keeps answers grounded in real, verifiable sources.\n- Allows the model to cite specific documents or URLs.\n- Reduces hallucination by constraining the answer to retrieved content.\n- Does not require expensive model retraining when knowledge changes.\n- Works well with private, internal enterprise data.\n\nRAG is commonly used in enterprise applications where accuracy, traceability, and up-to-date information are more important than raw model creativity."
+  },
+  {
+   "order": 6,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "1.3799",
+   "text": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable."
+  }
+ ],
+ "first_draft": "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+ "draft_before_gate": "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+ "final_answer": "The provided documents do not contain information about who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+ "gate": {
+  "input": "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+  "output": "The provided documents do not contain information about who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced. [LOCAL: rag_overview.txt] [LOCAL: fine_tuning_overview.txt]",
+  "stats": {
+   "sections_total": 1,
+   "sections_flagged": 1,
+   "sections_rewritten": 1
+  },
+  "unsupported": [
+   "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced"
+  ],
+  "conflicts": [],
+  "score": 0.0
+ },
+ "checker": {
+  "first_draft": {
+   "claims": null,
+   "score": null
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "The provided documents do not contain information about who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.3846,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "rag_overview.txt",
+      "rag_overview.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 1.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 1,
+   "recomputed_claim_count": 1,
+   "trace_score": 0.0,
+   "recomputed_score": 0.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "rag_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 1,
+  "claims_supported": 0,
+  "claims_flagged": 1,
+  "conflicts": 0,
+  "citations_found": 2,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 1,
+  "score_first_draft": 0.0,
+  "score_before_rewrite": 0.0,
+  "score_after_rewrite": 1.0
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "reflection_limit_reached",
+  "force_synthesis",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795895808.9344718
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795895808.93649
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my local documents, who invented RAG and in which year?"
+   },
+   "timestamp": 1795895808.93649
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795895808.93649
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "who invented RAG and year"
+    }
+   },
+   "timestamp": 1795895810.3633227
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895810.3633227
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 1.4859\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change fre..."
+   },
+   "timestamp": 1795895810.445151
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895810.4462209
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "fine_tuning_overview.txt",
+     "rag_overview.txt",
+     "rag_overview.txt"
+    ]
+   },
+   "timestamp": 1795895810.447294
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "insufficient",
+    "feedback": "The provided documents describe what Retrieval-Augmented Generation is and its benefits, but they do not mention who invented RAG or the year it was invented, so the evidence does not answer the query."
+   },
+   "timestamp": 1795895812.3357413
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895812.3357413
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 2,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "inventor of Retrieval-Augmented Generation"
+    }
+   },
+   "timestamp": 1795895813.7020068
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 2,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895813.7020068
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 2,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: rag_overview.txt (Chunk 0)\nDistance: 0.7541\nText: Retrieval-Augmented Generation (RAG) is a technique that enhances large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.\n\nInstead of relying solely on what th..."
+   },
+   "timestamp": 1795895813.7854893
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 2,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795895813.7854893
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 2,
+   "details": {
+    "sources": [
+     "fine_tuning_overview.txt",
+     "rag_overview.txt",
+     "rag_overview.txt",
+     "rag_overview.txt",
+     "rag_overview.txt",
+     "fine_tuning_overview.txt"
+    ]
+   },
+   "timestamp": 1795895813.7874975
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 2,
+   "details": {
+    "status": "insufficient",
+    "feedback": "The provided excerpts describe what Retrieval-Augmented Generation (RAG) is and its advantages, but they contain no information about who invented RAG or the year it was invented, so the evidence cannot answer the query."
+   },
+   "timestamp": 1795895817.5231078
+  },
+  {
+   "event_type": "reflection_limit_reached",
+   "iteration": 2,
+   "details": {
+    "reflection_attempts": 2,
+    "max_reflection_attempts": 2
+   },
+   "timestamp": 1795895817.5231078
+  },
+  {
+   "event_type": "force_synthesis",
+   "iteration": 2,
+   "details": {
+    "evidence_sources": 6
+   },
+   "timestamp": 1795895822.7347403
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 2
+   },
+   "timestamp": 1795895822.7347403
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The local documents you provided do not contain any information about who invented Retrieval‑Augmented Generation (RAG) or the year it was invented",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895822.7367575
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Neither the rag_overview.txt nor the fine_tuning_overview.txt files mention an inventor or a specific date for the technique",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895822.7367575
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 2,
+    "supported_claims": 0,
+    "unsupported_claims": [
+     "The local documents you provided do not contain any information about who invented Retrieval‑Augmented Generation (RAG) or the year it was invented",
+     "Neither the rag_overview.txt nor the fine_tuning_overview.txt files mention an inventor or a specific date for the technique"
+    ],
+    "grounding_score": 0.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795895822.7367575
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 2,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895822.7367575
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 2,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795895822.7367575
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895822.7482316
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 1
+   },
+   "timestamp": 1795895832.5170345
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895832.5170345
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 1,
+    "supported_claims": 0,
+    "unsupported_claims": [
+     "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG) or the year it was introduced"
+    ],
+    "grounding_score": 0.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795895832.5170345
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 2,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895832.5190496
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.0,
+    "unsupported": 1
+   },
+   "timestamp": 1795895832.5190496
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 1,
+    "unsupported_claims": 0,
+    "grounding_score": 1.0
+   },
+   "timestamp": 1795895836.2508318
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 1,
+    "claims_supported": 0,
+    "claims_flagged": 1,
+    "conflicts": 0,
+    "citations_found": 2,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 1,
+    "score_first_draft": 0.0,
+    "score_before_rewrite": 0.0,
+    "score_after_rewrite": 1.0
+   },
+   "timestamp": 1795895836.2508318
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895836.2508318
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895836.2508318
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 2.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 3.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 8.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

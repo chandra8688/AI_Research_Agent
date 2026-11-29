@@ -1,0 +1,805 @@
+{
+ "id": "B07",
+ "status": "ok",
+ "commit": "1a84020",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B07",
+  "corpus": "B",
+  "type": "concept",
+  "question": "According to my physics documents, what is a free body diagram?",
+  "reference_answer": "A diagram that schematically shows a body of interest and the forces applied to it by outside influences.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_newtons_laws_of_motion.txt",
+    "quote": "A common visual representation of forces acting in concert is the free body diagram, which schematically portrays a body of interest and the forces applied to it by outside influences."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>-phaseb\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 14112,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 14112
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934219.7588546,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "free body diagram"
+     }
+    }
+   ],
+   "end": 1795934220.5179005,
+   "duration_ms": 759,
+   "usage": {
+    "prompt_tokens": 354,
+    "completion_tokens": 100,
+    "total_tokens": 454
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934220.8151174,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The supplied excerpts include a clear definition of a free body diagram, stating it is a visual representation that schematically portrays a body of interest and the external forces acting on it, which directly answers the query.\"}",
+   "end": 1795934221.9687693,
+   "duration_ms": 1153,
+   "usage": {
+    "prompt_tokens": 1184,
+    "completion_tokens": 199,
+    "total_tokens": 1383
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934222.12916,
+   "ok": true,
+   "text": "A free‑body diagram (often abbreviated **FBD**) is a schematic drawing that shows a single body (or object) isolated from its surroundings and represents **all the external forces acting on that body**. In the diagram the body is usually drawn as a simple shape—such as a point, box, or block—and each force is illustrated by an arrow whose length (or sometimes just its direction) indicates the line of action and relative magnitude of the force.  \n\nKey points from the physics documents:\n\n- The diagram “**portrays a body of interest and the forces applied to it by outside influences**”【LOCAL: wikipedia_newtons_laws_of_motion.txt】.  \n- It is used, for example, to illustrate the combination of gravitational force, normal force, friction, and tension on a block on an inclined plane【LOCAL: wikipedia_newtons_laws_of_motion.txt】.  \n\nThus, a free‑body diagram is a visual tool used in mechanics to simplify the analysis of forces on a single object, making it easier to apply Newton’s laws and solve for unknown quantities such as acceleration or tension.",
+   "function_calls": [],
+   "end": 1795934223.1328063,
+   "duration_ms": 1003,
+   "usage": {
+    "prompt_tokens": 1210,
+    "completion_tokens": 230,
+    "total_tokens": 1440
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934223.2948792,
+   "ok": true,
+   "text": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows **all the external forces acting on that body**. In the diagram the body is drawn in a simplified form—such as a point, box, or block—and each force is represented by an arrow indicating the direction (and, when drawn to scale, the relative magnitude) of that force.  \n\nThe physics documents describe a free‑body diagram as follows:\n\n- It “**portrays a body of interest and the forces applied to it by outside influences**”【LOCAL: wikipedia_newtons_laws_of_motion.txt】.  \n- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension【LOCAL: wikipedia_newtons_laws_of_motion.txt】.  \n\nThus, a free‑body diagram is a visual tool used in mechanics to represent the forces on a single object, which is commonly employed when applying Newton’s laws to solve problems.",
+   "function_calls": [],
+   "end": 1795934232.0964549,
+   "duration_ms": 8801,
+   "usage": {
+    "prompt_tokens": 1485,
+    "completion_tokens": 464,
+    "total_tokens": 1949
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795934232.2626793,
+   "ok": true,
+   "text": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows the forces acting on that body.  \n\nThe physics documents describe a free‑body diagram as follows:\n\n- It “**portrays a body of interest and the forces applied to it by outside influences**” [LOCAL: wikipedia_newtons_laws_of_motion.txt].  \n- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension [LOCAL: wikipedia_newtons_laws_of_motion.txt].",
+   "end": 1795934233.7050018,
+   "duration_ms": 1442,
+   "usage": {
+    "prompt_tokens": 711,
+    "completion_tokens": 355,
+    "total_tokens": 1066
+   }
+  }
+ ],
+ "llm_call_count": 5,
+ "tokens": {
+  "known_calls": 5,
+  "unknown_calls": 0,
+  "prompt_tokens": 4944,
+  "completion_tokens": 1348
+ },
+ "sdk_retries": [
+  {
+   "t": 1795934223.5752041,
+   "message": "Retrying request to /openai/v1/chat/completions in 7.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "free body diagram"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 23)\nDistance: 1.0861\nText:  zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common visual representation of forces acting in concert is the free body diagram, which schematically portrays a body of interest and the forces applied to it by outside influences. For example, a free bo\n\n[Evidence 2]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 30)\nDistance: 1.2250\nText: n the second body. If the two bodies are isolated from outside influences, the only force upon the first body can be that from the second, and vice versa. By Newton's third law, these forces have equal magnitude but opposite direction, so they cancel when added, and 𝐩 is constant. Alternatively, if 𝐩 is known to be constant, it follows that the forces have equal magnitude and opposite direction.\n\n=== Candidates for additional laws ===\nVarious sources have proposed elevating other ideas used in c\n\n[Evidence 3]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 24)\nDistance: 1.3516\nText: rtrays a body of interest and the forces applied to it by outside influences. For example, a free body diagram of a block sitting upon an inclined plane can illustrate the combination of gravitational force, \"normal\" force, friction, and string tension.\nNewton's second law is sometimes presented as a definition of force, i.e., a force is that which exists when an inertial observer sees a body accelerating. This is sometimes regarded as a potential tautology – acceleration implies force, force im\n\n[Evidence 4]\nSource: wikipedia_work_physics.txt (Chunk 12)\nDistance: 1.4106\nText: n be shown that work on a free (no fields), rigid (no internal degrees of freedom) body, is equal to the change in kinetic energy Ek corresponding to the linear velocity and angular velocity of that body,\nW=ΔEk.\nThe work of forces generated by a potential function is known as potential energy and the forces are said to be conservative. Therefore, work on an object that is merely displaced in a conservative force field, without change in velocity or rotation, is equal to minus the change of poten\n\n[Evidence 5]\nSource: wikipedia_equations_of_motion.txt (Chunk 15)\nDistance: 1.4152\nText: ll be parallel to the axis of rotation, so only the magnitudes of the vectors are necessary,\nω=ω0+αtθ=θ0+ω0t+12αt2θ=θ0+12(ω0+ω)tω2=ω02+2α(θ−θ0)θ=θ0+ωt−12αt2\nwhere α is the constant angular acceleration, ω is the angular velocity, ω0 is the initial angular velocity, θ is the angle turned through (angular displacement), θ0 is the initial angle, and t is the time taken to rotate from the initial state to the final state.\n\n=== General planar motion ===\n\nThese are the kinematic equations for a partic\n\n[Evidence 6]\nSource: wikipedia_work_physics.txt (Chunk 11)\nDistance: 1.4161\nText: work done by the resultant force acting upon it. Conversely, a decrease in kinetic energy is caused by an equal amount of negative work done by the resultant force. Thus, if the net work is positive, then the particle's kinetic energy increases by the amount of the work. If the net work is negative, then the particle's kinetic energy decreases by the amount of work.\nFrom Newton's second law, it can be shown that work on a free (no fields), rigid (no internal degrees of freedom) body, is equal to"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "23",
+   "distance": "1.0861",
+   "text": "zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common visual representation of forces acting in concert is the free body diagram, which schematically portrays a body of interest and the forces applied to it by outside influences. For example, a free bo"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "30",
+   "distance": "1.2250",
+   "text": "n the second body. If the two bodies are isolated from outside influences, the only force upon the first body can be that from the second, and vice versa. By Newton's third law, these forces have equal magnitude but opposite direction, so they cancel when added, and 𝐩 is constant. Alternatively, if 𝐩 is known to be constant, it follows that the forces have equal magnitude and opposite direction.\n\n=== Candidates for additional laws ===\nVarious sources have proposed elevating other ideas used in c"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "24",
+   "distance": "1.3516",
+   "text": "rtrays a body of interest and the forces applied to it by outside influences. For example, a free body diagram of a block sitting upon an inclined plane can illustrate the combination of gravitational force, \"normal\" force, friction, and string tension.\nNewton's second law is sometimes presented as a definition of force, i.e., a force is that which exists when an inertial observer sees a body accelerating. This is sometimes regarded as a potential tautology – acceleration implies force, force im"
+  },
+  {
+   "order": 4,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "12",
+   "distance": "1.4106",
+   "text": "n be shown that work on a free (no fields), rigid (no internal degrees of freedom) body, is equal to the change in kinetic energy Ek corresponding to the linear velocity and angular velocity of that body,\nW=ΔEk.\nThe work of forces generated by a potential function is known as potential energy and the forces are said to be conservative. Therefore, work on an object that is merely displaced in a conservative force field, without change in velocity or rotation, is equal to minus the change of poten"
+  },
+  {
+   "order": 5,
+   "source": "wikipedia_equations_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "15",
+   "distance": "1.4152",
+   "text": "ll be parallel to the axis of rotation, so only the magnitudes of the vectors are necessary,\nω=ω0+αtθ=θ0+ω0t+12αt2θ=θ0+12(ω0+ω)tω2=ω02+2α(θ−θ0)θ=θ0+ωt−12αt2\nwhere α is the constant angular acceleration, ω is the angular velocity, ω0 is the initial angular velocity, θ is the angle turned through (angular displacement), θ0 is the initial angle, and t is the time taken to rotate from the initial state to the final state.\n\n=== General planar motion ===\n\nThese are the kinematic equations for a partic"
+  },
+  {
+   "order": 6,
+   "source": "wikipedia_work_physics.txt",
+   "source_type": "local",
+   "chunk_index": "11",
+   "distance": "1.4161",
+   "text": "work done by the resultant force acting upon it. Conversely, a decrease in kinetic energy is caused by an equal amount of negative work done by the resultant force. Thus, if the net work is positive, then the particle's kinetic energy increases by the amount of the work. If the net work is negative, then the particle's kinetic energy decreases by the amount of work.\nFrom Newton's second law, it can be shown that work on a free (no fields), rigid (no internal degrees of freedom) body, is equal to"
+  }
+ ],
+ "first_draft": "A free‑body diagram (often abbreviated **FBD**) is a schematic drawing that shows a single body (or object) isolated from its surroundings and represents **all the external forces acting on that body**. In the diagram the body is usually drawn as a simple shape—such as a point, box, or block—and each force is illustrated by an arrow whose length (or sometimes just its direction) indicates the line of action and relative magnitude of the force.  \n\nKey points from the physics documents:\n\n- The diagram “**portrays a body of interest and the forces applied to it by outside influences**”【LOCAL: wikipedia_newtons_laws_of_motion.txt】.  \n- It is used, for example, to illustrate the combination of gravitational force, normal force, friction, and tension on a block on an inclined plane【LOCAL: wikipedia_newtons_laws_of_motion.txt】.  \n\nThus, a free‑body diagram is a visual tool used in mechanics to simplify the analysis of forces on a single object, making it easier to apply Newton’s laws and solve for unknown quantities such as acceleration or tension.",
+ "draft_before_gate": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows **all the external forces acting on that body**. In the diagram the body is drawn in a simplified form—such as a point, box, or block—and each force is represented by an arrow indicating the direction (and, when drawn to scale, the relative magnitude) of that force.  \n\nThe physics documents describe a free‑body diagram as follows:\n\n- It “**portrays a body of interest and the forces applied to it by outside influences**”[LOCAL: wikipedia_newtons_laws_of_motion.txt].  \n- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension[LOCAL: wikipedia_newtons_laws_of_motion.txt].  \n\nThus, a free‑body diagram is a visual tool used in mechanics to represent the forces on a single object, which is commonly employed when applying Newton’s laws to solve problems.",
+ "final_answer": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows the forces acting on that body.  \n\nThe physics documents describe a free‑body diagram as follows:\n\n- It “**portrays a body of interest and the forces applied to it by outside influences**” [LOCAL: wikipedia_newtons_laws_of_motion.txt].  \n- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension [LOCAL: wikipedia_newtons_laws_of_motion.txt].",
+ "gate": {
+  "input": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows **all the external forces acting on that body**. In the diagram the body is drawn in a simplified form—such as a point, box, or block—and each force is represented by an arrow indicating the direction (and, when drawn to scale, the relative magnitude) of that force.  \n\nThe physics documents describe a free‑body diagram as follows:\n\n- It “**portrays a body of interest and the forces applied to it by outside influences**”[LOCAL: wikipedia_newtons_laws_of_motion.txt].  \n- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension[LOCAL: wikipedia_newtons_laws_of_motion.txt].  \n\nThus, a free‑body diagram is a visual tool used in mechanics to represent the forces on a single object, which is commonly employed when applying Newton’s laws to solve problems.",
+  "output": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows the forces acting on that body.  \n\nThe physics documents describe a free‑body diagram as follows:\n\n- It “**portrays a body of interest and the forces applied to it by outside influences**” [LOCAL: wikipedia_newtons_laws_of_motion.txt].  \n- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension [LOCAL: wikipedia_newtons_laws_of_motion.txt].",
+  "stats": {
+   "sections_total": 1,
+   "sections_flagged": 1,
+   "sections_rewritten": 1
+  },
+  "unsupported": [
+   "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows **all the external forces acting on that body**",
+   "In the diagram the body is drawn in a simplified form—such as a point, box, or block—and each force is represented by an arrow indicating the direction (and, when drawn to scale, the relative magnitude) of that force",
+   "Thus, a free‑body diagram is a visual tool used in mechanics to represent the forces on a single object, which is commonly employed when applying Newton’s laws to solve problems"
+  ],
+  "conflicts": [],
+  "score": 0.4
+ },
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "A free‑body diagram (often abbreviated **FBD**) is a schematic drawing that shows a single body (or object) isolated from its surroundings and represents **all the external forces acting on that body**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "In the diagram the body is usually drawn as a simple shape—such as a point, box, or block—and each force is illustrated by an arrow whose length (or sometimes just its direction) indicates the line of action and relative magnitude of the force",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "- The diagram “**portrays a body of interest and the forces applied to it by outside influences**”【LOCAL: wikipedia_newtons_laws_of_motion.txt】",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7778,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "- It is used, for example, to illustrate the combination of gravitational force, normal force, friction, and tension on a block on an inclined plane【LOCAL: wikipedia_newtons_laws_of_motion.txt】",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.7692,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Thus, a free‑body diagram is a visual tool used in mechanics to simplify the analysis of forces on a single object, making it easier to apply Newton’s laws and solve for unknown quantities such as acceleration or tension",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.4
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows **all the external forces acting on that body**",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "In the diagram the body is drawn in a simplified form—such as a point, box, or block—and each force is represented by an arrow indicating the direction (and, when drawn to scale, the relative magnitude) of that force",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "- It “**portrays a body of interest and the forces applied to it by outside influences**”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.9333,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "Thus, a free‑body diagram is a visual tool used in mechanics to represent the forces on a single object, which is commonly employed when applying Newton’s laws to solve problems",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.4
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows the forces acting on that body",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "- It “**portrays a body of interest and the forces applied to it by outside influences**”",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt",
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.9333,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 0.6666666666666666
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 5,
+   "recomputed_claim_count": 5,
+   "trace_score": 0.4,
+   "recomputed_score": 0.4,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   },
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 5,
+  "claims_supported": 2,
+  "claims_flagged": 3,
+  "conflicts": 0,
+  "citations_found": 2,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 1,
+  "score_first_draft": 0.4,
+  "score_before_rewrite": 0.4,
+  "score_after_rewrite": 0.6666666666666666
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795934219.5966804
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795934219.5993629
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, what is a free body diagram?"
+   },
+   "timestamp": 1795934219.5993629
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795934219.5993629
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "free body diagram"
+    }
+   },
+   "timestamp": 1795934220.5179005
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795934220.5179005
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 23)\nDistance: 1.0861\nText:  zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed sligh..."
+   },
+   "timestamp": 1795934220.5722578
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795934220.5722578
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_work_physics.txt",
+     "wikipedia_equations_of_motion.txt",
+     "wikipedia_work_physics.txt"
+    ]
+   },
+   "timestamp": 1795934220.5722578
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The supplied excerpts include a clear definition of a free body diagram, stating it is a visual representation that schematically portrays a body of interest and the external forces acting on it, which directly answers the query."
+   },
+   "timestamp": 1795934221.9687693
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795934221.9687693
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 5
+   },
+   "timestamp": 1795934223.134902
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "A free‑body diagram (often abbreviated **FBD**) is a schematic drawing that shows a single body (or object) isolated from its surroundings and represents **all the external forces acting on that body**",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In the diagram the body is usually drawn as a simple shape—such as a point, box, or block—and each force is illustrated by an arrow whose length (or sometimes just its direction) indicates the line of action and relative magnitude of the force",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "- The diagram “**portrays a body of interest and the forces applied to it by outside influences**”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "- It is used, for example, to illustrate the combination of gravitational force, normal force, friction, and tension on a block on an inclined plane",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Thus, a free‑body diagram is a visual tool used in mechanics to simplify the analysis of forces on a single object, making it easier to apply Newton’s laws and solve for unknown quantities such as acceleration or tension",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 5,
+    "supported_claims": 2,
+    "unsupported_claims": [
+     "A free‑body diagram (often abbreviated **FBD**) is a schematic drawing that shows a single body (or object) isolated from its surroundings and represents **all the external forces acting on that body**",
+     "In the diagram the body is usually drawn as a simple shape—such as a point, box, or block—and each force is illustrated by an arrow whose length (or sometimes just its direction) indicates the line of action and relative magnitude of the force",
+     "Thus, a free‑body diagram is a visual tool used in mechanics to simplify the analysis of forces on a single object, making it easier to apply Newton’s laws and solve for unknown quantities such as acceleration or tension"
+    ],
+    "grounding_score": 0.4,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 2,
+    "invalid_citations": []
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 3,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934223.1404803
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 5
+   },
+   "timestamp": 1795934232.0984805
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows **all the external forces acting on that body**",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "In the diagram the body is drawn in a simplified form—such as a point, box, or block—and each force is represented by an arrow indicating the direction (and, when drawn to scale, the relative magnitude) of that force",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "- It “**portrays a body of interest and the forces applied to it by outside influences**”",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "- For example, a free‑body diagram of a block on an inclined plane can illustrate the combination of gravitational force, normal force, friction, and string tension",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Thus, a free‑body diagram is a visual tool used in mechanics to represent the forces on a single object, which is commonly employed when applying Newton’s laws to solve problems",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 5,
+    "supported_claims": 2,
+    "unsupported_claims": [
+     "A **free‑body diagram** (often abbreviated **FBD**) is a schematic drawing that isolates a single body (or object) and shows **all the external forces acting on that body**",
+     "In the diagram the body is drawn in a simplified form—such as a point, box, or block—and each force is represented by an arrow indicating the direction (and, when drawn to scale, the relative magnitude) of that force",
+     "Thus, a free‑body diagram is a visual tool used in mechanics to represent the forces on a single object, which is commonly employed when applying Newton’s laws to solve problems"
+    ],
+    "grounding_score": 0.4,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 6,
+    "citations_found": 2,
+    "invalid_citations": []
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.4,
+    "unsupported": 3
+   },
+   "timestamp": 1795934232.1048965
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 3,
+    "unsupported_claims": 1,
+    "grounding_score": 0.6666666666666666
+   },
+   "timestamp": 1795934233.7086368
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 5,
+    "claims_supported": 2,
+    "claims_flagged": 3,
+    "conflicts": 0,
+    "citations_found": 2,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 1,
+    "score_first_draft": 0.4,
+    "score_before_rewrite": 0.4,
+    "score_after_rewrite": 0.6666666666666666
+   },
+   "timestamp": 1795934233.7086368
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934233.7086368
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795934233.7086368
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 7.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

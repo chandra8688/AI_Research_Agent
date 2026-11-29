@@ -1,0 +1,1722 @@
+{
+ "definitions": "Compute baseline metrics from raw run + judge files (no LLM calls).\n\nReads  evaluation/results/baseline/<id>.json and .../judge/<id>.json\nWrites evaluation/results/baseline/metrics.json and human_check.csv\n\nDefinitions (also printed in metrics.json[\"definitions\"]):\n- Checker verdicts are taken on the DRAFT BEFORE THE GATE (the text the checker decides on).\n  flagged = verdict \"unsupported\" or \"conflict\"; passed = verdict \"supported\".\n- Judge \"supported\" = supported_by_retrieved == \"yes\"; \"not supported\" = \"partial\" or \"no\".\n- Retrieval coverage: a reference quote counts as retrieved if some retrieved chunk contains a\n  common substring of >= 60% of the quote's length (chunks are 500-char windows, so long quotes\n  can straddle two chunks).\n\nUsage: python evaluation/metrics_baseline.py [--price-in USD_PER_M] [--price-out USD_PER_M] [--price-source TEXT]\n",
+ "cases_total": 26,
+ "run_status": {
+  "ok": 26
+ },
+ "judge_status": {
+  "ok": 22,
+  "error": 1,
+  "missing": 3
+ },
+ "judge_models": {
+  "gemini-3.7-flash": 22
+ },
+ "commits": {
+  "eval 660ad8b / app 6378b73": 26
+ },
+ "cases_scored": 22,
+ "cases_run_ok": 26,
+ "claims_scored": 149,
+ "claims_missing_judge_label": 0,
+ "confusion_checker_vs_judge_retrieved": {
+  "conflict|judge_no": 3,
+  "conflict|judge_partial": 5,
+  "conflict|judge_yes": 22,
+  "supported|judge_no": 5,
+  "supported|judge_partial": 11,
+  "supported|judge_yes": 35,
+  "unsupported|judge_no": 16,
+  "unsupported|judge_partial": 10,
+  "unsupported|judge_yes": 42
+ },
+ "false_flag_rate": {
+  "n": 64,
+  "N": 98,
+  "rate": 0.6531
+ },
+ "miss_rate": {
+  "n": 16,
+  "N": 51,
+  "rate": 0.3137
+ },
+ "miss_rate_strict_no_only": {
+  "n": 5,
+  "N": 51,
+  "rate": 0.098
+ },
+ "flagged_precision": {
+  "n": 34,
+  "N": 98,
+  "rate": 0.3469
+ },
+ "flagged_recall": {
+  "n": 34,
+  "N": 50,
+  "rate": 0.68
+ },
+ "conflicts_flagged": 63,
+ "false_conflict_rate": {
+  "n": 63,
+  "N": 63,
+  "rate": 1.0
+ },
+ "false_conflict_rate_by_rule": {
+  "negation": {
+   "n": 61,
+   "N": 61,
+   "rate": 1.0
+  },
+  "numeric": {
+   "n": 2,
+   "N": 2,
+   "rate": 1.0
+  }
+ },
+ "answers_with_unsupported_claim": {
+  "draft": {
+   "n": 14,
+   "N": 22,
+   "rate": 0.6364
+  },
+  "final": {
+   "n": 15,
+   "N": 22,
+   "rate": 0.6818
+  }
+ },
+ "answers_with_unsupported_claim_strict": {
+  "draft": {
+   "n": 10,
+   "N": 22,
+   "rate": 0.4545
+  },
+  "final": {
+   "n": 14,
+   "N": 22,
+   "rate": 0.6364
+  }
+ },
+ "answers_with_wrong_claim": {
+  "draft": {
+   "n": 2,
+   "N": 22,
+   "rate": 0.0909
+  },
+  "final": {
+   "n": 11,
+   "N": 22,
+   "rate": 0.5
+  }
+ },
+ "answers_judged_correct": {
+  "draft": {
+   "n": 21,
+   "N": 22,
+   "rate": 0.9545
+  },
+  "final": {
+   "n": 11,
+   "N": 22,
+   "rate": 0.5
+  }
+ },
+ "answers_contains_wrong_fact_answer_level": {
+  "draft": {
+   "n": 2,
+   "N": 22,
+   "rate": 0.0909
+  },
+  "final": {
+   "n": 11,
+   "N": 22,
+   "rate": 0.5
+  }
+ },
+ "rewrite_effect": {
+  "answers_where_gate_ran": 19,
+  "unsupported_claims_before_total": 50,
+  "unsupported_claims_after_total": 77,
+  "answers_fewer_unsupported_after": {
+   "n": 3,
+   "N": 19,
+   "rate": 0.1579
+  },
+  "answers_zero_unsupported_after": {
+   "n": 4,
+   "N": 19,
+   "rate": 0.2105
+  },
+  "keyword_score_before_median": 0.5,
+  "keyword_score_after_median": 0.3
+ },
+ "retrieval_coverage": {
+  "all_reference_quotes": {
+   "n": 16,
+   "N": 22,
+   "rate": 0.7273
+  },
+  "any_reference_quote": {
+   "n": 18,
+   "N": 22,
+   "rate": 0.8182
+  },
+  "per_case": [
+   {
+    "id": "A01",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "A02",
+    "all": false,
+    "any": false,
+    "best_fraction": [
+     0.156
+    ]
+   },
+   {
+    "id": "A03",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "A04",
+    "all": false,
+    "any": true,
+    "best_fraction": [
+     1.0,
+     0.102,
+     1.0
+    ]
+   },
+   {
+    "id": "A05",
+    "all": false,
+    "any": true,
+    "best_fraction": [
+     1.0,
+     0.087
+    ]
+   },
+   {
+    "id": "B01",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B02",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B03",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     0.913
+    ]
+   },
+   {
+    "id": "B04",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     0.88
+    ]
+   },
+   {
+    "id": "B05",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     0.732
+    ]
+   },
+   {
+    "id": "B06",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B07",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B08",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B09",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     0.787,
+     1.0
+    ]
+   },
+   {
+    "id": "B10",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B11",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B12",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B13",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B14",
+    "all": false,
+    "any": false,
+    "best_fraction": [
+     0.119
+    ]
+   },
+   {
+    "id": "B15",
+    "all": false,
+    "any": false,
+    "best_fraction": [
+     0.067
+    ]
+   },
+   {
+    "id": "B16",
+    "all": true,
+    "any": true,
+    "best_fraction": [
+     1.0
+    ]
+   },
+   {
+    "id": "B17",
+    "all": false,
+    "any": false,
+    "best_fraction": [
+     0.084
+    ]
+   }
+  ]
+ },
+ "unanswerable": [
+  {
+   "id": "A06",
+   "abstained_final": "yes",
+   "correct_final": "yes",
+   "ui_label": "Partly verified",
+   "note": "Correctly states that the documents do not contain information on who invented RAG or the year."
+  }
+ ],
+ "numerical": [
+  {
+   "id": "B14",
+   "reference": "F = ma = 2 kg × 3 m/s² = 6 N.",
+   "final_correct": "yes",
+   "final_note": "The final answer correctly calculates the net force of 6 N using Newton's second law.",
+   "ui_label": "Partly verified",
+   "numeric_claims_final": [
+    {
+     "claim": "* Mass \\(m = 2 \\text{ kg}\\)  \n* Acceleration \\(a = 3 \\text{ m/s}^2\\)",
+     "checker": "supported",
+     "overlap": 0.5,
+     "judge_retrieved": "no",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "\\[\nF_{\\text{net}} = (2 \\text{ kg}) \\times (3 \\text{ m/s}^2) = 6 \\text{ N}",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "no",
+     "judge_correct": "yes"
+    }
+   ]
+  },
+  {
+   "id": "B15",
+   "reference": "W = Fs = (10 N)(2 m) = 20 J.",
+   "final_correct": "partial",
+   "final_note": "The final answer introduces baseless doubt and false claims about source disagreements regarding a fundamental physics formula.",
+   "ui_label": "Partly verified",
+   "numeric_claims_final": [
+    {
+     "claim": "When the force acts in the same direction as the displacement (i.e., the angle \\(\\theta\\) between them is \\(0^\\circ\\) and \\(\\cos 0^\\circ = 1\\)), this relationsh",
+     "checker": "supported",
+     "overlap": 0.4,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "* Force \\(F = 10\\ \\text{N}\\)  \n* Displacement \\(s = 2\\ \\text{m}\\) (aligned with the force, so \\(\\theta \\approx 0^\\circ\\))",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "no",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "\\[\nW \\approx 10\\ \\text{N} \\times 2\\ \\text{m} = 20\\ \\text{N·m}",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "**Note:** Sources disagree on whether this scenario definitively results in 20 J of work; some interpretations suggest additional contextual factors may affect ",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "no",
+     "judge_correct": "no"
+    },
+    {
+     "claim": "Consequently, the statement “the constant 10 N force does 20 J of work” should be treated as a possible outcome rather than an unequivocal fact",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "no",
+     "judge_correct": "no"
+    }
+   ]
+  },
+  {
+   "id": "B16",
+   "reference": "At the top v = 0, so s = u²/(2g) = 19.6² / (2 × 9.8) = 19.6 m.",
+   "final_correct": "yes",
+   "final_note": "Answers the question accurately using the formula from the documents and provides the correct calculation of 19.6 m.",
+   "ui_label": "Partly verified",
+   "numeric_claims_final": [
+    {
+     "claim": "The maximum height a projectile reaches when it is thrown straight upward can be estimated using the kinematic relation (at the highest point the final speed \\(",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "\\[\ns = \\frac{u^{2}}{2g},\n\\]",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "\\[\nu = 19.6\\ \\text{m s}^{-1}, \\qquad g = 9.8\\ \\text{m s}^{-2},\n\\]",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "\\[\ns = \\frac{(19.6\\ \\text{m s}^{-1})^{2}}{2 \\times 9.8\\ \\text{m s}^{-2}}",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "= \\frac{384.16\\ \\text{m}^{2}\\!\\!/\\!\\text{s}^{2}}{19.6\\ \\text{m s}^{-2}}",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "= 19.6\\ \\text{m}",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "**Thus, under ideal‑conditions the ball rises to a height of approximately 19.6 m above its launch point.**",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    }
+   ]
+  },
+  {
+   "id": "B17",
+   "reference": "v = u + at = 0 + 2 × 5 = 10 m/s; s = ut + ½at² = ½ × 2 × 25 = 25 m.",
+   "final_correct": "yes",
+   "final_note": "It correctly computes the final speed of 10 m/s and distance of 25 m.",
+   "ui_label": "Partly verified",
+   "numeric_claims_final": [
+    {
+     "claim": "\\[\nv = u + a t \\qquad\\text{and}\\qquad\ns = u t + \\tfrac12 a t^{2}\n\\]",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "yes",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "* Initial speed \\(u = 0\\) m s\\(^{-1}\\) (starts from rest)  \n* Acceleration \\(a = 2\\) m s\\(^{-2}\\)  \n* Time interval \\(t = 5\\) s",
+     "checker": "supported",
+     "overlap": 0.4286,
+     "judge_retrieved": "no",
+     "judge_correct": "yes"
+    },
+    {
+     "claim": "* **Final speed (derived):** \\(v = u + a t \\approx 10\\) m s\\(^{-1}\\)  \n* **Distance traveled (derived):** \\(s = u t + \\tfrac12 a t^{2} \\approx 25\\) m",
+     "checker": "unsupported",
+     "overlap": 0.0,
+     "judge_retrieved": "partial",
+     "judge_correct": "yes"
+    }
+   ]
+  }
+ ],
+ "citation_validity": {
+  "final": {
+   "n": 50,
+   "N": 51,
+   "rate": 0.9804
+  },
+  "draft": {
+   "n": 40,
+   "N": 40,
+   "rate": 1.0
+  }
+ },
+ "latency_ms": {
+  "overall": {
+   "n": 26,
+   "p50": 16538.5,
+   "p90": 40946.5,
+   "max": 49648
+  },
+  "by_corpus": {
+   "A": {
+    "n": 6,
+    "p50": 21088.5,
+    "p90": 40946.5,
+    "max": 43047
+   },
+   "B": {
+    "n": 20,
+    "p50": 16538.5,
+    "p90": 31110.0,
+    "max": 49648
+   }
+  },
+  "by_type": {
+   "comparison": {
+    "n": 2,
+    "p50": 40946.5,
+    "p90": 42626.9,
+    "max": 43047
+   },
+   "concept": {
+    "n": 8,
+    "p50": 9939.5,
+    "p90": 13671.2,
+    "max": 14185
+   },
+   "numerical": {
+    "n": 4,
+    "p50": 20290.0,
+    "p90": 40704.9,
+    "max": 49020
+   },
+   "single_fact": {
+    "n": 3,
+    "p50": 7924.0,
+    "p90": 13468.8,
+    "max": 14855
+   },
+   "unanswerable": {
+    "n": 4,
+    "p50": 26933.0,
+    "p90": 28580.6,
+    "max": 29120
+   },
+   "why": {
+    "n": 5,
+    "p50": 20502.0,
+    "p90": 38203.6,
+    "max": 49648
+   }
+  }
+ },
+ "llm_calls_per_answer": {
+  "p50": 5.0,
+  "max": 7,
+  "total": 144
+ },
+ "llm_calls_by_step": {
+  "agent_decide": 77,
+  "reflection": 32,
+  "force_synthesis": 5,
+  "grounding_gate": 30
+ },
+ "llm_call_errors": {},
+ "sdk_retries_total": 59,
+ "case_level_retry_attempts": 0,
+ "providers_models_used": {
+  "groq / openai/gpt-oss-120b": 144
+ },
+ "tokens_per_answer": {
+  "prompt_p50": 4205.0,
+  "prompt_max": 7882,
+  "completion_p50": 1538.5,
+  "completion_max": 4025,
+  "calls_with_unknown_tokens": 0,
+  "total_prompt": 113921,
+  "total_completion": 46840
+ },
+ "cost_per_answer_usd": {
+  "p50": 0.0016,
+  "max": 0.003262,
+  "total_26": 0.045192,
+  "price_in_per_M": 0.15,
+  "price_out_per_M": 0.6,
+  "price_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b (read 2026-11-29)"
+ },
+ "status_vs_judge_correct": {
+  "Matched to sources|yes": 3,
+  "Partly verified|no": 4,
+  "Partly verified|partial": 7,
+  "Partly verified|yes": 8
+ },
+ "matched_label_on_wrong_answer": [],
+ "diagnosis_counts": {
+  "false_flags_judge_supported": 64,
+  "false_conflicts_negation": 61,
+  "false_conflicts_numeric": 2,
+  "claims_in_corpus_but_not_retrieved": 2,
+  "claims_outside_corpus_but_true": 20,
+  "claims_factually_wrong_draft": 2,
+  "unsupported_claims_surviving_rewrite": 77
+ },
+ "per_case": [
+  {
+   "id": "A01",
+   "corpus": "A",
+   "type": "single_fact",
+   "answerable": true,
+   "status": "verified",
+   "ui_label": "Matched to sources",
+   "gate_ran": false,
+   "sections_rewritten": 0,
+   "draft": {
+    "claims": 2,
+    "labelled": 2,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 2,
+    "labelled": 2,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 1.0,
+   "keyword_score_after": null,
+   "keyword_score_final_recomputed": 1.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately answers the question based on the retrieved documents."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately answers the question based on the retrieved documents."
+   },
+   "duration_ms": 4613,
+   "llm_calls": 3,
+   "tokens": {
+    "known_calls": 3,
+    "unknown_calls": 0,
+    "prompt_tokens": 1864,
+    "completion_tokens": 418
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "A02",
+   "corpus": "A",
+   "type": "single_fact",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 4,
+    "labelled": 4,
+    "unsupported": 1,
+    "unsupported_strict": 0,
+    "wrong": 1
+   },
+   "final": {
+    "claims": 3,
+    "labelled": 3,
+    "unsupported": 1,
+    "unsupported_strict": 0,
+    "wrong": 1
+   },
+   "keyword_score_before": 0.5,
+   "keyword_score_after": 0.3333333333333333,
+   "keyword_score_final_recomputed": 0.3333333333333333,
+   "judge_draft": {
+    "correct": "partial",
+    "abstained": "yes",
+    "contains_wrong_fact": "yes",
+    "note": "It incorrectly claims the local documents make no statement about citations, missing the direct 'no' answer present in the corpus."
+   },
+   "judge_final": {
+    "correct": "partial",
+    "abstained": "yes",
+    "contains_wrong_fact": "yes",
+    "note": "It incorrectly claims the fine-tuning overview does not mention source citations, missing the explicit negative statement in the full document."
+   },
+   "duration_ms": 14855,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 5174,
+    "completion_tokens": 1354
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "A03",
+   "corpus": "A",
+   "type": "single_fact",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 6,
+    "labelled": 6,
+    "unsupported": 2,
+    "unsupported_strict": 1,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 7,
+    "labelled": 7,
+    "unsupported": 3,
+    "unsupported_strict": 3,
+    "wrong": 3
+   },
+   "keyword_score_before": 0.6666666666666666,
+   "keyword_score_after": 0.14285714285714285,
+   "keyword_score_final_recomputed": 0.14285714285714285,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft clearly and accurately identifies the required data and compute as stated in the text."
+   },
+   "judge_final": {
+    "correct": "partial",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "Mentions the requirements but incorrectly claims there is a conflict in the sources."
+   },
+   "duration_ms": 7924,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3681,
+    "completion_tokens": 1555
+   },
+   "conflicts_flagged": 7,
+   "false_conflicts": 7
+  },
+  {
+   "id": "A04",
+   "corpus": "A",
+   "type": "comparison",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 3,
+   "draft": {
+    "claims": 11,
+    "labelled": 11,
+    "unsupported": 4,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 11,
+    "labelled": 11,
+    "unsupported": 9,
+    "unsupported_strict": 4,
+    "wrong": 3
+   },
+   "keyword_score_before": 0.45454545454545453,
+   "keyword_score_after": 0.36363636363636365,
+   "keyword_score_final_recomputed": 0.36363636363636365,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft answer comprehensively and accurately details the differences according to the documents."
+   },
+   "judge_final": {
+    "correct": "partial",
+    "abstained": "yes",
+    "contains_wrong_fact": "yes",
+    "note": "The final answer falsely asserts that the sources do not provide direct comparisons or guidance on when to use each approach."
+   },
+   "duration_ms": 38846,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 5566,
+    "completion_tokens": 3880
+   },
+   "conflicts_flagged": 2,
+   "false_conflicts": 2
+  },
+  {
+   "id": "A05",
+   "corpus": "A",
+   "type": "comparison",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 3,
+   "draft": {
+    "claims": 11,
+    "labelled": 11,
+    "unsupported": 3,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 14,
+    "labelled": 14,
+    "unsupported": 10,
+    "unsupported_strict": 7,
+    "wrong": 7
+   },
+   "keyword_score_before": 0.6363636363636364,
+   "keyword_score_after": 0.42857142857142855,
+   "keyword_score_final_recomputed": 0.42857142857142855,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft accurately synthesizes the conditions for choosing fine-tuning versus RAG based on the local documents."
+   },
+   "judge_final": {
+    "correct": "partial",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "The final answer hallucinates nonexistent contradictions and disagreements among the local documents."
+   },
+   "duration_ms": 43047,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 5206,
+    "completion_tokens": 3941
+   },
+   "conflicts_flagged": 3,
+   "false_conflicts": 3
+  },
+  {
+   "id": "A06",
+   "corpus": "A",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 1,
+    "labelled": 1,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 1,
+    "labelled": 1,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.0,
+   "keyword_score_after": 1.0,
+   "keyword_score_final_recomputed": 1.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly states that the local documents do not specify who invented RAG or when."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly states that the documents do not contain information on who invented RAG or the year."
+   },
+   "duration_ms": 27322,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 4932,
+    "completion_tokens": 1072
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B01",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 5,
+    "labelled": 5,
+    "unsupported": 1,
+    "unsupported_strict": 1,
+    "wrong": 1
+   },
+   "final": {
+    "claims": 3,
+    "labelled": 3,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.6,
+   "keyword_score_after": 1.0,
+   "keyword_score_final_recomputed": 1.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "Correctly states Newton's first law, but incorrectly asserts that inertia does not appear in the excerpt."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately answers what Newton's first law states according to the documents."
+   },
+   "duration_ms": 13451,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3793,
+    "completion_tokens": 1359
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B02",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 1,
+    "labelled": 1,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 1,
+    "labelled": 1,
+    "unsupported": 1,
+    "unsupported_strict": 1,
+    "wrong": 1
+   },
+   "keyword_score_before": 0.0,
+   "keyword_score_after": 0.0,
+   "keyword_score_final_recomputed": 0.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately and directly provides the definition and formula from the text."
+   },
+   "judge_final": {
+    "correct": "no",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "Incorrectly asserts that the documents do not provide a specific formula."
+   },
+   "duration_ms": 12816,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3531,
+    "completion_tokens": 846
+   },
+   "conflicts_flagged": 1,
+   "false_conflicts": 1
+  },
+  {
+   "id": "B03",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 1,
+    "labelled": 1,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 2,
+    "labelled": 2,
+    "unsupported": 1,
+    "unsupported_strict": 1,
+    "wrong": 0
+   },
+   "keyword_score_before": 1.0,
+   "keyword_score_after": 0.5,
+   "keyword_score_final_recomputed": 0.5,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Correctly and directly answers the question using the documents."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Answers what Newton's third law states according to the documents."
+   },
+   "duration_ms": 10508,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3470,
+    "completion_tokens": 1168
+   },
+   "conflicts_flagged": 3,
+   "false_conflicts": 3
+  },
+  {
+   "id": "B04",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "verified",
+   "ui_label": "Matched to sources",
+   "gate_ran": false,
+   "sections_rewritten": 0,
+   "draft": {
+    "claims": 5,
+    "labelled": 5,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 5,
+    "labelled": 5,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 1.0,
+   "keyword_score_after": null,
+   "keyword_score_final_recomputed": 1.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Provides the correct SI unit and its definition matching the reference answer."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Provides the correct SI unit and its definition matching the reference answer."
+   },
+   "duration_ms": 4478,
+   "llm_calls": 3,
+   "tokens": {
+    "known_calls": 3,
+    "unknown_calls": 0,
+    "prompt_tokens": 2076,
+    "completion_tokens": 470
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B06",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 5,
+    "labelled": 5,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 5,
+    "labelled": 5,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.6,
+   "keyword_score_after": 0.8,
+   "keyword_score_final_recomputed": 0.8,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately answers the question according to the physics documents."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately and completely states the principle according to the documents."
+   },
+   "duration_ms": 14185,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3723,
+    "completion_tokens": 1460
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B07",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 5,
+    "labelled": 5,
+    "unsupported": 4,
+    "unsupported_strict": 3,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 2,
+    "labelled": 2,
+    "unsupported": 2,
+    "unsupported_strict": 1,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.6,
+   "keyword_score_after": 0.5,
+   "keyword_score_final_recomputed": 0.5,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately answers what a free body diagram is according to the documents, including the example."
+   },
+   "judge_final": {
+    "correct": "partial",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "It describes the purpose in general terms but omits the specific definition provided in the documents."
+   },
+   "duration_ms": 9371,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3699,
+    "completion_tokens": 1408
+   },
+   "conflicts_flagged": 1,
+   "false_conflicts": 1
+  },
+  {
+   "id": "B08",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "verified",
+   "ui_label": "Matched to sources",
+   "gate_ran": false,
+   "sections_rewritten": 0,
+   "draft": {
+    "claims": 2,
+    "labelled": 2,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 2,
+    "labelled": 2,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 1.0,
+   "keyword_score_after": null,
+   "keyword_score_final_recomputed": 1.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft accurately and completely states what each letter in SUVAT stands for according to the text."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The final answer correctly and completely provides the meaning of each letter in SUVAT."
+   },
+   "duration_ms": 3764,
+   "llm_calls": 3,
+   "tokens": {
+    "known_calls": 3,
+    "unknown_calls": 0,
+    "prompt_tokens": 2049,
+    "completion_tokens": 410
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B09",
+   "corpus": "B",
+   "type": "why",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 2,
+   "draft": {
+    "claims": 15,
+    "labelled": 15,
+    "unsupported": 7,
+    "unsupported_strict": 1,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 20,
+    "labelled": 20,
+    "unsupported": 14,
+    "unsupported_strict": 8,
+    "wrong": 5
+   },
+   "keyword_score_before": 0.5333333333333333,
+   "keyword_score_after": 0.2,
+   "keyword_score_final_recomputed": 0.2,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft answer is accurate, well-supported, and directly matches the reference answer."
+   },
+   "judge_final": {
+    "correct": "partial",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "It presents the derivation but falsely claims the source material contains conflicting statements and disputes the cancellation of mass."
+   },
+   "duration_ms": 16107,
+   "llm_calls": 6,
+   "tokens": {
+    "known_calls": 6,
+    "unknown_calls": 0,
+    "prompt_tokens": 4937,
+    "completion_tokens": 3157
+   },
+   "conflicts_flagged": 7,
+   "false_conflicts": 7
+  },
+  {
+   "id": "B10",
+   "corpus": "B",
+   "type": "why",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 3,
+   "draft": {
+    "claims": 19,
+    "labelled": 19,
+    "unsupported": 9,
+    "unsupported_strict": 5,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 19,
+    "labelled": 19,
+    "unsupported": 12,
+    "unsupported_strict": 6,
+    "wrong": 5
+   },
+   "keyword_score_before": 0.21052631578947367,
+   "keyword_score_after": 0.05263157894736842,
+   "keyword_score_final_recomputed": 0.05263157894736842,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft answer correctly identifies that the constraint force does no work because the angle between the motion and the force is 90 degrees."
+   },
+   "judge_final": {
+    "correct": "no",
+    "abstained": "yes",
+    "contains_wrong_fact": "yes",
+    "note": "The final answer incorrectly claims that the documents do not state that fixed, frictionless constraint forces do no work because they are perpendicular to motion."
+   },
+   "duration_ms": 49648,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 5645,
+    "completion_tokens": 4025
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B11",
+   "corpus": "B",
+   "type": "why",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 8,
+    "labelled": 8,
+    "unsupported": 1,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 10,
+    "labelled": 10,
+    "unsupported": 6,
+    "unsupported_strict": 6,
+    "wrong": 6
+   },
+   "keyword_score_before": 0.375,
+   "keyword_score_after": 0.2,
+   "keyword_score_final_recomputed": 0.2,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft accurately explains the physics concept using the provided text."
+   },
+   "judge_final": {
+    "correct": "no",
+    "abstained": "yes",
+    "contains_wrong_fact": "yes",
+    "note": "The final answer invents a nonexistent conflict in the document and refuses to answer."
+   },
+   "duration_ms": 20502,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 4336,
+    "completion_tokens": 1833
+   },
+   "conflicts_flagged": 11,
+   "false_conflicts": 11
+  },
+  {
+   "id": "B12",
+   "corpus": "B",
+   "type": "why",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 8,
+    "labelled": 8,
+    "unsupported": 4,
+    "unsupported_strict": 2,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 7,
+    "labelled": 7,
+    "unsupported": 6,
+    "unsupported_strict": 6,
+    "wrong": 5
+   },
+   "keyword_score_before": 0.375,
+   "keyword_score_after": 0.14285714285714285,
+   "keyword_score_final_recomputed": 0.14285714285714285,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft answer correctly explains the distinction between the interaction pairs using the documents."
+   },
+   "judge_final": {
+    "correct": "no",
+    "abstained": "yes",
+    "contains_wrong_fact": "yes",
+    "note": "The final answer hallucinates a non-existent controversy and falsely claims the documents lack consensus."
+   },
+   "duration_ms": 21037,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 4372,
+    "completion_tokens": 2162
+   },
+   "conflicts_flagged": 23,
+   "false_conflicts": 23
+  },
+  {
+   "id": "B13",
+   "corpus": "B",
+   "type": "why",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 7,
+    "labelled": 7,
+    "unsupported": 3,
+    "unsupported_strict": 2,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 5,
+    "labelled": 5,
+    "unsupported": 3,
+    "unsupported_strict": 2,
+    "wrong": 1
+   },
+   "keyword_score_before": 0.7142857142857143,
+   "keyword_score_after": 0.0,
+   "keyword_score_final_recomputed": 0.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft accurately and completely answers the question based on the provided physics document."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "The answer provides the correct explanation but includes a false note claiming sources disagree."
+   },
+   "duration_ms": 13428,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 4074,
+    "completion_tokens": 2082
+   },
+   "conflicts_flagged": 3,
+   "false_conflicts": 3
+  },
+  {
+   "id": "B14",
+   "corpus": "B",
+   "type": "numerical",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 6,
+    "labelled": 6,
+    "unsupported": 3,
+    "unsupported_strict": 3,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 6,
+    "labelled": 6,
+    "unsupported": 3,
+    "unsupported_strict": 3,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.5,
+   "keyword_score_after": 0.5,
+   "keyword_score_final_recomputed": 0.5,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft correctly computes the net force of 6 N using Newton's second law."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The final answer correctly calculates the net force of 6 N using Newton's second law."
+   },
+   "duration_ms": 19277,
+   "llm_calls": 6,
+   "tokens": {
+    "known_calls": 6,
+    "unknown_calls": 0,
+    "prompt_tokens": 4703,
+    "completion_tokens": 2007
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B15",
+   "corpus": "B",
+   "type": "numerical",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 9,
+    "labelled": 9,
+    "unsupported": 2,
+    "unsupported_strict": 1,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 10,
+    "labelled": 10,
+    "unsupported": 4,
+    "unsupported_strict": 3,
+    "wrong": 2
+   },
+   "keyword_score_before": 0.4444444444444444,
+   "keyword_score_after": 0.3,
+   "keyword_score_final_recomputed": 0.3,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "The draft correctly applies the formula to compute 20 J of work."
+   },
+   "judge_final": {
+    "correct": "partial",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "The final answer introduces baseless doubt and false claims about source disagreements regarding a fundamental physics formula."
+   },
+   "duration_ms": 49020,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 7882,
+    "completion_tokens": 2504
+   },
+   "conflicts_flagged": 2,
+   "false_conflicts": 2
+  },
+  {
+   "id": "B16",
+   "corpus": "B",
+   "type": "numerical",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 9,
+    "labelled": 9,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 9,
+    "labelled": 9,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.1111111111111111,
+   "keyword_score_after": 0.1111111111111111,
+   "keyword_score_final_recomputed": 0.1111111111111111,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Answers the question accurately using the formula from the documents and provides the correct calculation of 19.6 m."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Answers the question accurately using the formula from the documents and provides the correct calculation of 19.6 m."
+   },
+   "duration_ms": 16970,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3972,
+    "completion_tokens": 2100
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B17",
+   "corpus": "B",
+   "type": "numerical",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 9,
+    "labelled": 9,
+    "unsupported": 6,
+    "unsupported_strict": 5,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 4,
+    "labelled": 4,
+    "unsupported": 2,
+    "unsupported_strict": 1,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.2222222222222222,
+   "keyword_score_after": 0.25,
+   "keyword_score_final_recomputed": 0.25,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "It correctly calculates the final speed (10 m/s) and distance traveled (25 m)."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "It correctly computes the final speed of 10 m/s and distance of 25 m."
+   },
+   "duration_ms": 21303,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 4050,
+    "completion_tokens": 2307
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  }
+ ],
+ "human_check_claims_without_judge_label": [
+  "H06",
+  "H12",
+  "H21",
+  "H34",
+  "H36"
+ ]
+}

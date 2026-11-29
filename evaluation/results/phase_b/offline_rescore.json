@@ -1,0 +1,338 @@
+{
+ "app": "<repo>-phaseb",
+ "totals": {
+  "claims": 164,
+  "conflict_before": 33,
+  "conflict_after": 10,
+  "flagged_before": 112,
+  "flagged_after": 89,
+  "conflict_instances_before": 41,
+  "conflict_instances_after": 11
+ },
+ "verdicts_before": {
+  "supported": 52,
+  "unsupported": 79,
+  "conflict": 33
+ },
+ "verdicts_after": {
+  "supported": 75,
+  "unsupported": 79,
+  "conflict": 10
+ },
+ "judge_conflict_labels": {
+  "real_yes": 0,
+  "real_no": 30,
+  "real_no_still_flagged": 9,
+  "real_yes_still_flagged": 0
+ },
+ "real_conflicts_lost": [],
+ "cases_with_judge": 22,
+ "per_case": [
+  {
+   "id": "A01",
+   "judged": true,
+   "changed": [],
+   "score_before": 1.0,
+   "score_after": 1.0
+  },
+  {
+   "id": "A02",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.5,
+   "score_after": 0.5
+  },
+  {
+   "id": "A03",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "- “Requires a curated, labeled dataset and significant compute (GPUs).”",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.6666666666666666,
+   "score_after": 0.8333333333333334
+  },
+  {
+   "id": "A04",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.45454545454545453,
+   "score_after": 0.45454545454545453
+  },
+  {
+   "id": "A05",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "**Choosing fine‑tuning vs",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "Retrieval‑Augmented Generation (RAG)**",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "- **Fine‑tuning** is preferable when the problem is static, you have a well‑curated dataset, and low inference latency is essential",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.6363636363636364,
+   "score_after": 0.7272727272727273
+  },
+  {
+   "id": "A06",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.0,
+   "score_after": 0.0
+  },
+  {
+   "id": "B01",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.6,
+   "score_after": 0.6
+  },
+  {
+   "id": "B02",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.0,
+   "score_after": 0.0
+  },
+  {
+   "id": "B03",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "According to the physics documents, Newton’s third law states that **if two bodies exert forces on each other, the forces have the same magnitude but opposite d",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 1.0,
+   "score_after": 1.0
+  },
+  {
+   "id": "B04",
+   "judged": true,
+   "changed": [],
+   "score_before": 1.0,
+   "score_after": 1.0
+  },
+  {
+   "id": "B05",
+   "judged": false,
+   "changed": [
+    {
+     "claim": "* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that or",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "* **Unstable equilibrium** – a slight displacement causes forces that drive the body farther away from the original position",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.5,
+   "score_after": 0.6666666666666666
+  },
+  {
+   "id": "B06",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.6,
+   "score_after": 0.6
+  },
+  {
+   "id": "B07",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.6,
+   "score_after": 0.6
+  },
+  {
+   "id": "B08",
+   "judged": true,
+   "changed": [],
+   "score_before": 1.0,
+   "score_after": 1.0
+  },
+  {
+   "id": "B09",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "**Mass cancels out**",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "Setting the gravitational force equal to \\(ma\\) gives",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "The factor \\(m\\) appears on both sides and cancels, leaving an acceleration that depends only on the Earth’s mass and radius (i.e., on the constant \\(g\\))",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "This cancellation is described in the physics document: “the body's mass \\(m\\) cancels from both sides of the equation, leaving an acceleration that depends upo",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "Because the mass term disappears, every object experiences the same gravitational acceleration in free fall (ignoring air resistance)",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.5333333333333333,
+   "score_after": 0.7333333333333333
+  },
+  {
+   "id": "B10",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.21052631578947367,
+   "score_after": 0.21052631578947367
+  },
+  {
+   "id": "B11",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "For a particle of charge \\(q\\) moving with velocity \\(\\mathbf v\\) in a magnetic field \\(\\mathbf B\\), the magnetic part of the Lorentz force is",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.375,
+   "score_after": 0.375
+  },
+  {
+   "id": "B12",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "Newton’s third law states that **whenever one body exerts a force on a second body, the second body exerts an equal‑and‑opposite force on the first**",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "Instead, it is part of a different third‑law pair: the book pushes downward on the table with a force equal in magnitude to the normal force that the table push",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "By the same principle, those two forces are action and reaction with each other, not with the gravitational force",
+     "before": "conflict",
+     "after": "supported"
+    },
+    {
+     "claim": "This distinction explains why the support force is not the “reaction” to the book’s weight",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.375,
+   "score_after": 1.0
+  },
+  {
+   "id": "B13",
+   "judged": true,
+   "changed": [
+    {
+     "claim": "Because the cannonball is launched **horizontally**, its initial vertical velocity is zero—exactly the same as a ball that is simply dropped",
+     "before": "conflict",
+     "after": "supported"
+    }
+   ],
+   "score_before": 0.7142857142857143,
+   "score_after": 0.7142857142857143
+  },
+  {
+   "id": "B14",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.5,
+   "score_after": 0.5
+  },
+  {
+   "id": "B15",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.4444444444444444,
+   "score_after": 0.4444444444444444
+  },
+  {
+   "id": "B16",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.1111111111111111,
+   "score_after": 0.1111111111111111
+  },
+  {
+   "id": "B17",
+   "judged": true,
+   "changed": [],
+   "score_before": 0.2222222222222222,
+   "score_after": 0.2222222222222222
+  },
+  {
+   "id": "B18",
+   "judged": false,
+   "changed": [],
+   "score_before": 0.0,
+   "score_after": 0.0
+  },
+  {
+   "id": "B19",
+   "judged": false,
+   "changed": [],
+   "score_before": 0.0,
+   "score_after": 0.0
+  },
+  {
+   "id": "B20",
+   "judged": false,
+   "changed": [],
+   "score_before": 0.0,
+   "score_after": 0.0
+  }
+ ]
+}

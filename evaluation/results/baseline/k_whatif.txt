@@ -1,0 +1,26 @@
+A01 {'n_chunks_in_store': 6, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 6}}
+A02 {'n_chunks_in_store': 6, 'queries': 2, 'k3': {'all': False, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 6}}
+A03 {'n_chunks_in_store': 6, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 6}}
+A04 {'n_chunks_in_store': 6, 'queries': 1, 'k3': {'all': False, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 6}}
+A05 {'n_chunks_in_store': 6, 'queries': 1, 'k3': {'all': False, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 6}}
+B01 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B02 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B03 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B04 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B05 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B06 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B07 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B08 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B09 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B10 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B11 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B12 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B13 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B14 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': False, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': False, 'chunks': 6}, 'k10': {'all': False, 'chunks': 10}}
+B15 {'n_chunks_in_store': 117, 'queries': 2, 'k3': {'all': False, 'chunks': 5}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 8}, 'k10': {'all': True, 'chunks': 13}}
+B16 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': True, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': True, 'chunks': 6}, 'k10': {'all': True, 'chunks': 10}}
+B17 {'n_chunks_in_store': 117, 'queries': 1, 'k3': {'all': False, 'chunks': 3}, 'k3_matches_recorded': True, 'k6': {'all': False, 'chunks': 6}, 'k10': {'all': False, 'chunks': 10}}
+k=3: all-quotes covered 16/22
+k=6: all-quotes covered 20/22
+k=10: all-quotes covered 20/22
+k3 reproduces recorded retrieval: 22 / 22

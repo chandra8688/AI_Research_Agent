@@ -1,0 +1,634 @@
+{
+ "id": "B02",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "B02",
+  "corpus": "B",
+  "type": "concept",
+  "question": "According to my physics documents, how is the momentum of a body defined?",
+  "reference_answer": "Momentum is the product of the body's mass and its velocity, p = mv.",
+  "reference_passages": [
+   {
+    "source": "evaluation/corpus_physics/wikipedia_newtons_laws_of_motion.txt",
+    "quote": "In modern notation, the momentum of a body is the product of its mass and its velocity:"
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": "<repo>\\evaluation\\.chroma_physics"
+ },
+ "duration_ms": 12816,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 12816
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895890.2932103,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "momentum of a body defined physics documents"
+     }
+    }
+   ],
+   "end": 1795895891.186884,
+   "duration_ms": 893,
+   "usage": {
+    "prompt_tokens": 356,
+    "completion_tokens": 88,
+    "total_tokens": 444
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895891.879925,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The evidence includes a clear definition stating that momentum of a body is the product of its mass and its velocity (p = m\\u202fv), directly answering the query.\"}",
+   "end": 1795895892.70891,
+   "duration_ms": 828,
+   "usage": {
+    "prompt_tokens": 851,
+    "completion_tokens": 135,
+    "total_tokens": 986
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895893.2733178,
+   "ok": true,
+   "text": "In the physics documents you provided, the momentum **p** of a body is defined as the product of the body’s mass (**m**) and its velocity (**v**). In symbols:\n\n\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]\n\nThis definition applies in Newtonian (classical) mechanics, where the mass is usually taken as constant and the velocity may change with time. [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "function_calls": [],
+   "end": 1795895894.3557076,
+   "duration_ms": 1082,
+   "usage": {
+    "prompt_tokens": 882,
+    "completion_tokens": 176,
+    "total_tokens": 1058
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895894.9145079,
+   "ok": true,
+   "text": "In the physics documents you provided, the momentum (**p**) of a body is defined as the product of its mass (**m**) and its velocity (**v**):\n\n\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]\n\n[LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+   "function_calls": [],
+   "end": 1795895898.863656,
+   "duration_ms": 3949,
+   "usage": {
+    "prompt_tokens": 1026,
+    "completion_tokens": 198,
+    "total_tokens": 1224
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895899.4242823,
+   "ok": true,
+   "text": "In the physics documents you provided, momentum is discussed in relation to a body's mass and its velocity, though the source does not present a specific formula for the relationship.  \n\n[LOCAL: wikipedia_newtons_of_motion.txt]",
+   "end": 1795895902.544038,
+   "duration_ms": 3119,
+   "usage": {
+    "prompt_tokens": 416,
+    "completion_tokens": 249,
+    "total_tokens": 665
+   }
+  }
+ ],
+ "llm_call_count": 5,
+ "tokens": {
+  "known_calls": 5,
+  "unknown_calls": 0,
+  "prompt_tokens": 3531,
+  "completion_tokens": 846
+ },
+ "sdk_retries": [
+  {
+   "t": 1795895895.2109327,
+   "message": "Retrying request to /openai/v1/chat/completions in 1.000000 seconds"
+  },
+  {
+   "t": 1795895896.3153431,
+   "message": "Retrying request to /openai/v1/chat/completions in 1.000000 seconds"
+  },
+  {
+   "t": 1795895899.8048337,
+   "message": "Retrying request to /openai/v1/chat/completions in 2.000000 seconds"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "momentum of a body defined physics documents"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 20)\nDistance: 0.9515\nText: r contained in a body, the speed at which that body is moving, and the direction in which it is moving. In modern notation, the momentum of a body is the product of its mass and its velocity:\n𝐩=m𝐯,\nwhere all three quantities can change over time.\nIn common cases the mass m does not change with time and the derivative acts only upon the velocity. Then force equals the product of the mass and the time derivative of the velocity, which is the acceleration:\n𝐅=md𝐯dt=m𝐚.\nAs the acceleration is the sec\n\n[Evidence 2]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 29)\nDistance: 0.9854\nText: momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as well. In Newtonian mechanics, if two bodies have momenta 𝐩1 and 𝐩2 respectively, then the total momentum of the pair is 𝐩=𝐩1+𝐩2, and the rate of change of 𝐩 is d𝐩dt=d𝐩1dt+d𝐩2dt. By Newton's second law, the first term is the total force upon the first body, and the second term is the total force upon the second body. If the two bodies are isolated from outside influences, the only force upon the f\n\n[Evidence 3]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 28)\nDistance: 0.9902\nText: down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases where Newton's statement does not, for instance when force fields as well as material bodies carry momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "20",
+   "distance": "0.9515",
+   "text": "r contained in a body, the speed at which that body is moving, and the direction in which it is moving. In modern notation, the momentum of a body is the product of its mass and its velocity:\n𝐩=m𝐯,\nwhere all three quantities can change over time.\nIn common cases the mass m does not change with time and the derivative acts only upon the velocity. Then force equals the product of the mass and the time derivative of the velocity, which is the acceleration:\n𝐅=md𝐯dt=m𝐚.\nAs the acceleration is the sec"
+  },
+  {
+   "order": 2,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "29",
+   "distance": "0.9854",
+   "text": "momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as well. In Newtonian mechanics, if two bodies have momenta 𝐩1 and 𝐩2 respectively, then the total momentum of the pair is 𝐩=𝐩1+𝐩2, and the rate of change of 𝐩 is d𝐩dt=d𝐩1dt+d𝐩2dt. By Newton's second law, the first term is the total force upon the first body, and the second term is the total force upon the second body. If the two bodies are isolated from outside influences, the only force upon the f"
+  },
+  {
+   "order": 3,
+   "source": "wikipedia_newtons_laws_of_motion.txt",
+   "source_type": "local",
+   "chunk_index": "28",
+   "distance": "0.9902",
+   "text": "down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases where Newton's statement does not, for instance when force fields as well as material bodies carry momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as"
+  }
+ ],
+ "first_draft": "In the physics documents you provided, the momentum **p** of a body is defined as the product of the body’s mass (**m**) and its velocity (**v**). In symbols:\n\n\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]\n\nThis definition applies in Newtonian (classical) mechanics, where the mass is usually taken as constant and the velocity may change with time. [LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "draft_before_gate": "In the physics documents you provided, the momentum (**p**) of a body is defined as the product of its mass (**m**) and its velocity (**v**):\n\n\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]\n\n[LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+ "final_answer": "In the physics documents you provided, momentum is discussed in relation to a body's mass and its velocity, though the source does not present a specific formula for the relationship.  \n\n[LOCAL: wikipedia_newtons_of_motion.txt]",
+ "gate": {
+  "input": "In the physics documents you provided, the momentum (**p**) of a body is defined as the product of its mass (**m**) and its velocity (**v**):\n\n\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]\n\n[LOCAL: wikipedia_newtons_laws_of_motion.txt]",
+  "output": "In the physics documents you provided, momentum is discussed in relation to a body's mass and its velocity, though the source does not present a specific formula for the relationship.  \n\n[LOCAL: wikipedia_newtons_of_motion.txt]",
+  "stats": {
+   "sections_total": 1,
+   "sections_flagged": 1,
+   "sections_rewritten": 1
+  },
+  "unsupported": [
+   "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]"
+  ],
+  "conflicts": [],
+  "score": 0.0
+ },
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "In the physics documents you provided, the momentum **p** of a body is defined as the product of the body’s mass (**m**) and its velocity (**v**)",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "wikipedia_newtons_laws_of_motion.txt",
+       "rule": "negation",
+       "evidence_excerpt": "r contained in a body, the speed at which that body is moving, and the direction in which it is moving. In modern notation, the momentum of a body is the product of its mass and its velocity:\n𝐩=m𝐯,\nwhere all three quantities can change over time.\nIn common cases the mass m does not change with time "
+      }
+     ]
+    },
+    {
+     "claim": "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "This definition applies in Newtonian (classical) mechanics, where the mass is usually taken as constant and the velocity may change with time",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.3571,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "wikipedia_newtons_laws_of_motion.txt"
+     ],
+     "conflicts": []
+    }
+   ],
+   "score": 0.3333333333333333
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.0
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "In the physics documents you provided, momentum is discussed in relation to a body's mass and its velocity, though the source does not present a specific formula for the relationship",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.0
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 1,
+   "recomputed_claim_count": 1,
+   "trace_score": 0.0,
+   "recomputed_score": 0.0,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "wikipedia_newtons_laws_of_motion.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "wikipedia_newtons_of_motion.txt",
+    "valid": false
+   }
+  ],
+  "final_invalid": [
+   "wikipedia_newtons_of_motion.txt"
+  ]
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 1,
+  "claims_supported": 0,
+  "claims_flagged": 1,
+  "conflicts": 0,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 1,
+  "score_first_draft": 0.3333333333333333,
+  "score_before_rewrite": 0.0,
+  "score_after_rewrite": 0.0
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795895889.7304633
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795895889.73357
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my physics documents, how is the momentum of a body defined?"
+   },
+   "timestamp": 1795895889.73357
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795895889.73357
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "momentum of a body defined physics documents"
+    }
+   },
+   "timestamp": 1795895891.1905687
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895891.1905687
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: wikipedia_newtons_laws_of_motion.txt (Chunk 20)\nDistance: 0.9515\nText: r contained in a body, the speed at which that body is moving, and the direction in which it is moving. In modern notation, the momentum of a body is the product of its mass and its velocity:\n𝐩=m𝐯,\nwhere all ..."
+   },
+   "timestamp": 1795895891.2833848
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895891.2878017
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt",
+     "wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795895891.2878017
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The evidence includes a clear definition stating that momentum of a body is the product of its mass and its velocity (p = m v), directly answering the query."
+   },
+   "timestamp": 1795895892.70891
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895892.70891
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895894.3557076
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "In the physics documents you provided, the momentum **p** of a body is defined as the product of the body’s mass (**m**) and its velocity (**v**)",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795895894.3775811
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895894.3775811
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "This definition applies in Newtonian (classical) mechanics, where the mass is usually taken as constant and the velocity may change with time",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895894.3775811
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 3,
+    "supported_claims": 1,
+    "unsupported_claims": [
+     "In the physics documents you provided, the momentum **p** of a body is defined as the product of the body’s mass (**m**) and its velocity (**v**)",
+     "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]"
+    ],
+    "grounding_score": 0.3333333333333333,
+    "conflicts_detected": [
+     "Conflict found regarding: 'In the physics documents you provided, the momentum **p** of a body is defined as the product of the body’s mass (**m**) and its velocity (**v**)' in wikipedia_newtons_laws_of_motion.txt"
+    ]
+   },
+   "timestamp": 1795895894.3775811
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895894.3775811
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 2,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795895894.3775811
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895894.3775811
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 1
+   },
+   "timestamp": 1795895898.863656
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895898.8682396
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 1,
+    "supported_claims": 0,
+    "unsupported_claims": [
+     "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]"
+    ],
+    "grounding_score": 0.0,
+    "conflicts_detected": []
+   },
+   "timestamp": 1795895898.8682396
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895898.8682396
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.0,
+    "unsupported": 1
+   },
+   "timestamp": 1795895898.8682396
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 1,
+    "unsupported_claims": 1,
+    "grounding_score": 0.0
+   },
+   "timestamp": 1795895902.5461698
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 1,
+    "claims_supported": 0,
+    "claims_flagged": 1,
+    "conflicts": 0,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 1,
+    "score_first_draft": 0.3333333333333333,
+    "score_before_rewrite": 0.0,
+    "score_after_rewrite": 0.0
+   },
+   "timestamp": 1795895902.5461698
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895902.5461698
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895902.5461698
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 1.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 1.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 429 Too Many Requests\"",
+  "INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 2.000000 seconds",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

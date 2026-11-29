@@ -1,0 +1,965 @@
+{
+ "id": "A03",
+ "status": "ok",
+ "commit": "660ad8b",
+ "app_commit": "6378b73",
+ "case": {
+  "id": "A03",
+  "corpus": "A",
+  "type": "single_fact",
+  "question": "According to my local documents, what does fine-tuning require in terms of data and compute?",
+  "reference_answer": "A curated, labeled dataset and significant compute (GPUs).",
+  "reference_passages": [
+   {
+    "source": "docs/fine_tuning_overview.txt",
+    "quote": "Requires a curated, labeled dataset and significant compute (GPUs)."
+   }
+  ],
+  "answerable": true
+ },
+ "settings": {
+  "llm_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "force_research": true,
+  "max_agent_iterations": 5,
+  "max_reflection_attempts": 2,
+  "grounding_threshold": 0.7,
+  "chroma_persist_directory": ".chroma_db"
+ },
+ "duration_ms": 7924,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "duration_ms": 7924
+  }
+ ],
+ "llm_calls": [
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895659.3531034,
+   "ok": true,
+   "text": null,
+   "function_calls": [
+    {
+     "name": "search_local_knowledge",
+     "args": {
+      "query": "fine-tuning requires data compute"
+     }
+    }
+   ],
+   "end": 1795895659.888489,
+   "duration_ms": 535,
+   "usage": {
+    "prompt_tokens": 360,
+    "completion_tokens": 75,
+    "total_tokens": 435
+   }
+  },
+  {
+   "step": "reflection",
+   "method": "generate_structured",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895660.3574934,
+   "ok": true,
+   "text": "{\"sufficient\": true, \"reason\": \"The provided excerpts explicitly state that fine-tuning requires a curated, labeled dataset and significant compute (GPUs), directly answering the query about data and compute requirements.\"}",
+   "end": 1795895661.2952673,
+   "duration_ms": 937,
+   "usage": {
+    "prompt_tokens": 754,
+    "completion_tokens": 150,
+    "total_tokens": 904
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895661.594354,
+   "ok": true,
+   "text": "Fine‑tuning a large language model isn’t just a matter of adding a few examples – it needs both **curated data** and **substantial compute resources**.\n\n**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain. The data should be high‑quality, consistent, and representative of the behavior you want the model to learn.  \n\n**Compute requirements**  \n- **Significant compute**, typically multiple GPUs (or similar accelerators), to continue training the already‑large model on the new dataset. This compute load is considerably higher than the inference stage and must be provisioned for the duration of the fine‑tuning run.  \n\nThese points are summarized in the local document *fine_tuning_overview.txt*:\n\n- “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt]  \n\nThus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power.",
+   "function_calls": [],
+   "end": 1795895662.6310718,
+   "duration_ms": 1036,
+   "usage": {
+    "prompt_tokens": 783,
+    "completion_tokens": 221,
+    "total_tokens": 1004
+   }
+  },
+  {
+   "step": "agent_decide",
+   "method": "generate_agent_step",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895662.9874458,
+   "ok": true,
+   "text": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**.\n\n**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain. The data should be high‑quality and representative of the behavior you want the model to learn.  \n\n**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset.  \n\nThese points are stated in the local document *fine_tuning_overview.txt*:  \n\n- “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt]  \n\nThus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute.",
+   "function_calls": [],
+   "end": 1795895664.472176,
+   "duration_ms": 1484,
+   "usage": {
+    "prompt_tokens": 1049,
+    "completion_tokens": 387,
+    "total_tokens": 1436
+   }
+  },
+  {
+   "step": "grounding_gate",
+   "method": "generate",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "start": 1795895664.844479,
+   "ok": true,
+   "text": "**Fine‑tuning a large language model**\n\nSources provide differing statements about the prerequisites for fine‑tuning. One passage notes that it “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt] but other sections of the same document present the requirements in varying ways, leading to a conflict about whether both elements are mandatory.\n\n**Data requirements**  \n- Some sections mention a **curated, labeled dataset** specific to the target task or domain [LOCAL: fine_tuning_overview.txt]. Other parts of the document do not specify additional data quality criteria.\n\n**Compute requirements**  \n- The same source references **significant compute**, typically GPUs, needed to continue training the model [LOCAL: fine_tuning_overview.txt]. However, due to the noted conflict, it is unclear whether this compute requirement is universally required across all fine‑tuning scenarios.",
+   "end": 1795895666.9294453,
+   "duration_ms": 2084,
+   "usage": {
+    "prompt_tokens": 735,
+    "completion_tokens": 722,
+    "total_tokens": 1457
+   }
+  }
+ ],
+ "llm_call_count": 5,
+ "tokens": {
+  "known_calls": 5,
+  "unknown_calls": 0,
+  "prompt_tokens": 3681,
+  "completion_tokens": 1555
+ },
+ "sdk_retries": [],
+ "tool_calls": [
+  {
+   "name": "search_local_knowledge",
+   "args": {
+    "query": "fine-tuning requires data compute"
+   }
+  }
+ ],
+ "tool_results_raw": [
+  {
+   "name": "search_local_knowledge",
+   "result": "[Evidence 1]\nSource: fine_tuning_overview.txt (Chunk 1)\nDistance: 0.7167\nText: ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access \n\n[Evidence 2]\nSource: fine_tuning_overview.txt (Chunk 0)\nDistance: 0.7940\nText: Fine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once \n\n[Evidence 3]\nSource: fine_tuning_overview.txt (Chunk 2)\nDistance: 0.9472\nText: ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable.\n"
+  }
+ ],
+ "retrieved": [
+  {
+   "order": 1,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "1",
+   "distance": "0.7167",
+   "text": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying knowledge needs to change.\n\nFine-tuning is most appropriate when the task requires a specialized capability (e.g., code generation in a proprietary language, customer-service tone) rather than access"
+  },
+  {
+   "order": 2,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "0",
+   "distance": "0.7940",
+   "text": "Fine-tuning is a process where a pre-trained large language model is further trained on a smaller, task-specific dataset to adapt its behavior for a particular use case.\n\nUnlike RAG, fine-tuning modifies the model's weights permanently, embedding the new knowledge directly into the model's parameters.\n\nKey characteristics of fine-tuning:\n- Best for teaching the model a specific style, tone, or domain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once"
+  },
+  {
+   "order": 3,
+   "source": "fine_tuning_overview.txt",
+   "source_type": "local",
+   "chunk_index": "2",
+   "distance": "0.9472",
+   "text": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical and real-time retrieval is not acceptable."
+  }
+ ],
+ "first_draft": "Fine‑tuning a large language model isn’t just a matter of adding a few examples – it needs both **curated data** and **substantial compute resources**.\n\n**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain. The data should be high‑quality, consistent, and representative of the behavior you want the model to learn.  \n\n**Compute requirements**  \n- **Significant compute**, typically multiple GPUs (or similar accelerators), to continue training the already‑large model on the new dataset. This compute load is considerably higher than the inference stage and must be provisioned for the duration of the fine‑tuning run.  \n\nThese points are summarized in the local document *fine_tuning_overview.txt*:\n\n- “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt]  \n\nThus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power.",
+ "draft_before_gate": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**.\n\n**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain. The data should be high‑quality and representative of the behavior you want the model to learn.  \n\n**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset.  \n\nThese points are stated in the local document *fine_tuning_overview.txt*:  \n\n- “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt]  \n\nThus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute.",
+ "final_answer": "**Fine‑tuning a large language model**\n\nSources provide differing statements about the prerequisites for fine‑tuning. One passage notes that it “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt] but other sections of the same document present the requirements in varying ways, leading to a conflict about whether both elements are mandatory.\n\n**Data requirements**  \n- Some sections mention a **curated, labeled dataset** specific to the target task or domain [LOCAL: fine_tuning_overview.txt]. Other parts of the document do not specify additional data quality criteria.\n\n**Compute requirements**  \n- The same source references **significant compute**, typically GPUs, needed to continue training the model [LOCAL: fine_tuning_overview.txt]. However, due to the noted conflict, it is unclear whether this compute requirement is universally required across all fine‑tuning scenarios.",
+ "gate": {
+  "input": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**.\n\n**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain. The data should be high‑quality and representative of the behavior you want the model to learn.  \n\n**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset.  \n\nThese points are stated in the local document *fine_tuning_overview.txt*:  \n\n- “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt]  \n\nThus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute.",
+  "output": "**Fine‑tuning a large language model**\n\nSources provide differing statements about the prerequisites for fine‑tuning. One passage notes that it “Requires a curated, labeled dataset and significant compute (GPUs).” [LOCAL: fine_tuning_overview.txt] but other sections of the same document present the requirements in varying ways, leading to a conflict about whether both elements are mandatory.\n\n**Data requirements**  \n- Some sections mention a **curated, labeled dataset** specific to the target task or domain [LOCAL: fine_tuning_overview.txt]. Other parts of the document do not specify additional data quality criteria.\n\n**Compute requirements**  \n- The same source references **significant compute**, typically GPUs, needed to continue training the model [LOCAL: fine_tuning_overview.txt]. However, due to the noted conflict, it is unclear whether this compute requirement is universally required across all fine‑tuning scenarios.",
+  "stats": {
+   "sections_total": 1,
+   "sections_flagged": 1,
+   "sections_rewritten": 1
+  },
+  "unsupported": [
+   "The data should be high‑quality and representative of the behavior you want the model to learn",
+   "Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute"
+  ],
+  "conflicts": [
+   "Conflict found regarding: 'Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**' in fine_tuning_overview.txt",
+   "Conflict found regarding: '**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain' in fine_tuning_overview.txt",
+   "Conflict found regarding: '**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset' in fine_tuning_overview.txt",
+   "Conflict found regarding: '- “Requires a curated, labeled dataset and significant compute (GPUs).”' in fine_tuning_overview.txt",
+   "Conflict found regarding: 'Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute' in fine_tuning_overview.txt"
+  ],
+  "score": 0.6666666666666666
+ },
+ "checker": {
+  "first_draft": {
+   "claims": [
+    {
+     "claim": "Fine‑tuning a large language model isn’t just a matter of adding a few examples – it needs both **curated data** and **substantial compute resources**",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.3529,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt",
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4444,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      },
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+      }
+     ]
+    },
+    {
+     "claim": "The data should be high‑quality, consistent, and representative of the behavior you want the model to learn",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Compute requirements**  \n- **Significant compute**, typically multiple GPUs (or similar accelerators), to continue training the already‑large model on the new dataset",
+     "verdict": "supported",
+     "supported": true,
+     "overlap_score": 0.4286,
+     "reason": "Supported by evidence.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt",
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": []
+    },
+    {
+     "claim": "This compute load is considerably higher than the inference stage and must be provisioned for the duration of the fine‑tuning run",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "- “Requires a curated, labeled dataset and significant compute (GPUs).”",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    },
+    {
+     "claim": "Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    }
+   ],
+   "score": 0.5714285714285714
+  },
+  "draft_before_gate": {
+   "claims": [
+    {
+     "claim": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.8333,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    },
+    {
+     "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.4444,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      },
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+      }
+     ]
+    },
+    {
+     "claim": "The data should be high‑quality and representative of the behavior you want the model to learn",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 0.5,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    },
+    {
+     "claim": "- “Requires a curated, labeled dataset and significant compute (GPUs).”",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    },
+    {
+     "claim": "Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    }
+   ],
+   "score": 0.6666666666666666
+  },
+  "final": {
+   "claims": [
+    {
+     "claim": "**Fine‑tuning a large language model**",
+     "verdict": "conflict",
+     "supported": true,
+     "overlap_score": 1.0,
+     "reason": "Partial support but has conflicts.",
+     "supporting_sources": [
+      "fine_tuning_overview.txt"
+     ],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      },
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ability (e.g., code generation in a proprietary language, customer-service tone) rather than access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n- Inference latency is critical a"
+      }
+     ]
+    },
+    {
+     "claim": "Sources provide differing statements about the prerequisites for fine‑tuning",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "One passage notes that it “Requires a curated, labeled dataset and significant compute (GPUs).”  but other sections of the same document present the requirements in varying ways, leading to a conflict about whether both elements are mandatory",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Data requirements**  \n- Some sections mention a **curated, labeled dataset** specific to the target task or domain",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    },
+    {
+     "claim": "Other parts of the document do not specify additional data quality criteria",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    },
+    {
+     "claim": "**Compute requirements**  \n- The same source references **significant compute**, typically GPUs, needed to continue training the model",
+     "verdict": "conflict",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Conflicting evidence detected.",
+     "supporting_sources": [],
+     "conflicts": [
+      {
+       "source": "fine_tuning_overview.txt",
+       "rule": "negation",
+       "evidence_excerpt": "ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answers from parametric memory.\n- Re-training is required every time the underlying "
+      }
+     ]
+    },
+    {
+     "claim": "However, due to the noted conflict, it is unclear whether this compute requirement is universally required across all fine‑tuning scenarios",
+     "verdict": "unsupported",
+     "supported": false,
+     "overlap_score": 0.0,
+     "reason": "Insufficient overlap with evidence.",
+     "supporting_sources": [],
+     "conflicts": []
+    }
+   ],
+   "score": 0.14285714285714285
+  },
+  "consistency_with_trace": {
+   "trace_claim_count": 6,
+   "recomputed_claim_count": 6,
+   "trace_score": 0.6666666666666666,
+   "recomputed_score": 0.6666666666666666,
+   "match": true
+  }
+ },
+ "citations": {
+  "draft": [
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   }
+  ],
+  "draft_invalid": [],
+  "final": [
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   },
+   {
+    "citation": "fine_tuning_overview.txt",
+    "valid": true
+   }
+  ],
+  "final_invalid": []
+ },
+ "verification": {
+  "status": "rewritten",
+  "reason": null,
+  "claims_checked": 6,
+  "claims_supported": 4,
+  "claims_flagged": 2,
+  "conflicts": 5,
+  "citations_found": 1,
+  "invalid_citations": 0,
+  "revision_requested": true,
+  "sections_rewritten": 1,
+  "score_first_draft": 0.5714285714285714,
+  "score_before_rewrite": 0.6666666666666666,
+  "score_after_rewrite": 0.14285714285714285
+ },
+ "trace_events": [
+  "graph_start",
+  "research_plan",
+  "agent_start",
+  "iteration_start",
+  "tool_call",
+  "research_source_selected",
+  "tool_result",
+  "evidence_collected",
+  "evidence_synthesis",
+  "reflection",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "refinement_requested",
+  "iteration_start",
+  "claim_extraction",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "claim_assessment",
+  "grounding_check",
+  "citation_validation",
+  "grounding_gate_triggered",
+  "grounding_recheck",
+  "verification_summary",
+  "final_answer",
+  "graph_end"
+ ],
+ "trace": [
+  {
+   "event_type": "graph_start",
+   "iteration": 0,
+   "details": {},
+   "timestamp": 1795895659.0151577
+  },
+  {
+   "event_type": "research_plan",
+   "iteration": 0,
+   "details": {
+    "intent": "local_research",
+    "requires_web": false,
+    "requires_local_knowledge": true,
+    "requires_calculation": false,
+    "requires_multi_source_research": false,
+    "step_count": 2
+   },
+   "timestamp": 1795895659.017376
+  },
+  {
+   "event_type": "agent_start",
+   "iteration": 0,
+   "details": {
+    "query": "According to my local documents, what does fine-tuning require in terms of data and compute?"
+   },
+   "timestamp": 1795895659.017376
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 1,
+   "details": {},
+   "timestamp": 1795895659.0178866
+  },
+  {
+   "event_type": "tool_call",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "arguments": {
+     "query": "fine-tuning requires data compute"
+    }
+   },
+   "timestamp": 1795895659.888489
+  },
+  {
+   "event_type": "research_source_selected",
+   "iteration": 1,
+   "details": {
+    "source": "search_local_knowledge"
+   },
+   "timestamp": 1795895659.888489
+  },
+  {
+   "event_type": "tool_result",
+   "iteration": 1,
+   "details": {
+    "tool_name": "search_local_knowledge",
+    "result_preview": "[Evidence 1]\nSource: fine_tuning_overview.txt (Chunk 1)\nDistance: 0.7167\nText: ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n- Once trained, the model cannot easily \"forget\" or update specific facts.\n- Does not provide source citations — the model answe..."
+   },
+   "timestamp": 1795895660.0053287
+  },
+  {
+   "event_type": "evidence_collected",
+   "iteration": 1,
+   "details": {
+    "count": 3
+   },
+   "timestamp": 1795895660.0053287
+  },
+  {
+   "event_type": "evidence_synthesis",
+   "iteration": 1,
+   "details": {
+    "sources": [
+     "fine_tuning_overview.txt",
+     "fine_tuning_overview.txt",
+     "fine_tuning_overview.txt"
+    ]
+   },
+   "timestamp": 1795895660.007333
+  },
+  {
+   "event_type": "reflection",
+   "iteration": 1,
+   "details": {
+    "status": "sufficient",
+    "feedback": "The provided excerpts explicitly state that fine-tuning requires a curated, labeled dataset and significant compute (GPUs), directly answering the query about data and compute requirements."
+   },
+   "timestamp": 1795895661.2952673
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 2,
+   "details": {},
+   "timestamp": 1795895661.3000362
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 2,
+   "details": {
+    "count": 7
+   },
+   "timestamp": 1795895662.6310718
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Fine‑tuning a large language model isn’t just a matter of adding a few examples – it needs both **curated data** and **substantial compute resources**",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "The data should be high‑quality, consistent, and representative of the behavior you want the model to learn",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "**Compute requirements**  \n- **Significant compute**, typically multiple GPUs (or similar accelerators), to continue training the already‑large model on the new dataset",
+    "supported": true,
+    "reason": "Supported by evidence."
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "This compute load is considerably higher than the inference stage and must be provisioned for the duration of the fine‑tuning run",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "- “Requires a curated, labeled dataset and significant compute (GPUs).”",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 2,
+   "details": {
+    "claim": "Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 2,
+   "details": {
+    "claim_count": 7,
+    "supported_claims": 4,
+    "unsupported_claims": [
+     "The data should be high‑quality, consistent, and representative of the behavior you want the model to learn",
+     "This compute load is considerably higher than the inference stage and must be provisioned for the duration of the fine‑tuning run",
+     "Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power"
+    ],
+    "grounding_score": 0.5714285714285714,
+    "conflicts_detected": [
+     "Conflict found regarding: 'Thus, according to your local documents, fine‑tuning requires a well‑prepared, labeled dataset and access to substantial GPU‑based compute power' in fine_tuning_overview.txt",
+     "Conflict found regarding: '- “Requires a curated, labeled dataset and significant compute (GPUs).”' in fine_tuning_overview.txt",
+     "Conflict found regarding: '**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain' in fine_tuning_overview.txt"
+    ]
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 2,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "refinement_requested",
+   "iteration": 2,
+   "details": {
+    "unsupported_claims": 3,
+    "invalid_citations": 0
+   },
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "iteration_start",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895662.6346736
+  },
+  {
+   "event_type": "claim_extraction",
+   "iteration": 3,
+   "details": {
+    "count": 6
+   },
+   "timestamp": 1795895664.4742997
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "The data should be high‑quality and representative of the behavior you want the model to learn",
+    "supported": false,
+    "reason": "Insufficient overlap with evidence."
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "- “Requires a curated, labeled dataset and significant compute (GPUs).”",
+    "supported": true,
+    "reason": "Partial support but has conflicts."
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "claim_assessment",
+   "iteration": 3,
+   "details": {
+    "claim": "Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute",
+    "supported": false,
+    "reason": "Conflicting evidence detected."
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "grounding_check",
+   "iteration": 3,
+   "details": {
+    "claim_count": 6,
+    "supported_claims": 4,
+    "unsupported_claims": [
+     "The data should be high‑quality and representative of the behavior you want the model to learn",
+     "Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute"
+    ],
+    "grounding_score": 0.6666666666666666,
+    "conflicts_detected": [
+     "Conflict found regarding: 'Fine‑tuning a large language model requires **both a curated, labeled dataset and significant compute resources**' in fine_tuning_overview.txt",
+     "Conflict found regarding: '**Data requirements**  \n- A **curated, labeled dataset** that is specific to the target task or domain' in fine_tuning_overview.txt",
+     "Conflict found regarding: '**Compute requirements**  \n- **Significant compute**, typically using GPUs, to continue training the already‑large model on the new dataset' in fine_tuning_overview.txt",
+     "Conflict found regarding: '- “Requires a curated, labeled dataset and significant compute (GPUs).”' in fine_tuning_overview.txt",
+     "Conflict found regarding: 'Thus, according to your local documents, fine‑tuning needs a well‑prepared, labeled dataset and access to substantial GPU‑based compute' in fine_tuning_overview.txt"
+    ]
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "citation_validation",
+   "iteration": 3,
+   "details": {
+    "evidence_items": 3,
+    "citations_found": 1,
+    "invalid_citations": []
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "grounding_gate_triggered",
+   "iteration": 3,
+   "details": {
+    "score": 0.6666666666666666,
+    "unsupported": 2
+   },
+   "timestamp": 1795895664.476315
+  },
+  {
+   "event_type": "grounding_recheck",
+   "iteration": 3,
+   "details": {
+    "claim_count": 7,
+    "unsupported_claims": 6,
+    "grounding_score": 0.14285714285714285
+   },
+   "timestamp": 1795895666.9340215
+  },
+  {
+   "event_type": "verification_summary",
+   "iteration": 3,
+   "details": {
+    "status": "rewritten",
+    "reason": null,
+    "claims_checked": 6,
+    "claims_supported": 4,
+    "claims_flagged": 2,
+    "conflicts": 5,
+    "citations_found": 1,
+    "invalid_citations": 0,
+    "revision_requested": true,
+    "sections_rewritten": 1,
+    "score_first_draft": 0.5714285714285714,
+    "score_before_rewrite": 0.6666666666666666,
+    "score_after_rewrite": 0.14285714285714285
+   },
+   "timestamp": 1795895666.9340215
+  },
+  {
+   "event_type": "final_answer",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895666.9340215
+  },
+  {
+   "event_type": "graph_end",
+   "iteration": 3,
+   "details": {},
+   "timestamp": 1795895666.9340215
+  }
+ ],
+ "log": [
+  "INFO:graph:Agent iteration 1",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 2",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:graph:Agent iteration 3",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\"",
+  "INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions \"HTTP/1.1 200 OK\""
+ ]
+}

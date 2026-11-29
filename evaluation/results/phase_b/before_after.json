@@ -1,0 +1,325 @@
+{
+ "before": {
+  "runs_ok": "26/26 (100%)",
+  "failed_or_missing": [],
+  "claims_conflict_draft": "33/164 (20%)",
+  "conflict_instances_by_rule": {
+   "negation": 39,
+   "numeric": 2
+  },
+  "claims_flagged_draft": "112/164 (68%)",
+  "claims_flagged_final": "120/163 (74%)",
+  "answers_with_sources_disagree_text": "5/26 (19%)",
+  "gate_rewrites": "23/26 (88%)",
+  "status_mix": {
+   "Matched to sources": "3/26 (12%)",
+   "Partly verified": "23/26 (88%)",
+   "Check with care": "0/26 (0%)",
+   "Not verified": "0/26 (0%)"
+  },
+  "retrieval_coverage_all_quotes": "16/22 (73%)",
+  "latency_ms": {
+   "p50": 16538.5,
+   "p90": 40946.5,
+   "max": 49648
+  },
+  "llm_calls": {
+   "p50": 5.0,
+   "max": 7,
+   "total": 144
+  },
+  "tokens_prompt_p50": 4205.0,
+  "cost_per_answer_usd": {
+   "p50": 0.0016,
+   "max": 0.00326,
+   "total": 0.0452
+  },
+  "sdk_retries_total": 59,
+  "per_case": {
+   "A01": {
+    "status": "Matched to sources",
+    "ms": 4613,
+    "summary": "Matched to sources — 2 claims checked, all supported · 1 citation matched to sources · keyword match score 100% · 4.6 s"
+   },
+   "A02": {
+    "status": "Partly verified",
+    "ms": 14855,
+    "summary": "Partly verified — 4 claims checked, 2 supported · 2 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 50% → 33% after rewrite · 14.9 s"
+   },
+   "A03": {
+    "status": "Partly verified",
+    "ms": 7924,
+    "summary": "Partly verified — 6 claims checked, 4 supported · 2 couldn’t be matched to the sources · 5 conflicts between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 67% → 14% after rewrite · 7.9 s"
+   },
+   "A04": {
+    "status": "Partly verified",
+    "ms": 38846,
+    "summary": "Partly verified — 11 claims checked, 5 supported · 6 couldn’t be matched to the sources · 1 conflict between sources · 3 sections rewritten to remove or soften them · 3 citations matched to sources · keyword match score 45% → 36% after rewrite · 38.8 s"
+   },
+   "A05": {
+    "status": "Partly verified",
+    "ms": 43047,
+    "summary": "Partly verified — 11 claims checked, 7 supported · 4 couldn’t be matched to the sources · 3 conflicts between sources · 3 sections rewritten to remove or soften them · 5 citations matched to sources · keyword match score 64% → 43% after rewrite · 43.0 s"
+   },
+   "A06": {
+    "status": "Partly verified",
+    "ms": 27322,
+    "summary": "Partly verified — 1 claim checked, 0 supported · 1 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 0% → 100% after rewrite · 27.3 s"
+   },
+   "B01": {
+    "status": "Partly verified",
+    "ms": 13451,
+    "summary": "Partly verified — 5 claims checked, 3 supported · 2 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 60% → 100% after rewrite · 13.5 s"
+   },
+   "B02": {
+    "status": "Partly verified",
+    "ms": 12816,
+    "summary": "Partly verified — 1 claim checked, 0 supported · 1 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 0% → 0% after rewrite · 12.8 s"
+   },
+   "B03": {
+    "status": "Partly verified",
+    "ms": 10508,
+    "summary": "Partly verified — 1 claim checked, 1 supported · 1 conflict between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 100% → 50% after rewrite · 10.5 s"
+   },
+   "B04": {
+    "status": "Matched to sources",
+    "ms": 4478,
+    "summary": "Matched to sources — 5 claims checked, all supported · 1 citation matched to sources · keyword match score 100% · 4.5 s"
+   },
+   "B05": {
+    "status": "Partly verified",
+    "ms": 8712,
+    "summary": "Partly verified — 6 claims checked, 3 supported · 3 couldn’t be matched to the sources · 3 conflicts between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 50% → 29% after rewrite · 8.7 s"
+   },
+   "B06": {
+    "status": "Partly verified",
+    "ms": 14185,
+    "summary": "Partly verified — 5 claims checked, 3 supported · 2 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 60% → 80% after rewrite · 14.2 s"
+   },
+   "B07": {
+    "status": "Partly verified",
+    "ms": 9371,
+    "summary": "Partly verified — 5 claims checked, 3 supported · 2 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 3 citations matched to sources · keyword match score 60% → 50% after rewrite · 9.4 s"
+   },
+   "B08": {
+    "status": "Matched to sources",
+    "ms": 3764,
+    "summary": "Matched to sources — 2 claims checked, all supported · 1 citation matched to sources · keyword match score 100% · 3.8 s"
+   },
+   "B09": {
+    "status": "Partly verified",
+    "ms": 16107,
+    "summary": "Partly verified — 15 claims checked, 8 supported · 7 couldn’t be matched to the sources · 5 conflicts between sources · 2 sections rewritten to remove or soften them · 2 citations matched to sources · keyword match score 53% → 20% after rewrite · 16.1 s"
+   },
+   "B10": {
+    "status": "Partly verified",
+    "ms": 49648,
+    "summary": "Partly verified — 19 claims checked, 4 supported · 15 couldn’t be matched to the sources · 3 sections rewritten to remove or soften them · 3 citations matched to sources · keyword match score 21% → 5% after rewrite · 49.6 s"
+   },
+   "B11": {
+    "status": "Partly verified",
+    "ms": 20502,
+    "summary": "Partly verified — 8 claims checked, 3 supported · 5 couldn’t be matched to the sources · 3 conflicts between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 38% → 20% after rewrite · 20.5 s"
+   },
+   "B12": {
+    "status": "Partly verified",
+    "ms": 21037,
+    "summary": "Partly verified — 8 claims checked, 3 supported · 5 couldn’t be matched to the sources · 8 conflicts between sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 38% → 14% after rewrite · 21.0 s"
+   },
+   "B13": {
+    "status": "Partly verified",
+    "ms": 13428,
+    "summary": "Partly verified — 7 claims checked, 5 supported · 2 couldn’t be matched to the sources · 3 conflicts between sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 71% → 0% after rewrite · 13.4 s"
+   },
+   "B14": {
+    "status": "Partly verified",
+    "ms": 19277,
+    "summary": "Partly verified — 6 claims checked, 3 supported · 3 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 50% → 50% after rewrite · 19.3 s"
+   },
+   "B15": {
+    "status": "Partly verified",
+    "ms": 49020,
+    "summary": "Partly verified — 9 claims checked, 4 supported · 5 couldn’t be matched to the sources · 1 conflict between sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 44% → 30% after rewrite · 49.0 s"
+   },
+   "B16": {
+    "status": "Partly verified",
+    "ms": 16970,
+    "summary": "Partly verified — 9 claims checked, 1 supported · 8 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 11% → 11% after rewrite · 17.0 s"
+   },
+   "B17": {
+    "status": "Partly verified",
+    "ms": 21303,
+    "summary": "Partly verified — 9 claims checked, 2 supported · 7 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 22% → 25% after rewrite · 21.3 s"
+   },
+   "B18": {
+    "status": "Partly verified",
+    "ms": 29120,
+    "summary": "Partly verified — 3 claims checked, 0 supported · 3 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation didn’t match a retrieved source · keyword match score 0% → 0% after rewrite · 29.1 s"
+   },
+   "B19": {
+    "status": "Partly verified",
+    "ms": 26544,
+    "summary": "Partly verified — 3 claims checked, 0 supported · 3 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 0% → 0% after rewrite · 26.5 s"
+   },
+   "B20": {
+    "status": "Partly verified",
+    "ms": 22670,
+    "summary": "Partly verified — 3 claims checked, 0 supported · 3 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 0% → 0% after rewrite · 22.7 s"
+   }
+  }
+ },
+ "after": {
+  "runs_ok": "21/26 (81%)",
+  "failed_or_missing": [
+   "B16",
+   "B17",
+   "B18",
+   "B19",
+   "B20"
+  ],
+  "claims_conflict_draft": "14/137 (10%)",
+  "conflict_instances_by_rule": {
+   "numeric": 1,
+   "negation": 20
+  },
+  "claims_flagged_draft": "66/137 (48%)",
+  "claims_flagged_final": "60/144 (42%)",
+  "answers_with_sources_disagree_text": "6/21 (29%)",
+  "gate_rewrites": "17/21 (81%)",
+  "status_mix": {
+   "Matched to sources": "4/21 (19%)",
+   "Partly verified": "16/21 (76%)",
+   "Check with care": "1/21 (5%)",
+   "Not verified": "0/21 (0%)"
+  },
+  "retrieval_coverage_all_quotes": "19/20 (95%)",
+  "latency_ms": {
+   "p50": 23154.0,
+   "p90": 48527.0,
+   "max": 49760
+  },
+  "llm_calls": {
+   "p50": 5.0,
+   "max": 9,
+   "total": 109
+  },
+  "tokens_prompt_p50": 4715.0,
+  "cost_per_answer_usd": {
+   "p50": 0.00155,
+   "max": 0.00393,
+   "total": 0.0373
+  },
+  "sdk_retries_total": 49,
+  "per_case": {
+   "A01": {
+    "status": "Partly verified",
+    "ms": 8054,
+    "summary": "Partly verified — 3 claims checked, 2 supported · 1 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 67% → 100% after rewrite · 8.1 s"
+   },
+   "A02": {
+    "status": "Matched to sources",
+    "ms": 4138,
+    "summary": "Matched to sources — 2 claims checked, all supported · 1 citation matched to sources · keyword match score 100% · 4.1 s"
+   },
+   "A03": {
+    "status": "Partly verified",
+    "ms": 8217,
+    "summary": "Partly verified — 5 claims checked, 4 supported · 1 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 80% → 80% after rewrite · 8.2 s"
+   },
+   "A04": {
+    "status": "Partly verified",
+    "ms": 49760,
+    "summary": "Partly verified — 13 claims checked, 6 supported · 7 couldn’t be matched to the sources · 3 sections rewritten to remove or soften them · 16 citations matched to sources · keyword match score 46% → 50% after rewrite · 49.8 s"
+   },
+   "A05": {
+    "status": "Partly verified",
+    "ms": 48527,
+    "summary": "Partly verified — 15 claims checked, 11 supported · 4 couldn’t be matched to the sources · 2 sections rewritten to remove or soften them · 6 citations matched to sources · keyword match score 73% → 65% after rewrite · 48.5 s"
+   },
+   "A06": {
+    "status": "Partly verified",
+    "ms": 35667,
+    "summary": "Partly verified — 3 claims checked, 0 supported · 3 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation didn’t match a retrieved source · keyword match score 0% → 50% after rewrite · 35.7 s"
+   },
+   "B01": {
+    "status": "Matched to sources",
+    "ms": 14434,
+    "summary": "Matched to sources — 1 claim checked, all supported · 1 citation matched to sources · keyword match score 100% · 14.4 s"
+   },
+   "B02": {
+    "status": "Partly verified",
+    "ms": 16871,
+    "summary": "Partly verified — 2 claims checked, 1 supported · 1 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 50% → 100% after rewrite · 16.9 s"
+   },
+   "B03": {
+    "status": "Matched to sources",
+    "ms": 3418,
+    "summary": "Matched to sources — 3 claims checked, all supported · 2 citations matched to sources · keyword match score 100% · 3.4 s"
+   },
+   "B04": {
+    "status": "Partly verified",
+    "ms": 5489,
+    "summary": "Partly verified — 4 claims checked, 4 supported · 1 conflict between sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 100% → 100% after rewrite · 5.5 s"
+   },
+   "B05": {
+    "status": "Partly verified",
+    "ms": 10255,
+    "summary": "Partly verified — 5 claims checked, 5 supported · 1 conflict between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 100% → 67% after rewrite · 10.3 s"
+   },
+   "B06": {
+    "status": "Partly verified",
+    "ms": 23154,
+    "summary": "Partly verified — 3 claims checked, 2 supported · 1 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 67% → 50% after rewrite · 23.2 s"
+   },
+   "B07": {
+    "status": "Partly verified",
+    "ms": 14112,
+    "summary": "Partly verified — 5 claims checked, 2 supported · 3 couldn’t be matched to the sources · 1 section rewritten to remove or soften them · 2 citations matched to sources · keyword match score 40% → 67% after rewrite · 14.1 s"
+   },
+   "B08": {
+    "status": "Matched to sources",
+    "ms": 6646,
+    "summary": "Matched to sources — 2 claims checked, all supported · 1 citation matched to sources · keyword match score 100% · 6.6 s"
+   },
+   "B09": {
+    "status": "Partly verified",
+    "ms": 44959,
+    "summary": "Partly verified — 11 claims checked, 5 supported · 6 couldn’t be matched to the sources · 2 sections rewritten to remove or soften them · 3 citations matched to sources · keyword match score 45% → 78% after rewrite · 45.0 s"
+   },
+   "B10": {
+    "status": "Partly verified",
+    "ms": 42265,
+    "summary": "Partly verified — 14 claims checked, 9 supported · 5 couldn’t be matched to the sources · 2 sections rewritten to remove or soften them · 4 citations matched to sources · keyword match score 64% → 57% after rewrite · 42.3 s"
+   },
+   "B11": {
+    "status": "Partly verified",
+    "ms": 26971,
+    "summary": "Partly verified — 8 claims checked, 5 supported · 3 couldn’t be matched to the sources · 1 conflict between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 62% → 56% after rewrite · 27.0 s"
+   },
+   "B12": {
+    "status": "Partly verified",
+    "ms": 47825,
+    "summary": "Partly verified — 16 claims checked, 8 supported · 8 couldn’t be matched to the sources · 7 conflicts between sources · 2 sections rewritten to remove or soften them · 1 citation matched to sources · keyword match score 50% → 53% after rewrite · 47.8 s"
+   },
+   "B13": {
+    "status": "Partly verified",
+    "ms": 33094,
+    "summary": "Partly verified — 11 claims checked, 4 supported · 7 couldn’t be matched to the sources · 2 conflicts between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 36% → 54% after rewrite · 33.1 s"
+   },
+   "B14": {
+    "status": "Partly verified",
+    "ms": 34396,
+    "summary": "Partly verified — 4 claims checked, 2 supported · 2 couldn’t be matched to the sources · 3 conflicts between sources · 1 section rewritten to remove or soften them · 1 citation matched to sources · keyword match score 50% → 0% after rewrite · 34.4 s"
+   },
+   "B15": {
+    "status": "Check with care",
+    "ms": 48795,
+    "summary": "Check with care — 7 claims checked, 4 supported · 3 couldn’t be matched to the sources · 2 citations matched to sources · keyword match score 57% · 48.8 s"
+   }
+  }
+ },
+ "price_per_M": [
+  0.15,
+  0.6
+ ]
+}
