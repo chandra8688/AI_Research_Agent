@@ -114,21 +114,36 @@ def detect_conflict(claim: str, evidence_text: str) -> bool:
         if shared >= 2 and shared / len(c_tok) >= 0.5:
             return True
 
+    # Negation rule, checked one evidence sentence at a time: the negation and the
+    # claim's key words must sit in the SAME sentence. Checking the whole chunk let an
+    # unrelated "cannot" elsewhere in the chunk turn an exact quote into a "conflict".
     negations = ["does not", "is not", "cannot", "will not"]
+    sentences = [s for s in _split_sentences(evidence_lower) if s]
     for neg in negations:
-        if neg in claim_lower and neg not in evidence_lower:
-            affirm = claim_lower.replace(neg, "").strip()
-            c_tok = get_meaningful_tokens(affirm)
-            e_tok = get_meaningful_tokens(evidence_lower)
-            if len(c_tok) > 0 and len(c_tok.intersection(e_tok)) / len(c_tok) >= 0.4:
+        if neg in claim_lower:
+            if neg in evidence_lower:
+                continue  # both negate: not a contradiction (unchanged from before)
+            # Claim negates, evidence never does; conflict if one evidence sentence states it.
+            c_tok = get_meaningful_tokens(claim_lower.replace(neg, ""))
+            if c_tok and any(_share(c_tok, s) >= 0.4 for s in sentences):
                 return True
-        elif neg in evidence_lower and neg not in claim_lower:
+        else:
+            # Evidence negates; conflict if the negating sentence is about the claim.
             c_tok = get_meaningful_tokens(claim_lower)
-            e_tok = get_meaningful_tokens(evidence_lower.replace(neg, ""))
-            if len(c_tok) > 0 and len(c_tok.intersection(e_tok)) / len(c_tok) >= 0.4:
+            if c_tok and any(neg in s and _share(c_tok, s.replace(neg, "")) >= 0.4 for s in sentences):
                 return True
-                
+
     return False
+
+
+def _split_sentences(text: str) -> list[str]:
+    """Sentences and list items: split on . ! ? followed by space, and on line breaks."""
+    return [s.strip() for s in re.split(r'(?<=[.!?])\s+|\n+', text)]
+
+
+def _share(claim_tokens: Set[str], sentence: str) -> float:
+    """Fraction of the claim's meaningful tokens that appear in the sentence."""
+    return len(claim_tokens & get_meaningful_tokens(sentence)) / len(claim_tokens)
 
 def assess_claims(claims: list[str], evidence: list[EvidenceItem]) -> ResearchQualityReport:
     assessments = []

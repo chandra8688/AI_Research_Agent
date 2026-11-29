@@ -500,6 +500,54 @@ class TestConflictDetection(unittest.TestCase):
             "Toyota plans solid-state batteries by 2027",
             "Toyota plans to launch solid-state batteries in 2028"))
 
+    # Negation rule: real false positives from the Phase A baseline eval
+    # (evaluation/results/baseline on eval/baseline; the judge labelled each "not a real conflict").
+    # A negation elsewhere in the chunk must not turn a supported claim into a conflict.
+
+    FT_CHUNK_1 = ('ain-specific behavior.\n- Requires a curated, labeled dataset and significant compute (GPUs).\n'
+                  '- Once trained, the model cannot easily "forget" or update specific facts.\n'
+                  '- Does not provide source citations — the model answers from parametric memory.\n'
+                  '- Re-training is required every time the underlying knowledge needs to change.')
+    FT_CHUNK_2 = ('ability (e.g., code generation in a proprietary language, customer-service tone) rather than '
+                  'access to a specific knowledge base.\n\nWhen to choose fine-tuning over RAG:\n'
+                  '- The task is well-defined and unlikely to change frequently.\n- The dataset is static and curated.\n'
+                  '- Inference latency is critical and real-time retrieval is not acceptable.')
+    # Excerpt from Wikipedia, "Newton's laws of motion" (CC BY-SA 4.0), as chunked in the eval corpus.
+    NEWTON_CHUNK = ('xerts a force on a second body, the second body is also exerting a force on the first body, of '
+                    'equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like '
+                    '"action equals reaction" might have caused confusion among generations of students: the '
+                    '"action" and "reaction" apply to different bodies. For example, consider a book at rest on a '
+                    'table. The Earth\'s gravity pulls down upon the book. The "reaction" to that "action" is not '
+                    'the support force from the table holding')
+
+    def test_exact_quote_is_not_conflict_when_negation_is_in_another_sentence(self):
+        # Baseline A03: the claim quotes the chunk word for word; "cannot" / "does not" are in other bullets.
+        from quality import detect_conflict
+        self.assertFalse(detect_conflict(
+            "Requires a curated, labeled dataset and significant compute (GPUs)", self.FT_CHUNK_1))
+        self.assertFalse(detect_conflict(
+            "A curated, labeled dataset that is specific to the target task or domain", self.FT_CHUNK_1))
+
+    def test_heading_fragment_is_not_conflict(self):
+        # Baseline A05: a heading fragment vs a chunk whose last bullet says "is not acceptable".
+        from quality import detect_conflict
+        self.assertFalse(detect_conflict("**Choosing fine‑tuning vs", self.FT_CHUNK_2))
+
+    def test_third_law_is_not_conflict_with_unrelated_negated_sentence(self):
+        # Baseline B03: correct statement of Newton's third law vs "... is not the support force ...".
+        from quality import detect_conflict
+        self.assertFalse(detect_conflict(
+            "Newton’s third law states that whenever two bodies interact, each exerts a force on the other "
+            "that has the same magnitude but opposite direction", self.NEWTON_CHUNK))
+
+    def test_negation_in_the_same_sentence_is_still_a_conflict(self):
+        # The rule is tightened, not removed: same-sentence contradictions are still caught.
+        from quality import detect_conflict
+        self.assertTrue(detect_conflict(
+            "Fine-tuning provides source citations for its answers", self.FT_CHUNK_1))
+        self.assertTrue(detect_conflict(
+            "Real-time retrieval is acceptable when inference latency is critical", self.FT_CHUNK_2))
+
 
 class TestEmbedderCaching(unittest.TestCase):
 
