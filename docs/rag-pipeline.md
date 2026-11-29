@@ -77,12 +77,12 @@ tools.py  search_local_knowledge(query)
     - Checks store.count() -- returns error if empty
          |
          v
-rag/store.py  FallbackVectorStore.search(query_embedding, k=3)
+rag/store.py  FallbackVectorStore.search(query_embedding, k=retrieval_final_k)
     - Calls ChromaStore.search() as primary
     - If ChromaStore raises RetryableRetrievalError, falls back to PineconeStore
          |
          v
-rag/chroma_store.py  ChromaStore.search(query_embedding, k=3)
+rag/chroma_store.py  ChromaStore.search(query_embedding, k=retrieval_final_k)
     - Queries the ChromaDB collection for the k nearest neighbours
     - Returns list of Document objects with metadata (source, chunk_index, distance)
          |

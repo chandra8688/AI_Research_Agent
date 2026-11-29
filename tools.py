@@ -54,6 +54,7 @@ def search_local_knowledge(query: str) -> str:
         from rag.loader import Document
         from rag.embedder import embed_chunks
         from rag.store import get_vector_store
+        from config import settings
         
         # We need a quick dummy chunk to embed the query since embed_chunks expects a list of Documents
         query_chunk = Document(content=query.strip(), metadata={})
@@ -66,7 +67,8 @@ def search_local_knowledge(query: str) -> str:
         if store.count() == 0:
             return "Error: local vector database is empty. No documents available to search."
             
-        results = store.search(query_embedding[0], k=3)
+        # How many chunks to return comes from config (RETRIEVAL_FINAL_K), capped at the store size.
+        results = store.search(query_embedding[0], k=max(1, min(settings.retrieval_final_k, store.count())))
         if not results:
             return "No relevant local documents found for the given query."
             

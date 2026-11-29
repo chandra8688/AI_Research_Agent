@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     # Retrieval Fusion Configuration
     retrieval_fusion_enabled: bool = False
     retrieval_fusion_top_k: int = 5
-    retrieval_final_k: int = 3
+    retrieval_final_k: int = 6  # chunks returned per local search (and after fusion)
     
     # Agent/API Constraints
     max_message_length: int = 10000

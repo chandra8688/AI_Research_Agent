@@ -108,7 +108,7 @@ Three tools are registered:
 | Tool | Function | What it does |
 |---|---|---|
 | `search_web` | `tools.py:search_web` | DuckDuckGo text search via `ddgs`; returns up to 10 results |
-| `search_local_knowledge` | `tools.py:search_local_knowledge` | Embeds query, searches ChromaDB, returns top-3 chunks |
+| `search_local_knowledge` | `tools.py:search_local_knowledge` | Embeds query, searches ChromaDB, returns the top `retrieval_final_k` chunks (default 6) |
 | `calculate_product` | `tools.py:calculate_product` | Integer multiplication |
 
 `TOOL_REGISTRY` in `agent.py` maps tool name strings to callables. `FUNCTION_DECLARATIONS` defines the JSON schema sent to the LLM provider.
@@ -213,4 +213,4 @@ All configuration is in `config.py` via `pydantic-settings`:
 | `vector_db_fallback_enabled` | `True` | Enable Pinecone fallback if Chroma fails |
 | `retrieval_fusion_enabled` | `False` | Enable dual-backend retrieval fusion |
 | `retrieval_fusion_top_k` | 5 | Candidates fetched per backend in fusion mode |
-| `retrieval_final_k` | 3 | Final number of results after fusion |
+| `retrieval_final_k` | 6 | Chunks returned per local search (and the final number after fusion) |

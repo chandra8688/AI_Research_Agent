@@ -305,7 +305,7 @@ A `FallbackVectorStore` wraps primary + fallback backends. If the primary raises
 A `FusionVectorStore` is also implemented (enabled via `RETRIEVAL_FUSION_ENABLED=true`). It queries both Chroma and Pinecone in parallel and merges results using Reciprocal Rank Fusion (see Section 12). This mode is **not enabled by default** in the V1.0 production deployment.
 
 ### Retrieval (`tools.py:search_local_knowledge`)
-At query time, the user's query is embedded using the same `embed_chunks()` function (via a single-item list), and `store.search(query_embedding, k=3)` is called. The top 3 results by L2 distance are returned with distance scores in metadata.
+At query time, the user's query is embedded using the same `embed_chunks()` function (via a single-item list), and `store.search(query_embedding, k=settings.retrieval_final_k)` is called (default 6, capped at the number of stored chunks). The top results by L2 distance are returned with distance scores in metadata.
 
 ### Build-time Initialisation
 The `Dockerfile` runs `python scripts/build_rag.py` as a `RUN` layer during `docker build`. This loads and embeds all documents before the container is deployed. At runtime, `api_server.py`'s startup event logs the configuration but does not re-initialise the RAG — it is already initialised.
