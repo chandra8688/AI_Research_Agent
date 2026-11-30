@@ -80,12 +80,14 @@ In A01's after-run, the extra flagged claim is a generic sentence the model adde
 
 ## Demo repeat attempt on 2026-11-29: all failed (`phase_b/demo/`)
 
-The A01/A06 ×3 repeat script was stopped at about 12:53, but stopping it killed only the outer shell, not its Python processes. Those kept running for about 1.5 hours:
+The A01/A06 ×3 repeat script was stopped at about 12:53, but the stop did not work: the whole script ran to its end (12:54 to 14:29:57, per its log and call times):
 - All **12 runs failed** on Groq's tokens-per-day limit (errors show "Used" between 198,966 and 199,947 of 200,000).
 - Before failing, **38 calls succeeded and consumed 16,948 tokens** from the quota the live site shares.
 - The files are kept as the record. They contain no usable results.
 
-**Lesson:** after stopping a background script, check for leftover `python.exe` processes, because child processes can outlive their parent.
+The re-judge loop had the same problem: it was reported as stopped at about 14:52 and ran until 18:46 (Gemini only, no Groq calls). A check at about 14:57 that found nothing running had missed it.
+
+**Lesson:** after stopping a background script, check for leftover shell and `python.exe` processes, and confirm that its log has stopped growing.
 
 ## Still to do (planned for 2026-11-30, not today)
 

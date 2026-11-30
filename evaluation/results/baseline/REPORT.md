@@ -3,6 +3,7 @@
 - **Branch:** `eval/baseline`, not merged. The app code under test is master `6378b73`.
 - **Run:** 2026-11-29, 26 questions, one run each.
 - **Judge:** an independent LLM, gemini-3.7-flash at temperature 0. It has scored **22 of 26** cases so far. **B05, B18, B19 and B20 are not judged yet** (Gemini's free daily quota; see Limits). They are listed as pending everywhere below, never dropped.
+- **Correction (30 November):** B05 was in fact judged by gemini-3.7-flash at about 14:56 on 29 November, by a retry loop that kept running after it was reported as stopped. The metrics here were computed before that, so they still cover 22 cases and leave B05 out; wherever this report calls B05 not judged, read "judged, not yet included". B18, B19 and B20 had no judgement.
 - **Evidence labels:** **Confirmed** = computed from the run or judge files. **Inference** = my reasoning. **Unknown** = not measured.
 
 ---
@@ -172,7 +173,7 @@ Notes:
 - **The judge is one LLM** (gemini-3.7-flash, temperature 0). It sees the reference answer and the full corpus.
   - Its first pass lost 22 cases to a network drop and was re-run.
   - B05–B07 were first judged by a fallback model; those results are archived in `judge/superseded/` and re-judged with the same model as the rest.
-  - The 40-claim human check is labelled (`my_supported_by_retrieved` only). It matches the judge on 18 of 35 claims (kappa 0.04), so the judge's claim-level labels are unreliable (see Hand-label check). 5 claims had no judge label at that point (H06, H12, H21, H34, H36).
+  - The 40-claim human check is labelled (`my_supported_by_retrieved` only). It matches the judge on 18 of 35 claims (kappa 0.04), so the judge's claim-level labels are unreliable (see Hand-label check). 5 claims are not in the comparison (H06, H12, H21, H34, H36): B05's two (H06, H12) had been judged but not included, the other three had no judgement.
 - **Corpus B is not deployed.** Three Wikipedia excerpts (CC BY-SA 4.0) stand in for textbook content; OpenStax was rejected on licence grounds. Their formulas are flattened text, which inflates false flags on formulas.
 - **Forced phrasing:** every question starts "According to my … documents" so that it reaches local search.
 - **Free tier everywhere:**
