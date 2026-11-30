@@ -12,7 +12,7 @@
 
 I asked the research assistant 26 questions about two small sets of documents: the two live documents on RAG and fine-tuning, and three Wikipedia physics articles.
 
-**Its first drafts are good.** The independent judge rated 21 of 22 drafts correct.
+**Its first drafts are good.** The AI judge (gemini-3.7-flash) rated 21 of 22 drafts correct.
 
 **The automatic fact-check and rewrite step then made half of them worse.** After the rewrite only 11 of 22 answers were fully correct, and answers containing a false statement went from 2 to 11. The step is meant to catch statements the documents don't support. But it checks by matching keywords, so:
 - It over-flags. The judge puts it at 64 of 98 flagged statements actually supported; in my own blind sample it was 17 of 27. The judge's claim-level labels are unreliable (they match mine 18 of 35 times, kappa 0.04), so don't quote the 64/98 as exact.
@@ -44,7 +44,7 @@ Claims are the answer drafts *before* the rewrite unless a row says otherwise. "
 | 2 | **False-conflict rate** (judge: not a real contradiction) | **63/63 (100%)**: negation rule 61/61, numeric rule 2/2 | Confirmed |
 | 3 | Answers with ≥1 not-supported claim, draft → final | 14/22 → 15/22 | Confirmed |
 | 3b | Answers with ≥1 factually wrong claim, draft → final | **2/22 → 11/22** | Confirmed |
-| 3c | Answers judged correct, draft → final | **21/22 → 11/22** | Confirmed |
+| 3c | **AI judge:** answers judged correct, draft → final | **21/22 → 11/22** | Confirmed |
 | 4 | Did the rewrite help? | **No.** It ran on 19 judged answers. Not-supported claims went from 50 to 77. Fewer after the rewrite in 3/19, none left in 4/19. Median keyword score 0.50 → 0.30 | Confirmed |
 | 5 | Retrieval coverage (every reference passage retrieved, k=3) | 16/22 (73%); at least one passage: 18/22 (82%). Misses: A02, A04, A05, B14, B15, B17 | Confirmed |
 | 6 | Unanswerable questions (4) | Judged: A06 correct and declines (1/1). B18–B20: the text declines in all 3, judge pending | Confirmed (A06); Inference (B18–B20) |
@@ -88,8 +88,40 @@ How far this goes:
 - Low agreement shows the two sets of labels don't match. By itself it doesn't show which one is wrong: there is one human labeller, no second human and no notes.
 - 17/27 is a small stratified sample. Weighted to the real mix of flagged claims (33 conflict, 79 unsupported), it is about 59%.
 - **What rests on the judge's claim-level labels:** rows 1 to 1d, 3 and 4 of the metrics table, and cause 2 in the diagnosis. Read those as one LLM judge's estimate.
-- **What this did not test:** the judge's answer-level verdicts (21/22 → 11/22). A blind draft-vs-final comparison for those is prepared (`blind_compare.md`) and not done yet.
+- **What this did not test:** the judge's answer-level verdicts (21/22 → 11/22). See "My blind comparison" for a separate check that compares the two versions directly.
 - **Blindness:** H16 had been quoted in PHASE_B_PLAN.md and PR #6 before labelling (it agrees with the judge). H05 was changed from yes to partial after the comparison with the judge had been shown. The figures above are the first pass; the current file gives 18/35, kappa 0.06, and the same 17/27.
+
+---
+
+## My blind comparison (30 November 2026)
+
+This is separate from the AI judge's 21/22 → 11/22. The AI judge gave each answer a verdict (correct or not). Here I picked which of two answers I'd rather a student saw, without being told which was the draft. One can't be converted into the other.
+
+| My choice | All 22 | 19 pairs that differ | 11 with no giveaway phrase | 7 with no giveaway and not listed as harmed in this report |
+|---|---|---|---|---|
+| **Draft better** | **17/22** | **17/19** | 9/11 | 5/7 |
+| Rewrite better | 1/22 (B14) | 1/19 | 1/11 | 1/7 |
+| Same | 4/22 | 1/19 (A06) | 1/11 | 1/7 |
+
+A01, B04 and B08 are identical pairs, because the rewrite never changed them.
+
+**Against the AI judge's answer-level verdicts:** 15/22 the same (12 of the 19 pairs that differ). The judge gave verdicts, not preferences, so its preference is derived: the better `correct` label, then no wrong fact. On that basis it has draft better 11/22, rewrite better 1/22, same 10/22. All 11 of its "draft better" cases are also mine. The 7 differences:
+
+| Case | Me | AI judge (derived) | Judge: draft | Judge: rewrite |
+|---|---|---|---|---|
+| B01 | draft | rewrite | correct, has a wrong fact | correct |
+| B03, B06, B16, B17 | draft | same | correct | correct |
+| A02 | draft | same | partial, has a wrong fact | partial, has a wrong fact |
+| B14 | rewrite | same | correct | correct |
+
+On the judge's `correct` label alone there are 8 differences: the same 7 plus B13, which the judge calls correct in both versions (with a wrong fact in the rewrite).
+
+**How blind it was:**
+- Marked as remembered: none of the 22 notes says so.
+- The rewrite gives itself away in 8 pairs, with "sources disagree", "conflicting", "differing" or "disputed" wording that the draft doesn't have: A03, A05, B03, B09, B11, B12, B13, B15. I chose the draft in all 8.
+- 11 cases are listed as harmed in this report, which I had read before choosing: A03, A04, A05, B02, B07, B09, B10, B11, B12, B13, B15. I chose the draft in all 11.
+- The sheet (14,291 words) was created at 13:30:25 and the completed choices were saved at 13:40:55.
+- One person, one pass, 22 cases.
 
 ---
 

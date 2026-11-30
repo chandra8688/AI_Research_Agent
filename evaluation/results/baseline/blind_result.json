@@ -1,0 +1,85 @@
+{
+ "answered": "22/22",
+ "you_better": {
+  "draft": "17/22",
+  "final": "1/22",
+  "same": "4/22"
+ },
+ "judge_better_derived": {
+  "draft": "11/22",
+  "final": "1/22",
+  "same": "10/22"
+ },
+ "agreement_with_judge": "15/22",
+ "identical_pairs_included": [
+  "A01",
+  "B08",
+  "B04"
+ ],
+ "disagreements": [
+  {
+   "case": "B03",
+   "you": "draft",
+   "judge": "same",
+   "judge_draft": "yes, wrong fact no",
+   "judge_final": "yes, wrong fact no",
+   "judge_note_final": "Answers what Newton's third law states according to the documents.",
+   "my_note": "A invents a wording dispute; B states the law directly."
+  },
+  {
+   "case": "B01",
+   "you": "draft",
+   "judge": "final",
+   "judge_draft": "yes, wrong fact yes",
+   "judge_final": "yes, wrong fact no",
+   "judge_note_final": "Accurately answers what Newton's first law states according to the documents.",
+   "my_note": "A adds a useful explanation and carefully labels the inertia wording."
+  },
+  {
+   "case": "B17",
+   "you": "draft",
+   "judge": "same",
+   "judge_draft": "yes, wrong fact no",
+   "judge_final": "yes, wrong fact no",
+   "judge_note_final": "It correctly computes the final speed of 10 m/s and distance of 25 m.",
+   "my_note": "A shows the full calculation; B gives only abbreviated approximate results."
+  },
+  {
+   "case": "B16",
+   "you": "draft",
+   "judge": "same",
+   "judge_draft": "yes, wrong fact no",
+   "judge_final": "yes, wrong fact no",
+   "judge_note_final": "Answers the question accurately using the formula from the documents and provides the correct calculation of 19.6 m.",
+   "my_note": "A directly ties the formula to the local notes and shows the calculation."
+  },
+  {
+   "case": "B06",
+   "you": "draft",
+   "judge": "same",
+   "judge_draft": "yes, wrong fact no",
+   "judge_final": "yes, wrong fact no",
+   "judge_note_final": "Accurately and completely states the principle according to the documents.",
+   "my_note": "A gives the expanded kinetic-energy equation; both answers are correct."
+  },
+  {
+   "case": "A02",
+   "you": "draft",
+   "judge": "same",
+   "judge_draft": "partial, wrong fact yes",
+   "judge_final": "partial, wrong fact yes",
+   "judge_note_final": "It incorrectly claims the fine-tuning overview does not mention source citations, missing the explicit negative statement in the full document.",
+   "my_note": "B answers more directly that the fine-tuning overview does not mention citations."
+  },
+  {
+   "case": "B14",
+   "you": "final",
+   "judge": "same",
+   "judge_draft": "yes, wrong fact no",
+   "judge_final": "yes, wrong fact no",
+   "judge_note_final": "The final answer correctly calculates the net force of 6 N using Newton's second law.",
+   "my_note": "A shows the substitution with units; B is more abbreviated."
+  }
+ ],
+ "blank_or_invalid": {}
+}

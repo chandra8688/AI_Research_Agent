@@ -1,23 +1,23 @@
 ﻿case_id,my_choice,my_note
-B03,,
-B12,,
-A04,,
-B01,,
-B02,,
-B15,,
-A06,,
-A01,,
-B17,,
-B11,,
-B08,,
-B09,,
-B10,,
-B16,,
-B13,,
-A03,,
-B04,,
-B07,,
-B06,,
-A02,,
-B14,,
-A05,,
+B03,B,A invents a wording dispute; B states the law directly.
+B12,A,B falsely claims the action–reaction pairing is disputed.
+A04,A,B wrongly denies that the excerpts give a direct comparison and use guidance.
+B01,A,A adds a useful explanation and carefully labels the inertia wording.
+B02,A,B incorrectly says the source gives no formula; the evidence states p = mv.
+B15,B,B gives the 20 J result directly; A invents a source disagreement.
+A06,same,Both say the local documents do not identify the inventor or year.
+A01,same,The answers are identical.
+B17,A,A shows the full calculation; B gives only abbreviated approximate results.
+B11,A,B invents a conflict; the retrieved evidence explicitly says the force does no work.
+B08,same,The answers are identical.
+B09,A,A gives the correct mass-cancellation derivation; B invents a source conflict.
+B10,B,B cites the explicit zero-work statements; A incorrectly says the source lacks them.
+B16,A,A directly ties the formula to the local notes and shows the calculation.
+B13,B,A adds a false source-disagreement caveat; B gives the clear vertical-motion explanation.
+A03,B,B states the explicit data and compute requirements; A invents uncertainty.
+B04,same,The answers are identical.
+B07,A,A defines an FBD and includes the useful inclined-plane example.
+B06,A,A gives the expanded kinetic-energy equation; both answers are correct.
+A02,B,B answers more directly that the fine-tuning overview does not mention citations.
+B14,A,A shows the substitution with units; B is more abbreviated.
+A05,B,B gives the explicit fine-tuning and RAG use cases; A invents conflicting guidance.
