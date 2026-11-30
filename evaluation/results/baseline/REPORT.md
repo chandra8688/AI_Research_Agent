@@ -14,7 +14,7 @@ I asked the research assistant 26 questions about two small sets of documents: t
 **Its first drafts are good.** The independent judge rated 21 of 22 drafts correct.
 
 **The automatic fact-check and rewrite step then made half of them worse.** After the rewrite only 11 of 22 answers were fully correct, and answers containing a false statement went from 2 to 11. The step is meant to catch statements the documents don't support. But it checks by matching keywords, so:
-- Two out of three statements it flags are in fact supported (64 of 98).
+- It over-flags. The judge puts it at 64 of 98 flagged statements actually supported; in my own blind sample it was 17 of 27. The judge's claim-level labels are unreliable (they match mine 18 of 35 times, kappa 0.04), so don't quote the 64/98 as exact.
 - Every "contradiction" it reported was false (63 of 63).
 
 The rewrite then "fixes" correct answers. It invents disagreements between sources, or says the documents don't cover something they do.
@@ -36,7 +36,7 @@ Claims are the answer drafts *before* the rewrite unless a row says otherwise. "
 | # | Metric | Result | Label |
 |---|---|---|---|
 | 1 | Checker vs judge, claim level (149 claims, 22 cases) | see confusion matrix below | Confirmed |
-| 1a | **False-flag rate**: flagged by the checker but supported by the chunks | **64/98 (65%)** | Confirmed |
+| 1a | **False-flag rate**: flagged by the checker but supported by the chunks | **64/98 (65%)** by the judge; 17/27 (63%) by my labels | Judge estimate (see Hand-label check) |
 | 1b | **Miss rate**: passed by the checker but not supported | 16/51 (31%); counting only `no`: 5/51 (10%) | Confirmed |
 | 1c | Precision of "flagged" | 34/98 (35%) | Confirmed |
 | 1d | Recall of "flagged" | 34/50 (68%) | Confirmed |
@@ -65,6 +65,33 @@ Claims are the answer drafts *before* the rewrite unless a row says otherwise. "
 
 ---
 
+## Hand-label check (30 November 2026)
+
+**The judge's claim-level labels are unreliable; my labels show the checker over-flags.**
+
+I labelled 40 draft claims (`my_supported_by_retrieved` only) without seeing the judge's labels or the checker's verdicts. 35 of them have a judge label.
+
+| Comparison with the judge | Result |
+|---|---|
+| Same label (yes / partial / no) | **18/35 (51%), Cohen's kappa 0.04** (about chance) |
+| Same, yes vs not yes | 20/35 (57%), kappa 0.07 |
+| By checker verdict | conflict 7/12, supported 8/13, unsupported 3/10 |
+
+| My labels only, all 40 claims | Yes | Partial | No |
+|---|---|---|---|
+| Flagged by the checker (conflict + unsupported), 27 | **17/27 (63%)** | 9/27 | 1/27 |
+| Conflict group alone, 14 | 10/14 | 4/14 | 0/14 |
+| Unsupported group alone, 13 | 7/13 | 5/13 | 1/13 |
+
+How far this goes:
+- Low agreement shows the two sets of labels don't match. By itself it doesn't show which one is wrong: there is one human labeller, no second human and no notes.
+- 17/27 is a small stratified sample. Weighted to the real mix of flagged claims (33 conflict, 79 unsupported), it is about 59%.
+- **What rests on the judge's claim-level labels:** rows 1 to 1d, 3 and 4 of the metrics table, and cause 2 in the diagnosis. Read those as one LLM judge's estimate.
+- **What this did not test:** the judge's answer-level verdicts (21/22 → 11/22). A blind draft-vs-final comparison for those is prepared (`blind_compare.md`) and not done yet.
+- **Blindness:** H16 had been quoted in PHASE_B_PLAN.md and PR #6 before labelling (it agrees with the judge). H05 was changed from yes to partial after the comparison with the judge had been shown. The figures above are the first pass; the current file gives 18/35, kappa 0.06, and the same 17/27.
+
+---
+
 ## The 5 worst cases
 
 In every one of these, the draft was correct and the rewrite made it worse.
@@ -89,7 +116,7 @@ A "bad outcome" here means the draft was correct but the final answer got worse,
    - Fix 1 (shipped) narrows the rule to one sentence. Offline, 33 conflict verdicts become 10 out of 164 claims, with **no real conflict lost** (the judge found none among the 30 it labelled). 9 judged-false conflict instances remain: Markdown inside the negation, and paraphrases.
 
 2. **The keyword checker can't recognise support: 14 cases** have at least one correct claim flagged as unsupported (A02, A04, A05, A06, B01, B02, B06, B09, B10, B11, B14, B15, B16, B17). Confirmed.
-   - Overall, 64 of 98 flagged claims are supported.
+   - Overall, 64 of 98 flagged claims are supported according to the judge, and 17 of 27 in my own blind sample (see Hand-label check). The 14-case count uses the judge's claim labels.
    - **43 of the flagged claims (in 12 cases) aren't claims at all**: headings, table rows, LaTeX formulas, short fragments. They can never match the chunk text, because the eval corpus stores formulas flattened (e.g. "12at2"). That last point is partly an artefact of the Wikipedia corpus (Inference).
 
 3. **The rewrite step turns "couldn't match" into false statements about the documents: 5 cases.** Confirmed.
@@ -145,7 +172,7 @@ Notes:
 - **The judge is one LLM** (gemini-3.7-flash, temperature 0). It sees the reference answer and the full corpus.
   - Its first pass lost 22 cases to a network drop and was re-run.
   - B05–B07 were first judged by a fallback model; those results are archived in `judge/superseded/` and re-judged with the same model as the rest.
-  - The 40-claim human check (`human_check.csv`, blind) is **not labelled yet**, so the judge's agreement with a human is Unknown. 35 of the 40 claims have judge labels; 5 are pending (H06, H12, H21, H34, H36).
+  - The 40-claim human check is labelled (`my_supported_by_retrieved` only). It matches the judge on 18 of 35 claims (kappa 0.04), so the judge's claim-level labels are unreliable (see Hand-label check). 5 claims had no judge label at that point (H06, H12, H21, H34, H36).
 - **Corpus B is not deployed.** Three Wikipedia excerpts (CC BY-SA 4.0) stand in for textbook content; OpenStax was rejected on licence grounds. Their formulas are flattened text, which inflates false flags on formulas.
 - **Forced phrasing:** every question starts "According to my … documents" so that it reaches local search.
 - **Free tier everywhere:**

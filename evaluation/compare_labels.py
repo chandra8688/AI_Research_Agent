@@ -3,7 +3,7 @@
 Reads evaluation/results/baseline/human_check.csv (your my_* columns) and
 judge_labels_for_human_check.csv, and prints / writes agreement:
 overall %, per label value, a confusion table, and every disagreement.
-Rows you left blank are reported as unlabelled and excluded from the rates.
+Rows you left blank, and claims the judge has not scored yet, are listed and excluded from the rates.
 
 Usage: python evaluation/compare_labels.py
 Output: evaluation/results/baseline/label_agreement.json
@@ -37,7 +37,8 @@ def main():
     human, judge = read("human_check.csv"), read("judge_labels_for_human_check.csv")
     report = {}
     for mine, theirs, allowed in FIELDS:
-        pairs, disagreements, unlabelled, invalid = [], [], [], []
+        pairs, disagreements, unlabelled, invalid, not_judged = [], [], [], [], []
+        groups = {}
         for cid, h in human.items():
             hv = (h.get(mine) or "").strip().lower()
             jv = (judge[cid][theirs] or "").strip().lower()
@@ -47,7 +48,13 @@ def main():
             if hv not in allowed:
                 invalid.append({"claim_id": cid, "value": hv})
                 continue
+            if not jv:  # the judge has not scored this case yet: not a disagreement
+                not_judged.append(cid)
+                continue
             pairs.append((hv, jv))
+            g = groups.setdefault(judge[cid]["checker_verdict"], {"judged": 0, "agree": 0})
+            g["judged"] += 1
+            g["agree"] += hv == jv
             if hv != jv:
                 disagreements.append({"claim_id": cid, "case_id": h["case_id"], "claim": h["claim_text"][:200],
                                       "human": hv, "judge": jv, "judge_note": judge[cid]["judge_note"],
@@ -63,12 +70,14 @@ def main():
             "cohen_kappa": cohen_kappa(pairs),
             "per_human_label": per_value,
             "confusion_human_vs_judge": {f"{a}|{b}": n for (a, b), n in sorted(Counter(pairs).items())},
+            "by_checker_verdict": {k: f"{g['agree']}/{g['judged']}" for k, g in sorted(groups.items())},
+            "not_judged_yet": not_judged,
             "unlabelled": unlabelled, "invalid_values": invalid, "disagreements": disagreements,
         }
     out = os.path.join(RES, "label_agreement.json")
     json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for k, v in report.items():
-        print(f"{k}: agreement {v['agreement']}, kappa {v['cohen_kappa']}, unlabelled {len(v['unlabelled'])}")
+        print(f"{k}: agreement {v['agreement']}, kappa {v['cohen_kappa']}, unlabelled {len(v['unlabelled'])}, not judged yet {v['not_judged_yet']}, by checker verdict {v['by_checker_verdict']}")
         for d in v["disagreements"]:
             print(f"   {d['claim_id']} ({d['case_id']}): you={d['human']} judge={d['judge']} | {d['claim'][:90]}")
     print("written", out)

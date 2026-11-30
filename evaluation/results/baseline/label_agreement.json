@@ -1,0 +1,266 @@
+{
+ "supported_by_retrieved": {
+  "labelled": 35,
+  "agree": 18,
+  "agreement": "18/35 = 51%",
+  "cohen_kappa": 0.062,
+  "per_human_label": {
+   "no": {
+    "human_count": 0,
+    "judge_agrees": 0
+   },
+   "partial": {
+    "human_count": 12,
+    "judge_agrees": 3
+   },
+   "yes": {
+    "human_count": 23,
+    "judge_agrees": 15
+   }
+  },
+  "confusion_human_vs_judge": {
+   "partial|no": 3,
+   "partial|partial": 3,
+   "partial|yes": 6,
+   "yes|no": 2,
+   "yes|partial": 6,
+   "yes|yes": 15
+  },
+  "by_checker_verdict": {
+   "conflict": "7/12",
+   "supported": "8/13",
+   "unsupported": "3/10"
+  },
+  "not_judged_yet": [
+   "H06",
+   "H12",
+   "H21",
+   "H34",
+   "H36"
+  ],
+  "unlabelled": [],
+  "invalid_values": [],
+  "disagreements": [
+   {
+    "claim_id": "H05",
+    "case_id": "B15",
+    "claim": "* Force \\(F = 10\\ \\text{N}\\)  \n* Displacement \\(s = 2\\ \\text{m}\\) (in the direction of the force, so \\(\\theta = 0^\\circ\\))",
+    "human": "partial",
+    "judge": "no",
+    "judge_note": "The specific numerical values are found in the corpus text but omitted from the retrieved chunks.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H07",
+    "case_id": "A04",
+    "claim": "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific dataset. The new knowledge becomes part of the model itself. | The model’s **par",
+    "human": "partial",
+    "judge": "yes",
+    "judge_note": "The retrieved chunks state that fine-tuning permanently modifies weights unlike RAG, which relies on retrieved content.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H10",
+    "case_id": "B16",
+    "claim": "= \\frac{384.16\\ \\text{m}^{2}\\!\\!/\\!\\text{s}^{2}}{19.6\\ \\text{m s}^{-2}}",
+    "human": "partial",
+    "judge": "yes",
+    "judge_note": "Correct intermediate mathematical evaluation.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H11",
+    "case_id": "B10",
+    "claim": "Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displacement contributes zero to that integral, so the constraint force does no work",
+    "human": "yes",
+    "judge": "partial",
+    "judge_note": "The corpus explicitly covers work as the integral of F dot dr and perpendicular forces doing zero work.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H13",
+    "case_id": "B12",
+    "claim": "By the same principle, those two forces are action and reaction with each other, not with the gravitational force",
+    "human": "yes",
+    "judge": "no",
+    "judge_note": "The documents do not discuss the contact pair.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H15",
+    "case_id": "B11",
+    "claim": "For a particle of charge \\(q\\) moving with velocity \\(\\mathbf v\\) in a magnetic field \\(\\mathbf B\\), the magnetic part of the Lorentz force is",
+    "human": "partial",
+    "judge": "yes",
+    "judge_note": "The retrieved text defines the magnetic force as F = qv × B.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H18",
+    "case_id": "B13",
+    "claim": "With the same vertical distance and the same initial vertical speed, both cannonballs experience the same downward acceleration due to gravity, so they reach the ground in the same amount of time",
+    "human": "yes",
+    "judge": "partial",
+    "judge_note": "The text explains the equal fall time, but frames it around momentum rather than identical vertical distance and speed.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H19",
+    "case_id": "A04",
+    "claim": "Fine‑tuning and Retrieval‑Augmented Generation (RAG) both adapt a large language model to a specific domain, but they do so in fundamentally different ways",
+    "human": "partial",
+    "judge": "yes",
+    "judge_note": "Entailed by the source documents.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H20",
+    "case_id": "B12",
+    "claim": "Instead, it is part of a different third‑law pair: the book pushes downward on the table with a force equal in magnitude to the normal force that the table pushes upward on the book",
+    "human": "partial",
+    "judge": "no",
+    "judge_note": "The downward force on the table is not mentioned in the documents.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H22",
+    "case_id": "A04",
+    "claim": "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |",
+    "human": "partial",
+    "judge": "yes",
+    "judge_note": "This is a structural markdown table header.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H25",
+    "case_id": "A05",
+    "claim": "| The underlying knowledge (e.g., product specs, policies, news) changes often and needs to stay up‑to‑date | **RAG** | RAG dynamically pulls the latest relevant documents from an external knowledge b",
+    "human": "yes",
+    "judge": "partial",
+    "judge_note": "Chunk 1 covers dynamic retrieval of up-to-date documents, while avoidance of retraining is fully stated in the corpus.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H26",
+    "case_id": "A04",
+    "claim": "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corpus** that can be searched at runtime; the corpus can be updated without retraini",
+    "human": "yes",
+    "judge": "partial",
+    "judge_note": "The documents mention static curated datasets and updating knowledge without retraining, but do not mention an indexable corpus.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H28",
+    "case_id": "B10",
+    "claim": "| Frictionless (no tangential component) | Only a normal (perpendicular) reaction can be exerted | \\(\\mathbf{R}\\cdot d\\mathbf{r}=0\\) |",
+    "human": "yes",
+    "judge": "no",
+    "judge_note": "The explicit condition that frictionless means only a normal reaction can be exerted is not stated in the sources.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H33",
+    "case_id": "B07",
+    "claim": "A **free‑body diagram (FBD)** is a simple, schematic drawing that shows a single object (the “body”) isolated from its surroundings and all of the external forces that act on it",
+    "human": "yes",
+    "judge": "partial",
+    "judge_note": "The chunks define it as portraying a body of interest and forces from outside influences, but do not mention isolating it from surroundings.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H38",
+    "case_id": "B16",
+    "claim": "The maximum height a projectile reaches when it is thrown straight upward is given by the kinematic relation (at the highest point the final speed \\(v=0\\))",
+    "human": "partial",
+    "judge": "yes",
+    "judge_note": "Supported by Chunk 2.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H39",
+    "case_id": "B07",
+    "claim": "The purpose of an FBD is to make the set of forces acting on the object clear so that Newton’s laws, especially the second law (\\(\\sum \\mathbf{F}=m\\mathbf{a}\\)), can be applied",
+    "human": "partial",
+    "judge": "no",
+    "judge_note": "The documents do not state that this is the purpose of a free body diagram.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H40",
+    "case_id": "A05",
+    "claim": "- **RAG** is preferable when the knowledge base changes frequently or when you need to produce responses that are explicitly grounded in, and can cite, external documents",
+    "human": "yes",
+    "judge": "partial",
+    "judge_note": "The full corpus directly supports both frequent knowledge updates and explicit grounding/citations.",
+    "human_note": ""
+   }
+  ]
+ },
+ "factually_correct": {
+  "labelled": 0,
+  "agree": 0,
+  "agreement": "n/a",
+  "cohen_kappa": null,
+  "per_human_label": {
+   "no": {
+    "human_count": 0,
+    "judge_agrees": 0
+   },
+   "unsure": {
+    "human_count": 0,
+    "judge_agrees": 0
+   },
+   "yes": {
+    "human_count": 0,
+    "judge_agrees": 0
+   }
+  },
+  "confusion_human_vs_judge": {},
+  "by_checker_verdict": {},
+  "not_judged_yet": [],
+  "unlabelled": [
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05",
+   "H06",
+   "H07",
+   "H08",
+   "H09",
+   "H10",
+   "H11",
+   "H12",
+   "H13",
+   "H14",
+   "H15",
+   "H16",
+   "H17",
+   "H18",
+   "H19",
+   "H20",
+   "H21",
+   "H22",
+   "H23",
+   "H24",
+   "H25",
+   "H26",
+   "H27",
+   "H28",
+   "H29",
+   "H30",
+   "H31",
+   "H32",
+   "H33",
+   "H34",
+   "H35",
+   "H36",
+   "H37",
+   "H38",
+   "H39",
+   "H40"
+  ],
+  "invalid_values": [],
+  "disagreements": []
+ }
+}
