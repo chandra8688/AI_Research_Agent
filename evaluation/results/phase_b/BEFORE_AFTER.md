@@ -89,7 +89,9 @@ The re-judge loop had the same problem: it was reported as stopped at about 14:5
 
 **Lesson:** after stopping a background script, check for leftover shell and `python.exe` processes, and confirm that its log has stopped growing.
 
-## Still to do (planned for 2026-11-30, not today)
+## Not done: skipped on 2026-11-30
+
+Decision: skipped. The only other Groq key available belongs to the live site's organization, so it shares the same daily limit. Fix 2 stays unshipped, measured on 20 of 26 cases. What would be needed:
 
 - Re-run B15–B20 on `fix/phase-b`: `python evaluation/run_baseline.py --only B15,B16,B17,B18,B19,B20 --force --out <phase_b/runs>`, run from the worktree.
 - Ask A01 and A06 3× each on master and 3× each on `fix/phase-b`, alternating.
