@@ -170,6 +170,16 @@ _ABSENCE = re.compile(
     + _SOURCE_REF,
     re.I)
 _OFFER = re.compile(r"^(?:if\s+you\s+(?:have|need|want|can|would)|let\s+me\s+know|feel\s+free)\b", re.I)
+_SOURCE_ANYWHERE = re.compile(r"\b(?:the|your|these|this|those|local|provided|supplied|available|retrieved)\s+"
+                              r"(?:\w+\s+){0,2}" + _SOURCE_WORDS + r"\b", re.I)
+_ABSENCE_PHRASE = re.compile(
+    r"\bno\s+(?:mention|information|details?|record|data|reference|indication|statement|explanation)\s+"
+    r"(?:of|about|on|regarding|concerning|as\s+to)\b"
+    r"|\bnothing\s+(?:about|on|regarding|concerning)\b"
+    r"|\b(?:is|are|was|were)\s+not\s+(?:mentioned|stated|specified|covered|included|given|provided|present|available"
+    r"|found|discussed|addressed|identified|named)\b", re.I)
+# Reported claims ("the documents say that ... is not covered by warranty") stay graded.
+_REPORTED = re.compile(r"\b(?:that|according\s+to)\b|\"", re.I)
 
 
 def is_meta_statement(claim: str) -> bool:
@@ -180,7 +190,14 @@ def is_meta_statement(claim: str) -> bool:
     text = _plain(claim).strip()
     if text.startswith('|'):
         return False  # table rows describe the subject; they are graded like any claim
-    return bool(_ABSENCE.search(text) or _OFFER.match(text))
+    if _ABSENCE.search(text) or _OFFER.match(text):
+        return True
+    # Order-independent form: a reference to the sources anywhere in the sentence plus an
+    # absence phrase ("Based on the files you provided, there is no mention of X"). The
+    # absence phrases are nominal ("no mention of", "no information about") and rarely
+    # appear in claims about the subject, unlike a bare "not".
+    return bool(_SOURCE_ANYWHERE.search(text) and _ABSENCE_PHRASE.search(text)
+                and not _REPORTED.search(text))
 
 
 def split_meta_statements(claims: list[str]) -> tuple[list[str], list[str]]:
