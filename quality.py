@@ -143,21 +143,31 @@ def get_meaningful_tokens(text: str) -> Set[str]:
 def extract_numbers(text: str) -> Set[str]:
     return set(re.findall(r'\d+(?:\.\d+)?%?', text))
 
-_SOURCE_WORDS = r"(?:documents?|sources?|excerpts?|material|evidence|notes|overview|files?|knowledge base|text)"
+# "source citation(s)" is a feature being described, not a reference to the documents.
+_SOURCE_WORDS = (r"(?:documents?|sources?(?![\s‐-‑-]*citations?)|excerpts?|material|evidence|notes|overview"
+                 r"|files?|knowledge base|text)")
+# Gap between the source words and the absence verb, within one sentence. A dot only ends
+# the sentence when no letter or digit follows it, so "rag_overview.txt", "9.8" and "e.g"
+# do not break the match. A "that/which/whether/according" clause or a quotation in the gap
+# means the sentence reports a claim FROM the sources ("the documents explain that RAG does
+# not ...", 'as the overview states, "does not provide ..."'), which must stay graded.
+_GAP_NO_CLAUSE = r"(?:(?!\b(?:that|which|whether|according)\b|\")(?:[^.\n]|\.(?=\w))){0,%d}?"
+_GAP = r"(?:[^.\n]|\.(?=\w)){0,%d}?"
+_SOURCE_REF = (r"(?:the|your|these|this|those)\s+(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+"
+               r"|retrieved\s+|given\s+|current\s+|two\s+|above\s+)*" + _SOURCE_WORDS)
 _ABSENCE = re.compile(
-    _SOURCE_WORDS + r"\b(?:[^.\n]|\.(?=\d)){0,160}?\b(?:do(?:es)?\s+not|don't|doesn't|never)\s+"
-    r"(?:specify|contain|provide|mention|state|include|give|say|identify|offer|list|discuss|explain|cover|define)"
+    _SOURCE_WORDS + r"\b" + _GAP_NO_CLAUSE % 200 + r"\b(?:do(?:es)?\s+not|don't|doesn't|never|fails?\s+to)\s+(?:\w+ly\s+)?"
+    r"(?:specify|contain|provide|mention|state|include|give|say|identify|offer|list|discuss|explain|cover|define"
+    r"|answer|tell|address|name)"
     r"|\bcontains?\s+no\s+(?:statement|mention|information|value|figure|data)"
     r"|\b(?:cannot|can't|can\s+not|unable\s+to|not\s+able\s+to)\s+(?:be\s+)?"
     r"(?:supply|supplied|provide|provided|give|given|determine|determined|extract|extracted|find|found|answer|answered"
     r"|confirm|confirmed|verify|verified|say|tell|identify|identified|establish|established|state|stated)"
-    r"(?:[^.\n]|\.(?=\d)){0,120}?\b(?:from|using|based\s+on|in|within)\s+(?:the|your|these|this)\s+"
-    r"(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+|retrieved\s+|given\s+|current\s+)*" + _SOURCE_WORDS +
-    r"|\bno\s+(?:information|mention|data|details?|record)\s+(?:about|on|regarding|of)\b(?:[^.\n]|\.(?=\d)){0,120}?"
-    r"\b(?:in|within)\s+(?:the|your|these|this)\s+(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+|retrieved\s+)*"
-    + _SOURCE_WORDS +
+    + _GAP % 160 + r"\b(?:from|using|based\s+on|in|within|with)\s+" + _SOURCE_REF +
+    r"|\bno\s+(?:information|mention|data|details?|record)\s+(?:about|on|regarding|of)\b" + _GAP % 160 +
+    r"\b(?:in|within)\s+" + _SOURCE_REF +
     r"|\bnot\s+(?:present|available|found|mentioned|stated|provided|specified|given|included|covered)\s+(?:in|within)\s+"
-    r"(?:the|your|these|this)\s+(?:current\s+|local\s+|provided\s+|supplied\s+|physics\s+)*" + _SOURCE_WORDS,
+    + _SOURCE_REF,
     re.I)
 _OFFER = re.compile(r"^(?:if\s+you\s+(?:have|need|want|can|would)|let\s+me\s+know|feel\s+free)\b", re.I)
 
@@ -168,6 +178,8 @@ def is_meta_statement(claim: str) -> bool:
     source, ...". Keyword matching cannot check these (they say something is ABSENT), so
     they are reported separately instead of being graded as unsupported claims."""
     text = _plain(claim).strip()
+    if text.startswith('|'):
+        return False  # table rows describe the subject; they are graded like any claim
     return bool(_ABSENCE.search(text) or _OFFER.match(text))
 
 

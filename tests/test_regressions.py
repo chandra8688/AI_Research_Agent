@@ -685,6 +685,12 @@ class TestClaimExtraction(unittest.TestCase):
             "Consequently, I cannot answer that part of your question from the available evidence",
             "I am unable to confirm the inventor based on the provided documents",
             "There is no information about the year in the retrieved excerpts",
+            # Live A06 answer on 7 Dec 2026 after PR #9: file names (dots) inside the sentence.
+            "The local documents you provided ( rag_overview.txt and fine_tuning_overview.txt ) explain "
+            "what Retrieval‑Augmented Generation (RAG) is and its benefits, but they do **not** contain any "
+            "information about who invented RAG or the year it was introduced",
+            "Consequently, based on the available evidence, the inventor and the year of invention cannot be "
+            "determined from these documents",
         ]:
             self.assertTrue(is_meta_statement(text), text)
 
@@ -697,6 +703,13 @@ class TestClaimExtraction(unittest.TestCase):
             "The magnetic force does no work because it is perpendicular to the velocity",
             "A model cannot answer questions about events after its training data",
             "There is no information loss in lossless compression of the files",
+            # A claim reported FROM the sources stays graded:
+            "The documents explain that fine-tuning does not provide source citations",
+            "According to rag_overview.txt, RAG does not require retraining the model",
+            # Phase B runs (A04, A05): claims about fine-tuning, not about the documents.
+            "| **Source citation** | The model **does not provide citations**; answers come from its internal memory |",
+            "- **When source citations are not required** – Fine‑tuned models answer from parametric memory and, "
+            "as the overview states, “does not provide source citations”",
         ]:
             self.assertFalse(is_meta_statement(text), text)
 
