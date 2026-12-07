@@ -681,6 +681,10 @@ class TestClaimExtraction(unittest.TestCase):
             "but does not contain any explicit statement, derivation, or numerical value for the escape velocity",
             "If you have another source (e.g., a textbook), please provide it or let me know to look it up",
             "but it contains no statement about citing sources",
+            # Live A06 answer on 7 Dec 2026, missed by the first version of the detector:
+            "Consequently, I cannot answer that part of your question from the available evidence",
+            "I am unable to confirm the inventor based on the provided documents",
+            "There is no information about the year in the retrieved excerpts",
         ]:
             self.assertTrue(is_meta_statement(text), text)
 
@@ -691,6 +695,8 @@ class TestClaimExtraction(unittest.TestCase):
             "The documents describe RAG as retrieving relevant passages before generation",
             "Fine-tuning cannot easily forget specific facts once trained",
             "The magnetic force does no work because it is perpendicular to the velocity",
+            "A model cannot answer questions about events after its training data",
+            "There is no information loss in lossless compression of the files",
         ]:
             self.assertFalse(is_meta_statement(text), text)
 
