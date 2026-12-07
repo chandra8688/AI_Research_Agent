@@ -691,6 +691,10 @@ class TestClaimExtraction(unittest.TestCase):
             "information about who invented RAG or the year it was introduced",
             "Consequently, based on the available evidence, the inventor and the year of invention cannot be "
             "determined from these documents",
+            # Live A06 answer on 7 Dec 2026 after PR #10: the source words come first.
+            "Based on the local files you provided (`rag_overview.txt` and `fine_tuning_overview.txt`), there is no "
+            "mention of who originally invented Retrieval‑Augmented Generation (RAG) or the year it was first introduced",
+            "In the provided excerpts, the inventor is not mentioned",
         ]:
             self.assertTrue(is_meta_statement(text), text)
 
@@ -710,6 +714,8 @@ class TestClaimExtraction(unittest.TestCase):
             "| **Source citation** | The model **does not provide citations**; answers come from its internal memory |",
             "- **When source citations are not required** – Fine‑tuned models answer from parametric memory and, "
             "as the overview states, “does not provide source citations”",
+            "The provided documents say that the retrieval step is not needed for fine-tuned models",
+            "In this text, energy is not created or destroyed, only transformed",
         ]:
             self.assertFalse(is_meta_statement(text), text)
 
