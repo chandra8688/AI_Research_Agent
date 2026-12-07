@@ -71,16 +71,44 @@ document.addEventListener('DOMContentLoaded', () => {
         cite.replaceWith(chip);
     }
 
+    // LaTeX the model writes: \[ ... \] and $$ ... $$ (display), \( ... \) (inline).
+    const MATH_PATTERN = /\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g;
+
+    // Markdown parsing eats the backslashes in LaTeX, so formulas are swapped for
+    // placeholders first (like citations) and rendered afterwards: with KaTeX when it has
+    // loaded, otherwise as the original text.
+    function renderMath(span) {
+        const tex = span.dataset.tex || '';
+        const display = span.dataset.math === 'display';
+        span.className = display ? 'math math-display' : 'math';
+        if (window.katex) {
+            try {
+                window.katex.render(tex, span, { displayMode: display, throwOnError: false, trust: false });
+                return;
+            } catch (e) {
+                // fall through to plain text
+            }
+        }
+        span.textContent = display ? tex : `\\(${tex}\\)`;
+    }
+
     function renderMarkdownInto(element, text) {
         const markdown = text || '';
         if (window.marked && window.DOMPurify) {
             try {
                 // Swap citation tags for placeholders BEFORE markdown parsing; otherwise the
                 // URL inside "[WEB: Title (https://...)]" is auto-linked and the tag is split.
-                const withPlaceholders = markdown.replace(CITATION_PATTERN, (match, kind, label) =>
-                    `<cite data-kind="${kind.toLowerCase()}" data-label="${escapeAttr(label.trim())}"></cite>`);
+                const withPlaceholders = markdown
+                    .replace(MATH_PATTERN, (match, display, displayDollar, inline) => {
+                        const tex = (display ?? displayDollar ?? inline ?? '').trim();
+                        const kind = inline !== undefined ? 'inline' : 'display';
+                        return `<span data-math="${kind}" data-tex="${escapeAttr(tex)}"></span>`;
+                    })
+                    .replace(CITATION_PATTERN, (match, kind, label) =>
+                        `<cite data-kind="${kind.toLowerCase()}" data-label="${escapeAttr(label.trim())}"></cite>`);
                 const html = window.marked.parse(withPlaceholders, { gfm: true, breaks: true });
                 element.innerHTML = window.DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
+                element.querySelectorAll('span[data-math]').forEach(renderMath);
                 element.querySelectorAll('cite[data-kind]').forEach(renderCitationChip);
                 element.querySelectorAll('a').forEach(a => {
                     a.setAttribute('target', '_blank');
@@ -397,6 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
         iteration_limit_reached: 'Step limit reached — using collected evidence',
         refinement_requested: 'Asked the agent to revise unsupported claims',
         grounding_gate_triggered: 'Rewrote sections with unsupported claims',
+        grounding_rewrite_skipped: 'Answer shown as written (rewrite off)',
         verification_summary: null,
     };
 
@@ -531,7 +560,9 @@ document.addEventListener('DOMContentLoaded', () => {
             title = 'Not verified';
             parts.push(v.reason === 'simple_question'
                 ? 'Quick reply from the model’s own knowledge; no sources were searched'
-                : 'No usable sources were found, so this answer comes from the model’s own knowledge');
+                : v.reason === 'no_claims'
+                    ? 'Sources were searched, but the answer has no statement that could be checked against them'
+                    : 'No usable sources were found, so this answer comes from the model’s own knowledge');
         } else {
             const checked = plural(v.claims_checked, 'claim');
             if (v.status === 'verified') {

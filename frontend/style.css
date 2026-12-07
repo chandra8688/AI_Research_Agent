@@ -811,3 +811,7 @@ textarea {
         margin-top: 3vh;
     }
 }
+
+/* Formulas rendered by KaTeX (or shown as plain LaTeX if KaTeX did not load) */
+.math-display { display: block; margin: 0.5rem 0; overflow-x: auto; overflow-y: hidden; }
+.math .katex { font-size: 1.05em; }
