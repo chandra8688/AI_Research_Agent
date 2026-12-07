@@ -226,13 +226,13 @@
    }
   },
   "C:\\Users\\Chandra Shekar\\Downloads\\AI_Reasearch_Agent-release": {
-   "claims_checked": 144,
-   "claims_flagged": "61/144",
-   "claims_marked_conflict": "7/144",
+   "claims_checked": 132,
+   "claims_flagged": "50/132",
+   "claims_marked_conflict": "7/132",
    "status_mix_26": {
     "Matched to sources": "5/26",
     "Partly matched": "17/26",
-    "Not matched to sources": "4/26"
+    "Your documents don't cover this": "4/26"
    },
    "hand_labelled_claims_no_longer_extracted": [
     [
@@ -240,8 +240,16 @@
      "**Distance traveled**"
     ],
     [
+     "H03",
+     "The fine‑tuning overview describes fine‑tuning as a way to embed new knowledge directly in"
+    ],
+    [
      "H10",
      "= \\frac{384.16\\ \\text{m}^{2}\\!\\!/\\!\\text{s}^{2}}{19.6\\ \\text{m s}^{-2}}"
+    ],
+    [
+     "H21",
+     "If you have another source (e.g., a textbook, technical report, or web page) that contains"
     ],
     [
      "H22",
@@ -252,6 +260,14 @@
      "\\[\nv = u + a t = 0 + (2\\ \\text{m/s}^2)(5\\ \\text{s}) = 10\\ \\text{m/s}\n\\]"
     ],
     [
+     "H34",
+     "Consequently, I cannot provide the escape‑velocity figure from the supplied documents alon"
+    ],
+    [
+     "H36",
+     "Consequently, the numerical value of the gravitational constant cannot be extracted from t"
+    ],
+    [
      "H37",
      "**Mass cancels out**"
     ]
@@ -259,8 +275,9 @@
    "judge_correct_drafts_shown_matched": "5/25",
    "matched_on_draft_judge_did_not_rate_correct": [],
    "hand_labelled_claims_no_longer_extracted_by_my_label": {
-    "yes": 2,
-    "partial": 3
+    "yes": 5,
+    "partial": 3,
+    "no": 1
    },
    "per_case": {
     "A01": {
@@ -272,9 +289,9 @@
      "status": "Matched to sources"
     },
     "A02": {
-     "checked": 4,
-     "supported": 2,
-     "flagged": 2,
+     "checked": 2,
+     "supported": 1,
+     "flagged": 1,
      "conflict_claims": 0,
      "invalid_citations": 0,
      "status": "Partly matched"
@@ -304,12 +321,12 @@
      "status": "Partly matched"
     },
     "A06": {
-     "checked": 1,
+     "checked": 0,
      "supported": 0,
-     "flagged": 1,
+     "flagged": 0,
      "conflict_claims": 0,
      "invalid_citations": 0,
-     "status": "Not matched to sources"
+     "status": "Your documents don't cover this"
     },
     "B01": {
      "checked": 6,
@@ -448,28 +465,28 @@
      "status": "Partly matched"
     },
     "B18": {
-     "checked": 3,
+     "checked": 0,
      "supported": 0,
-     "flagged": 3,
+     "flagged": 0,
      "conflict_claims": 0,
      "invalid_citations": 1,
-     "status": "Not matched to sources"
+     "status": "Your documents don't cover this"
     },
     "B19": {
-     "checked": 3,
+     "checked": 0,
      "supported": 0,
-     "flagged": 3,
+     "flagged": 0,
      "conflict_claims": 0,
      "invalid_citations": 0,
-     "status": "Not matched to sources"
+     "status": "Your documents don't cover this"
     },
     "B20": {
-     "checked": 3,
+     "checked": 0,
      "supported": 0,
-     "flagged": 3,
+     "flagged": 0,
      "conflict_claims": 0,
      "invalid_citations": 0,
-     "status": "Not matched to sources"
+     "status": "Your documents don't cover this"
     }
    }
   }

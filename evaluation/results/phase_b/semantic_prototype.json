@@ -1,0 +1,150 @@
+{
+ "claims": 164,
+ "tune_size": 124,
+ "test_size": 40,
+ "baseline_keyword_only": {
+  "tune_judge": {
+   "n": 124,
+   "tp": 42,
+   "fp": 16,
+   "fn": 45,
+   "tn": 21,
+   "accuracy": 0.508,
+   "precision": 0.724,
+   "recall": 0.483,
+   "false_flag_rate": "45/87"
+  },
+  "test_human": {
+   "n": 40,
+   "tp": 20,
+   "fp": 7,
+   "fn": 7,
+   "tn": 6,
+   "accuracy": 0.65,
+   "precision": 0.741,
+   "recall": 0.741,
+   "false_flag_rate": "7/27"
+  }
+ },
+ "chosen_tau_on_tune": 0.45,
+ "grid_tune_accuracy": {
+  "0.4": 0.613,
+  "0.425": 0.629,
+  "0.45": 0.637,
+  "0.475": 0.621,
+  "0.5": 0.597,
+  "0.525": 0.581,
+  "0.55": 0.581,
+  "0.575": 0.573,
+  "0.6": 0.556,
+  "0.625": 0.565,
+  "0.65": 0.548,
+  "0.675": 0.54,
+  "0.7": 0.548,
+  "0.725": 0.54,
+  "0.75": 0.532,
+  "0.775": 0.524,
+  "0.8": 0.524,
+  "0.825": 0.508,
+  "0.85": 0.508
+ },
+ "with_semantic": {
+  "tune_judge": {
+   "n": 124,
+   "tp": 69,
+   "fp": 27,
+   "fn": 18,
+   "tn": 10,
+   "accuracy": 0.637,
+   "precision": 0.719,
+   "recall": 0.793,
+   "false_flag_rate": "18/87"
+  },
+  "test_human": {
+   "n": 40,
+   "tp": 24,
+   "fp": 11,
+   "fn": 3,
+   "tn": 2,
+   "accuracy": 0.65,
+   "precision": 0.686,
+   "recall": 0.889,
+   "false_flag_rate": "3/27"
+  },
+  "test_judge_same_claims": {
+   "n": 40,
+   "tp": 22,
+   "fp": 13,
+   "fn": 4,
+   "tn": 1,
+   "accuracy": 0.575,
+   "precision": 0.629,
+   "recall": 0.846,
+   "false_flag_rate": "4/26"
+  }
+ },
+ "cos_by_judge_label": {
+  "yes": {
+   "n": 113,
+   "median_cos": 0.644
+  },
+  "partial": {
+   "n": 27,
+   "median_cos": 0.637
+  },
+  "no": {
+   "n": 24,
+   "median_cos": 0.514
+  }
+ },
+ "test_changes": [
+  {
+   "case": "A04",
+   "claim": "| **How knowledge is added** | The model’s **weights are permanently updated** by continued training on a task‑specific ",
+   "human": "partial",
+   "cos": 0.574
+  },
+  {
+   "case": "A04",
+   "claim": "| **Data requirements** | Needs a **curated, labeled dataset** that is relatively static. | Requires an **indexable corp",
+   "human": "yes",
+   "cos": 0.589
+  },
+  {
+   "case": "A04",
+   "claim": "| **Compute cost** | **High** upfront cost – GPU‑intensive training passes over the dataset. | **Low** training cost – o",
+   "human": "partial",
+   "cos": 0.604
+  },
+  {
+   "case": "B07",
+   "claim": "A **free‑body diagram (FBD)** is a simple, schematic drawing that shows a single object (the “body”) isolated from its s",
+   "human": "yes",
+   "cos": 0.699
+  },
+  {
+   "case": "B10",
+   "claim": "Because work is the dot product \\(W=\\int \\mathbf{F}\\!\\cdot d\\mathbf{r}\\), a force that is at right angles to the displac",
+   "human": "yes",
+   "cos": 0.683
+  },
+  {
+   "case": "B11",
+   "claim": "Since \\(\\mathbf F_{\\text{mag}} \\cdot \\mathbf v = 0\\) at every instant, the integrand is zero and the total work done by ",
+   "human": "yes",
+   "cos": 0.6
+  },
+  {
+   "case": "B16",
+   "claim": "The maximum height a projectile reaches when it is thrown straight upward is given by the kinematic relation (at the hig",
+   "human": "partial",
+   "cos": 0.672
+  },
+  {
+   "case": "B17",
+   "claim": "\\[\nv = u + a t = 0 + (2\\ \\text{m/s}^2)(5\\ \\text{s}) = 10\\ \\text{m/s}\n\\]",
+   "human": "partial",
+   "cos": 0.67
+  }
+ ]
+}

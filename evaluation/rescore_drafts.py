@@ -26,7 +26,7 @@ RES = os.path.join(HERE, "evaluation", "results", "baseline")
 OUT = os.path.join(HERE, "evaluation", "results", "phase_b", "rescore_drafts.json")
 THRESHOLD = 0.70  # config.grounding_threshold on master
 LABEL = {"verified": "Matched to sources", "partly": "Partly matched", "none": "Not matched to sources",
-         "no_claims": "Not verified (nothing checkable)"}
+         "no_claims": "Not verified (nothing checkable)", "not_covered": "Your documents don't cover this"}
 
 
 def load_app(path):
@@ -51,6 +51,9 @@ def score(app_path, cases):
                                     metadata={"chunk_index": r["chunk_index"]}) for r in rec["retrieved"]]
         draft = rec["draft_before_gate"]
         claims = quality.extract_claims(draft)
+        notes = []
+        if hasattr(quality, "split_meta_statements"):  # statements about the sources are not graded
+            claims, notes = quality.split_meta_statements(claims)
         rep = quality.assess_claims(claims, ev)
         invalid = quality.validate_citations(draft, ev)
         flagged = len(rep.unsupported_claims)
@@ -59,7 +62,7 @@ def score(app_path, cases):
         supported = len(rep.assessments) - flagged
         status = "verified" if clean else ("partly" if supported > 0 else "none")
         if not rep.assessments and hasattr(quality, "_is_claim_like"):
-            status = "no_claims"  # fix/post-eval: zero claims is reported as not verified
+            status = "not_covered" if notes else "no_claims"  # fix/post-eval rules for zero graded claims
         conflict_claims = sum(1 for a in rep.assessments if a.conflicting_sources)
         rows[c["id"]] = {"claims": claims, "checked": len(rep.assessments), "supported": supported,
                          "flagged": flagged, "conflict_claims": conflict_claims, "invalid_citations": len(invalid),
