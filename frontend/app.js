@@ -555,7 +555,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const parts = [];
         let tone, title;
 
-        if (v.status === 'unverified') {
+        if (v.status === 'not_covered') {
+            // An honest "not in your documents": nothing else in the answer to check.
+            tone = 'unverified';
+            title = 'Your documents don’t cover this';
+            parts.push('The answer says the information isn’t in your documents; nothing was rewritten');
+            if (v.citations_found) parts.push(`${plural(v.citations_found, 'citation')} to the documents searched`);
+        } else if (v.status === 'unverified') {
             tone = 'unverified';
             title = 'Not verified';
             parts.push(v.reason === 'simple_question'
@@ -574,7 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tone = 'warning';
                 title = v.claims_supported > 0 ? 'Partly matched' : 'Not matched to sources';
                 parts.push(`${v.claims_supported} of ${checked} matched to sources`);
-                if (v.claims_flagged) parts.push('unmatched claims shown, not rewritten');
+                if (v.claims_flagged) parts.push('the answer is shown as written, not rewritten');
                 if (v.conflicts) parts.push(plural(v.conflicts, 'possible conflict') + ' between sources');
             } else {
                 tone = 'warning';
@@ -583,6 +589,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (v.claims_flagged) parts.push(`${v.claims_flagged} couldn’t be matched to the sources`);
                 if (v.conflicts) parts.push(plural(v.conflicts, 'conflict') + ' between sources');
                 if (v.sections_rewritten) parts.push(`${plural(v.sections_rewritten, 'section')} rewritten to remove or soften them`);
+            }
+            if (v.coverage_notes) {
+                parts.push(`${plural(v.coverage_notes, 'statement')} say${v.coverage_notes === 1 ? 's' : ''} your documents don’t cover part of the question`);
             }
             if (v.citations_found || v.invalid_citations) {
                 parts.push(v.invalid_citations
@@ -620,6 +629,37 @@ document.addEventListener('DOMContentLoaded', () => {
         detail.textContent = summary.detail;
         box.appendChild(badge);
         box.appendChild(detail);
+        // Which statements could not be matched, so the reader knows what to check.
+        const unmatched = (v && Array.isArray(v.unmatched_claims)) ? v.unmatched_claims : [];
+        if (unmatched.length && v.status !== 'verified') {
+            const more = document.createElement('details');
+            more.className = 'verification-unmatched';
+            const label = document.createElement('summary');
+            const extra = v.claims_flagged > unmatched.length ? ` (first ${unmatched.length})` : '';
+            label.textContent = `Show the ${plural(v.claims_flagged || unmatched.length, 'statement')} not matched to the sources${extra}`;
+            more.appendChild(label);
+            const list = document.createElement('ul');
+            unmatched.forEach(text => {
+                const item = document.createElement('li');
+                const plain = String(text).replace(/\*\*|__/g, '').replace(/\s+/g, ' ').trim();
+                // Text nodes plus formula spans (rendered by renderMath); never innerHTML.
+                let last = 0;
+                plain.replace(MATH_PATTERN, (match, display, displayDollar, inline, offset) => {
+                    item.appendChild(document.createTextNode(plain.slice(last, offset)));
+                    const span = document.createElement('span');
+                    span.dataset.math = 'inline';
+                    span.dataset.tex = (display ?? displayDollar ?? inline ?? '').trim();
+                    renderMath(span);
+                    item.appendChild(span);
+                    last = offset + match.length;
+                    return match;
+                });
+                item.appendChild(document.createTextNode(plain.slice(last)));
+                list.appendChild(item);
+            });
+            more.appendChild(list);
+            box.appendChild(more);
+        }
         bubble.appendChild(box);
     }
 
