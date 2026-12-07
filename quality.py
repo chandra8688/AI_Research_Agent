@@ -148,8 +148,14 @@ _ABSENCE = re.compile(
     _SOURCE_WORDS + r"\b(?:[^.\n]|\.(?=\d)){0,160}?\b(?:do(?:es)?\s+not|don't|doesn't|never)\s+"
     r"(?:specify|contain|provide|mention|state|include|give|say|identify|offer|list|discuss|explain|cover|define)"
     r"|\bcontains?\s+no\s+(?:statement|mention|information|value|figure|data)"
-    r"|\bcannot\s+(?:be\s+)?(?:supply|supplied|provide|provided|give|given|determine|determined|extract|extracted|find|found)"
-    r"(?:[^.\n]|\.(?=\d)){0,120}?\bfrom\s+the\s+(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+)*" + _SOURCE_WORDS +
+    r"|\b(?:cannot|can't|can\s+not|unable\s+to|not\s+able\s+to)\s+(?:be\s+)?"
+    r"(?:supply|supplied|provide|provided|give|given|determine|determined|extract|extracted|find|found|answer|answered"
+    r"|confirm|confirmed|verify|verified|say|tell|identify|identified|establish|established|state|stated)"
+    r"(?:[^.\n]|\.(?=\d)){0,120}?\b(?:from|using|based\s+on|in|within)\s+(?:the|your|these|this)\s+"
+    r"(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+|retrieved\s+|given\s+|current\s+)*" + _SOURCE_WORDS +
+    r"|\bno\s+(?:information|mention|data|details?|record)\s+(?:about|on|regarding|of)\b(?:[^.\n]|\.(?=\d)){0,120}?"
+    r"\b(?:in|within)\s+(?:the|your|these|this)\s+(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+|retrieved\s+)*"
+    + _SOURCE_WORDS +
     r"|\bnot\s+(?:present|available|found|mentioned|stated|provided|specified|given|included|covered)\s+(?:in|within)\s+"
     r"(?:the|your|these|this)\s+(?:current\s+|local\s+|provided\s+|supplied\s+|physics\s+)*" + _SOURCE_WORDS,
     re.I)
