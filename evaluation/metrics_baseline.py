@@ -301,8 +301,13 @@ def main():
                         "judge_note"])
             for h in hrows:
                 r, j = recs[h["case_id"]]
-                cl = next(x for x in r["checker"]["draft_before_gate"]["claims"] if x["claim"] == h["claim_text"])
-                lab = judge_maps(j)[0].get(h["claim_text"])
+                # Match on whitespace-normalised text: a spreadsheet save can change line breaks.
+                ws = lambda s: " ".join(s.split())
+                cl = next((x for x in r["checker"]["draft_before_gate"]["claims"] if ws(x["claim"]) == ws(h["claim_text"])), None)
+                if cl is None:
+                    raise SystemExit(f"{h['claim_id']}: claim text in human_check.csv no longer matches run {h['case_id']}; "
+                                     "restore it from git (labels are matched by claim text).")
+                lab = next((v for k, v in judge_maps(j)[0].items() if ws(k) == ws(h["claim_text"])), None)
                 if not lab:
                     hc_missing.append(h["claim_id"])
                     lab = {"supported_by_retrieved": "", "supported_by_corpus": "", "factually_correct": "",

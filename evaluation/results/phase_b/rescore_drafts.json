@@ -1,0 +1,477 @@
+{
+ "note": "flag-only status of the recorded pre-rewrite drafts; no model calls",
+ "versions": {
+  "C:\\Users\\Chandra Shekar\\Downloads\\AI_Reasearch_Agent-master": {
+   "claims_checked": 164,
+   "claims_flagged": "80/164",
+   "claims_marked_conflict": "10/164",
+   "status_mix_26": {
+    "Matched to sources": "4/26",
+    "Partly matched": "17/26",
+    "Not matched to sources": "5/26"
+   },
+   "hand_labelled_claims_no_longer_extracted": [],
+   "judge_correct_drafts_shown_matched": "4/22",
+   "matched_on_draft_judge_did_not_rate_correct": [],
+   "hand_labelled_claims_no_longer_extracted_by_my_label": {},
+   "per_case": {
+    "A01": {
+     "checked": 2,
+     "supported": 2,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "A02": {
+     "checked": 4,
+     "supported": 2,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A03": {
+     "checked": 6,
+     "supported": 5,
+     "flagged": 1,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A04": {
+     "checked": 11,
+     "supported": 5,
+     "flagged": 6,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A05": {
+     "checked": 11,
+     "supported": 8,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A06": {
+     "checked": 1,
+     "supported": 0,
+     "flagged": 1,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Not matched to sources"
+    },
+    "B01": {
+     "checked": 5,
+     "supported": 3,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B02": {
+     "checked": 1,
+     "supported": 0,
+     "flagged": 1,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Not matched to sources"
+    },
+    "B03": {
+     "checked": 1,
+     "supported": 1,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "B04": {
+     "checked": 5,
+     "supported": 5,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "B05": {
+     "checked": 6,
+     "supported": 4,
+     "flagged": 2,
+     "conflict_claims": 1,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B06": {
+     "checked": 5,
+     "supported": 3,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B07": {
+     "checked": 5,
+     "supported": 3,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B08": {
+     "checked": 2,
+     "supported": 2,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "B09": {
+     "checked": 15,
+     "supported": 11,
+     "flagged": 4,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B10": {
+     "checked": 19,
+     "supported": 4,
+     "flagged": 15,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B11": {
+     "checked": 8,
+     "supported": 3,
+     "flagged": 5,
+     "conflict_claims": 2,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B12": {
+     "checked": 8,
+     "supported": 8,
+     "flagged": 0,
+     "conflict_claims": 4,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B13": {
+     "checked": 7,
+     "supported": 5,
+     "flagged": 2,
+     "conflict_claims": 2,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B14": {
+     "checked": 6,
+     "supported": 3,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B15": {
+     "checked": 9,
+     "supported": 4,
+     "flagged": 5,
+     "conflict_claims": 1,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B16": {
+     "checked": 9,
+     "supported": 1,
+     "flagged": 8,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B17": {
+     "checked": 9,
+     "supported": 2,
+     "flagged": 7,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B18": {
+     "checked": 3,
+     "supported": 0,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 1,
+     "status": "Not matched to sources"
+    },
+    "B19": {
+     "checked": 3,
+     "supported": 0,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Not matched to sources"
+    },
+    "B20": {
+     "checked": 3,
+     "supported": 0,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Not matched to sources"
+    }
+   }
+  },
+  "C:\\Users\\Chandra Shekar\\Downloads\\AI_Reasearch_Agent-release": {
+   "claims_checked": 144,
+   "claims_flagged": "61/144",
+   "claims_marked_conflict": "7/144",
+   "status_mix_26": {
+    "Matched to sources": "5/26",
+    "Partly matched": "17/26",
+    "Not matched to sources": "4/26"
+   },
+   "hand_labelled_claims_no_longer_extracted": [
+    [
+     "H02",
+     "**Distance traveled**"
+    ],
+    [
+     "H10",
+     "= \\frac{384.16\\ \\text{m}^{2}\\!\\!/\\!\\text{s}^{2}}{19.6\\ \\text{m s}^{-2}}"
+    ],
+    [
+     "H22",
+     "| Aspect | Fine‑tuning | Retrieval‑Augmented Generation (RAG) |"
+    ],
+    [
+     "H32",
+     "\\[\nv = u + a t = 0 + (2\\ \\text{m/s}^2)(5\\ \\text{s}) = 10\\ \\text{m/s}\n\\]"
+    ],
+    [
+     "H37",
+     "**Mass cancels out**"
+    ]
+   ],
+   "judge_correct_drafts_shown_matched": "5/22",
+   "matched_on_draft_judge_did_not_rate_correct": [],
+   "hand_labelled_claims_no_longer_extracted_by_my_label": {
+    "yes": 2,
+    "partial": 3
+   },
+   "per_case": {
+    "A01": {
+     "checked": 2,
+     "supported": 2,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "A02": {
+     "checked": 4,
+     "supported": 2,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A03": {
+     "checked": 7,
+     "supported": 5,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A04": {
+     "checked": 11,
+     "supported": 4,
+     "flagged": 7,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A05": {
+     "checked": 9,
+     "supported": 7,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "A06": {
+     "checked": 1,
+     "supported": 0,
+     "flagged": 1,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Not matched to sources"
+    },
+    "B01": {
+     "checked": 6,
+     "supported": 3,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B02": {
+     "checked": 1,
+     "supported": 1,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "B03": {
+     "checked": 1,
+     "supported": 1,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "B04": {
+     "checked": 5,
+     "supported": 5,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "B05": {
+     "checked": 6,
+     "supported": 4,
+     "flagged": 2,
+     "conflict_claims": 1,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B06": {
+     "checked": 5,
+     "supported": 3,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B07": {
+     "checked": 5,
+     "supported": 3,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B08": {
+     "checked": 3,
+     "supported": 3,
+     "flagged": 0,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Matched to sources"
+    },
+    "B09": {
+     "checked": 11,
+     "supported": 10,
+     "flagged": 1,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B10": {
+     "checked": 15,
+     "supported": 4,
+     "flagged": 11,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B11": {
+     "checked": 7,
+     "supported": 4,
+     "flagged": 3,
+     "conflict_claims": 1,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B12": {
+     "checked": 9,
+     "supported": 8,
+     "flagged": 1,
+     "conflict_claims": 3,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B13": {
+     "checked": 7,
+     "supported": 5,
+     "flagged": 2,
+     "conflict_claims": 2,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B14": {
+     "checked": 4,
+     "supported": 2,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B15": {
+     "checked": 7,
+     "supported": 4,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B16": {
+     "checked": 5,
+     "supported": 1,
+     "flagged": 4,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B17": {
+     "checked": 4,
+     "supported": 2,
+     "flagged": 2,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Partly matched"
+    },
+    "B18": {
+     "checked": 3,
+     "supported": 0,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 1,
+     "status": "Not matched to sources"
+    },
+    "B19": {
+     "checked": 3,
+     "supported": 0,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Not matched to sources"
+    },
+    "B20": {
+     "checked": 3,
+     "supported": 0,
+     "flagged": 3,
+     "conflict_claims": 0,
+     "invalid_citations": 0,
+     "status": "Not matched to sources"
+    }
+   }
+  }
+ }
+}
