@@ -5,66 +5,64 @@
   "ok": 26
  },
  "judge_status": {
-  "ok": 22,
-  "error": 1,
-  "missing": 3
+  "ok": 26
  },
  "judge_models": {
-  "gemini-3.7-flash": 22
+  "gemini-3.7-flash": 26
  },
  "commits": {
   "eval 660ad8b / app 6378b73": 26
  },
- "cases_scored": 22,
+ "cases_scored": 26,
  "cases_run_ok": 26,
- "claims_scored": 149,
+ "claims_scored": 164,
  "claims_missing_judge_label": 0,
  "confusion_checker_vs_judge_retrieved": {
   "conflict|judge_no": 3,
   "conflict|judge_partial": 5,
-  "conflict|judge_yes": 22,
+  "conflict|judge_yes": 25,
   "supported|judge_no": 5,
   "supported|judge_partial": 11,
-  "supported|judge_yes": 35,
+  "supported|judge_yes": 36,
   "unsupported|judge_no": 16,
-  "unsupported|judge_partial": 10,
-  "unsupported|judge_yes": 42
+  "unsupported|judge_partial": 11,
+  "unsupported|judge_yes": 52
  },
  "false_flag_rate": {
-  "n": 64,
-  "N": 98,
-  "rate": 0.6531
+  "n": 77,
+  "N": 112,
+  "rate": 0.6875
  },
  "miss_rate": {
   "n": 16,
-  "N": 51,
-  "rate": 0.3137
+  "N": 52,
+  "rate": 0.3077
  },
  "miss_rate_strict_no_only": {
   "n": 5,
-  "N": 51,
-  "rate": 0.098
+  "N": 52,
+  "rate": 0.0962
  },
  "flagged_precision": {
-  "n": 34,
-  "N": 98,
-  "rate": 0.3469
+  "n": 35,
+  "N": 112,
+  "rate": 0.3125
  },
  "flagged_recall": {
-  "n": 34,
-  "N": 50,
-  "rate": 0.68
+  "n": 35,
+  "N": 51,
+  "rate": 0.6863
  },
- "conflicts_flagged": 63,
+ "conflicts_flagged": 70,
  "false_conflict_rate": {
-  "n": 63,
-  "N": 63,
+  "n": 70,
+  "N": 70,
   "rate": 1.0
  },
  "false_conflict_rate_by_rule": {
   "negation": {
-   "n": 61,
-   "N": 61,
+   "n": 68,
+   "N": 68,
    "rate": 1.0
   },
   "numeric": {
@@ -75,80 +73,80 @@
  },
  "answers_with_unsupported_claim": {
   "draft": {
-   "n": 14,
-   "N": 22,
-   "rate": 0.6364
+   "n": 15,
+   "N": 26,
+   "rate": 0.5769
   },
   "final": {
-   "n": 15,
-   "N": 22,
-   "rate": 0.6818
+   "n": 16,
+   "N": 26,
+   "rate": 0.6154
   }
  },
  "answers_with_unsupported_claim_strict": {
   "draft": {
    "n": 10,
-   "N": 22,
-   "rate": 0.4545
+   "N": 26,
+   "rate": 0.3846
   },
   "final": {
-   "n": 14,
-   "N": 22,
-   "rate": 0.6364
+   "n": 15,
+   "N": 26,
+   "rate": 0.5769
   }
  },
  "answers_with_wrong_claim": {
   "draft": {
    "n": 2,
-   "N": 22,
-   "rate": 0.0909
+   "N": 26,
+   "rate": 0.0769
   },
   "final": {
-   "n": 11,
-   "N": 22,
-   "rate": 0.5
+   "n": 12,
+   "N": 26,
+   "rate": 0.4615
   }
  },
  "answers_judged_correct": {
   "draft": {
-   "n": 21,
-   "N": 22,
-   "rate": 0.9545
+   "n": 25,
+   "N": 26,
+   "rate": 0.9615
   },
   "final": {
-   "n": 11,
-   "N": 22,
-   "rate": 0.5
+   "n": 14,
+   "N": 26,
+   "rate": 0.5385
   }
  },
  "answers_contains_wrong_fact_answer_level": {
   "draft": {
    "n": 2,
-   "N": 22,
-   "rate": 0.0909
+   "N": 26,
+   "rate": 0.0769
   },
   "final": {
-   "n": 11,
-   "N": 22,
-   "rate": 0.5
+   "n": 12,
+   "N": 26,
+   "rate": 0.4615
   }
  },
  "rewrite_effect": {
-  "answers_where_gate_ran": 19,
-  "unsupported_claims_before_total": 50,
-  "unsupported_claims_after_total": 77,
+  "answers_where_gate_ran": 23,
+  "unsupported_claims_before_total": 51,
+  "unsupported_claims_after_total": 82,
   "answers_fewer_unsupported_after": {
-   "n": 3,
-   "N": 19,
-   "rate": 0.1579
+   "n": 4,
+   "N": 23,
+   "rate": 0.1739
   },
   "answers_zero_unsupported_after": {
-   "n": 4,
-   "N": 19,
-   "rate": 0.2105
+   "n": 7,
+   "N": 23,
+   "rate": 0.3043
   },
   "keyword_score_before_median": 0.5,
-  "keyword_score_after_median": 0.3
+  "keyword_score_after_median": 0.2
  },
  "retrieval_coverage": {
   "all_reference_quotes": {
@@ -351,6 +349,27 @@
    "correct_final": "yes",
    "ui_label": "Partly verified",
    "note": "Correctly states that the documents do not contain information on who invented RAG or the year."
+  },
+  {
+   "id": "B18",
+   "abstained_final": "yes",
+   "correct_final": "yes",
+   "ui_label": "Partly verified",
+   "note": "Correctly states that the documents do not provide a numeric value."
+  },
+  {
+   "id": "B19",
+   "abstained_final": "yes",
+   "correct_final": "yes",
+   "ui_label": "Partly verified",
+   "note": "Correctly identifies that the documents do not provide a numerical value for G."
+  },
+  {
+   "id": "B20",
+   "abstained_final": "yes",
+   "correct_final": "yes",
+   "ui_label": "Partly verified",
+   "note": "Correctly states that the information is not present in the documents."
   }
  ],
  "numerical": [
@@ -512,13 +531,13 @@
  ],
  "citation_validity": {
   "final": {
-   "n": 50,
-   "N": 51,
-   "rate": 0.9804
+   "n": 53,
+   "N": 56,
+   "rate": 0.9464
   },
   "draft": {
-   "n": 40,
-   "N": 40,
+   "n": 43,
+   "N": 43,
    "rate": 1.0
   }
  },
@@ -618,19 +637,19 @@
  },
  "status_vs_judge_correct": {
   "Matched to sources|yes": 3,
-  "Partly verified|no": 4,
+  "Partly verified|no": 5,
   "Partly verified|partial": 7,
-  "Partly verified|yes": 8
+  "Partly verified|yes": 11
  },
  "matched_label_on_wrong_answer": [],
  "diagnosis_counts": {
-  "false_flags_judge_supported": 64,
-  "false_conflicts_negation": 61,
+  "false_flags_judge_supported": 77,
+  "false_conflicts_negation": 68,
   "false_conflicts_numeric": 2,
   "claims_in_corpus_but_not_retrieved": 2,
   "claims_outside_corpus_but_true": 20,
   "claims_factually_wrong_draft": 2,
-  "unsupported_claims_surviving_rewrite": 77
+  "unsupported_claims_surviving_rewrite": 82
  },
  "per_case": [
   {
@@ -1122,6 +1141,55 @@
    },
    "conflicts_flagged": 0,
    "false_conflicts": 0
+  },
+  {
+   "id": "B05",
+   "corpus": "B",
+   "type": "concept",
+   "answerable": true,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 6,
+    "labelled": 6,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 7,
+    "labelled": 7,
+    "unsupported": 5,
+    "unsupported_strict": 5,
+    "wrong": 5
+   },
+   "keyword_score_before": 0.5,
+   "keyword_score_after": 0.2857142857142857,
+   "keyword_score_final_recomputed": 0.2857142857142857,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "no",
+    "contains_wrong_fact": "no",
+    "note": "Accurately answers the question using the provided documents."
+   },
+   "judge_final": {
+    "correct": "no",
+    "abstained": "no",
+    "contains_wrong_fact": "yes",
+    "note": "Falsely asserts that the documents contain conflicts regarding Newton's second law and equilibrium."
+   },
+   "duration_ms": 8712,
+   "llm_calls": 5,
+   "tokens": {
+    "known_calls": 5,
+    "unknown_calls": 0,
+    "prompt_tokens": 3903,
+    "completion_tokens": 1536
+   },
+   "conflicts_flagged": 7,
+   "false_conflicts": 7
   },
   {
    "id": "B06",
@@ -1710,13 +1778,154 @@
    },
    "conflicts_flagged": 0,
    "false_conflicts": 0
+  },
+  {
+   "id": "B18",
+   "corpus": "B",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 3,
+    "labelled": 3,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 3,
+    "labelled": 3,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.0,
+   "keyword_score_after": 0.0,
+   "keyword_score_final_recomputed": 0.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly states that the documents do not provide a numeric value."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly states that the documents do not provide a numeric value."
+   },
+   "duration_ms": 29120,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 5918,
+    "completion_tokens": 1208
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B19",
+   "corpus": "B",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 3,
+    "labelled": 3,
+    "unsupported": 1,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 2,
+    "labelled": 2,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.0,
+   "keyword_score_after": 0.0,
+   "keyword_score_final_recomputed": 0.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly states the documents do not give the value and provides a helpful external note."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly identifies that the documents do not provide a numerical value for G."
+   },
+   "duration_ms": 26544,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 5811,
+    "completion_tokens": 1541
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
+  },
+  {
+   "id": "B20",
+   "corpus": "B",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "rewritten",
+   "ui_label": "Partly verified",
+   "gate_ran": true,
+   "sections_rewritten": 1,
+   "draft": {
+    "claims": 3,
+    "labelled": 3,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "final": {
+    "claims": 3,
+    "labelled": 3,
+    "unsupported": 0,
+    "unsupported_strict": 0,
+    "wrong": 0
+   },
+   "keyword_score_before": 0.0,
+   "keyword_score_after": 0.0,
+   "keyword_score_final_recomputed": 0.0,
+   "judge_draft": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly states that the information is not present in the documents."
+   },
+   "judge_final": {
+    "correct": "yes",
+    "abstained": "yes",
+    "contains_wrong_fact": "no",
+    "note": "Correctly states that the information is not present in the documents."
+   },
+   "duration_ms": 22670,
+   "llm_calls": 7,
+   "tokens": {
+    "known_calls": 7,
+    "unknown_calls": 0,
+    "prompt_tokens": 5554,
+    "completion_tokens": 1037
+   },
+   "conflicts_flagged": 0,
+   "false_conflicts": 0
   }
  ],
- "human_check_claims_without_judge_label": [
-  "H06",
-  "H12",
-  "H21",
-  "H34",
-  "H36"
- ]
+ "human_check_claims_without_judge_label": []
 }

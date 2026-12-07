@@ -11,7 +11,7 @@
     "Not matched to sources": "5/26"
    },
    "hand_labelled_claims_no_longer_extracted": [],
-   "judge_correct_drafts_shown_matched": "4/22",
+   "judge_correct_drafts_shown_matched": "4/25",
    "matched_on_draft_judge_did_not_rate_correct": [],
    "hand_labelled_claims_no_longer_extracted_by_my_label": {},
    "per_case": {
@@ -256,7 +256,7 @@
      "**Mass cancels out**"
     ]
    ],
-   "judge_correct_drafts_shown_matched": "5/22",
+   "judge_correct_drafts_shown_matched": "5/25",
    "matched_on_draft_judge_did_not_rate_correct": [],
    "hand_labelled_claims_no_longer_extracted_by_my_label": {
     "yes": 2,

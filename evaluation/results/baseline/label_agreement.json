@@ -1,12 +1,12 @@
 {
  "supported_by_retrieved": {
-  "labelled": 35,
-  "agree": 18,
-  "agreement": "18/35 = 51%",
-  "cohen_kappa": 0.062,
+  "labelled": 40,
+  "agree": 22,
+  "agreement": "22/40 = 55%",
+  "cohen_kappa": 0.083,
   "per_human_label": {
    "no": {
-    "human_count": 0,
+    "human_count": 1,
     "judge_agrees": 0
    },
    "partial": {
@@ -14,30 +14,25 @@
     "judge_agrees": 3
    },
    "yes": {
-    "human_count": 23,
-    "judge_agrees": 15
+    "human_count": 27,
+    "judge_agrees": 19
    }
   },
   "confusion_human_vs_judge": {
+   "no|yes": 1,
    "partial|no": 3,
    "partial|partial": 3,
    "partial|yes": 6,
    "yes|no": 2,
    "yes|partial": 6,
-   "yes|yes": 15
+   "yes|yes": 19
   },
   "by_checker_verdict": {
-   "conflict": "7/12",
+   "conflict": "9/14",
    "supported": "8/13",
-   "unsupported": "3/10"
+   "unsupported": "5/13"
   },
-  "not_judged_yet": [
-   "H06",
-   "H12",
-   "H21",
-   "H34",
-   "H36"
-  ],
+  "not_judged_yet": [],
   "unlabelled": [],
   "invalid_values": [],
   "disagreements": [
@@ -120,6 +115,15 @@
     "human": "partial",
     "judge": "no",
     "judge_note": "The downward force on the table is not mentioned in the documents.",
+    "human_note": ""
+   },
+   {
+    "claim_id": "H21",
+    "case_id": "B18",
+    "claim": "If you have another source (e.g., a textbook, technical report, or web page) that contains the exact figure, please provide it or let me know to look it up",
+    "human": "no",
+    "judge": "yes",
+    "judge_note": "Standard conversational closing.",
     "human_note": ""
    },
    {

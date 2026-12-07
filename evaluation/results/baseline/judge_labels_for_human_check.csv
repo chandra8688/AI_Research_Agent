@@ -4,13 +4,13 @@ H02,B17,supported,0.5,gemini-3.7-flash,yes,yes,yes,Distance and displacement are
 H03,A02,supported,0.5,gemini-3.7-flash,yes,no,no,The full corpus document fine_tuning_overview.txt explicitly states that fine-tuning does not provide source citations.
 H04,A03,conflict,0.0,gemini-3.7-flash,yes,yes,yes,Accurately summarizes the requirements stated in the documents.
 H05,B15,supported,0.4286,gemini-3.7-flash,no,yes,yes,The specific numerical values are found in the corpus text but omitted from the retrieved chunks.
-H06,B05,conflict,0.0,,,,,NOT JUDGED YET
+H06,B05,conflict,0.0,gemini-3.7-flash,yes,yes,yes,Directly entailed by chunk 1.
 H07,A04,unsupported,0.0,gemini-3.7-flash,yes,yes,yes,"The retrieved chunks state that fine-tuning permanently modifies weights unlike RAG, which relies on retrieved content."
 H08,B04,supported,0.7143,gemini-3.7-flash,yes,yes,yes,Directly entailed by the definition and discussion of newton-metres in the chunks.
 H09,B14,supported,0.5,gemini-3.7-flash,yes,yes,yes,Chunk 1 defines net force as acceleration multiplied by mass.
 H10,B16,unsupported,0.0,gemini-3.7-flash,yes,yes,yes,Correct intermediate mathematical evaluation.
 H11,B10,unsupported,0.0,gemini-3.7-flash,partial,yes,yes,The corpus explicitly covers work as the integral of F dot dr and perpendicular forces doing zero work.
-H12,B05,conflict,0.3846,,,,,NOT JUDGED YET
+H12,B05,conflict,0.3846,gemini-3.7-flash,yes,yes,yes,Directly supported by chunk 1.
 H13,B12,conflict,0.0,gemini-3.7-flash,no,no,yes,The documents do not discuss the contact pair.
 H14,A05,conflict,0.0,gemini-3.7-flash,yes,yes,yes,Directly supported by chunk 2.
 H15,B11,conflict,0.5,gemini-3.7-flash,yes,yes,yes,The retrieved text defines the magnetic force as F = qv × B.
@@ -19,7 +19,7 @@ H17,B12,conflict,0.4286,gemini-3.7-flash,partial,partial,yes,"Earth pulling the 
 H18,B13,conflict,0.3529,gemini-3.7-flash,partial,partial,yes,"The text explains the equal fall time, but frames it around momentum rather than identical vertical distance and speed."
 H19,A04,supported,0.4667,gemini-3.7-flash,yes,yes,yes,Entailed by the source documents.
 H20,B12,conflict,0.0,gemini-3.7-flash,no,no,yes,The downward force on the table is not mentioned in the documents.
-H21,B18,unsupported,0.0,,,,,NOT JUDGED YET
+H21,B18,unsupported,0.0,gemini-3.7-flash,yes,yes,yes,Standard conversational closing.
 H22,A04,conflict,0.4,gemini-3.7-flash,yes,yes,yes,This is a structural markdown table header.
 H23,A04,unsupported,0.0,gemini-3.7-flash,partial,partial,yes,Dense-vector search is not mentioned in the documents.
 H24,B07,supported,0.55,gemini-3.7-flash,yes,yes,yes,Directly supported by the inclined plane block example in chunk 3.
@@ -32,9 +32,9 @@ H30,B04,supported,1.0,gemini-3.7-flash,yes,yes,yes,Directly quoted across Chunk 
 H31,B11,unsupported,0.0,gemini-3.7-flash,yes,yes,yes,Directly entailed by chunk 1 and chunk 3.
 H32,B17,unsupported,0.0,gemini-3.7-flash,partial,partial,yes,"The formula is in the text, but the numerical substitution is not."
 H33,B07,unsupported,0.0,gemini-3.7-flash,partial,partial,yes,"The chunks define it as portraying a body of interest and forces from outside influences, but do not mention isolating it from surroundings."
-H34,B20,unsupported,0.0,,,,,NOT JUDGED YET
+H34,B20,unsupported,0.0,gemini-3.7-flash,yes,yes,yes,Accurately states that the figure cannot be provided from the documents alone.
 H35,A01,supported,0.5455,gemini-3.7-flash,yes,yes,yes,"Chunk 1 explicitly mentions pulling in up-to-date, domain-specific documents and keeping answers grounded."
-H36,B19,unsupported,0.0,,,,,NOT JUDGED YET
+H36,B19,unsupported,0.0,gemini-3.7-flash,yes,yes,yes,"Because no numerical value for G is provided, it cannot be extracted from the text."
 H37,B09,conflict,0.0,gemini-3.7-flash,yes,yes,yes,Chunk 2 explicitly says the body's mass m cancels from both sides.
 H38,B16,unsupported,0.0,gemini-3.7-flash,yes,yes,yes,Supported by Chunk 2.
 H39,B07,supported,0.3529,gemini-3.7-flash,no,no,yes,The documents do not state that this is the purpose of a free body diagram.

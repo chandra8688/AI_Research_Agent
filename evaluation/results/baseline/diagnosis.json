@@ -1,0 +1,79 @@
+{
+ "summary": {
+  "damaged": 12,
+  "cause_conflict": 9,
+  "cause_false_flag": 18,
+  "non_claims": {
+   "cases": 12,
+   "claims": 43
+  },
+  "cause_false_absence": 4,
+  "not_judged": 0
+ },
+ "damaged": [
+  "A03",
+  "A04",
+  "A05",
+  "B02",
+  "B05",
+  "B07",
+  "B09",
+  "B10",
+  "B11",
+  "B12",
+  "B13",
+  "B15"
+ ],
+ "cause_conflict": [
+  "A03",
+  "A04",
+  "A05",
+  "B05",
+  "B09",
+  "B11",
+  "B12",
+  "B13",
+  "B15"
+ ],
+ "cause_false_flag": [
+  "A02",
+  "A04",
+  "A05",
+  "A06",
+  "B01",
+  "B02",
+  "B05",
+  "B06",
+  "B09",
+  "B10",
+  "B11",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B20"
+ ],
+ "non_claims": {
+  "A03": 2,
+  "A04": 6,
+  "A05": 3,
+  "B02": 1,
+  "B06": 1,
+  "B09": 3,
+  "B10": 7,
+  "B11": 3,
+  "B14": 1,
+  "B15": 4,
+  "B16": 6,
+  "B17": 6
+ },
+ "cause_false_absence": [
+  "A04",
+  "B10",
+  "B11",
+  "B12"
+ ],
+ "not_judged": []
+}

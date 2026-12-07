@@ -5,7 +5,7 @@ RECORDED baseline drafts and retrieved chunks, and compares with the baseline ve
 and the judge's conflict labels. Nothing is generated; only quality.py is re-executed.
 
 Usage: python evaluation/rescore_offline.py --app ../AI_Reasearch_Agent-phaseb
-Output: evaluation/results/phase_b/offline_rescore.json
+Output: evaluation/results/phase_b/offline_rescore.json (or --out NAME)
 """
 import argparse
 import importlib
@@ -22,6 +22,7 @@ OUT = os.path.join(HERE, "evaluation", "results", "phase_b")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True, help="path to the app checkout whose quality.py to use")
+    ap.add_argument("--out", default="offline_rescore.json", help="file name inside results/phase_b/")
     args = ap.parse_args()
     app = os.path.abspath(args.app)
     sys.path.insert(0, app)
@@ -87,7 +88,7 @@ def main():
            "judge_conflict_labels": judged, "real_conflicts_lost": lost_real,
            "cases_with_judge": sum(1 for p in per_case if p["judged"]), "per_case": per_case}
     os.makedirs(OUT, exist_ok=True)
-    json.dump(out, open(os.path.join(OUT, "offline_rescore.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(out, open(os.path.join(OUT, args.out), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({k: out[k] for k in ("totals", "verdicts_before", "verdicts_after", "judge_conflict_labels",
                                           "real_conflicts_lost", "cases_with_judge")}, indent=1))
     for p in per_case:

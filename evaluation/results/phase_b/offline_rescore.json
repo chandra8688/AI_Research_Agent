@@ -1,5 +1,5 @@
 {
- "app": "<repo>-phaseb",
+ "app": "C:\\Users\\Chandra Shekar\\Downloads\\AI_Reasearch_Agent-master",
  "totals": {
   "claims": 164,
   "conflict_before": 33,
@@ -21,12 +21,12 @@
  },
  "judge_conflict_labels": {
   "real_yes": 0,
-  "real_no": 30,
-  "real_no_still_flagged": 9,
+  "real_no": 33,
+  "real_no_still_flagged": 10,
   "real_yes_still_flagged": 0
  },
  "real_conflicts_lost": [],
- "cases_with_judge": 22,
+ "cases_with_judge": 26,
  "per_case": [
   {
    "id": "A01",
@@ -154,7 +154,7 @@
   },
   {
    "id": "B05",
-   "judged": false,
+   "judged": true,
    "changed": [
     {
      "claim": "* **Stable equilibrium** – if the body is displaced slightly from the equilibrium position, the resulting forces tend to restore it to (or keep it near) that or",
@@ -315,21 +315,21 @@
   },
   {
    "id": "B18",
-   "judged": false,
+   "judged": true,
    "changed": [],
    "score_before": 0.0,
    "score_after": 0.0
   },
   {
    "id": "B19",
-   "judged": false,
+   "judged": true,
    "changed": [],
    "score_before": 0.0,
    "score_after": 0.0
   },
   {
    "id": "B20",
-   "judged": false,
+   "judged": true,
    "changed": [],
    "score_before": 0.0,
    "score_after": 0.0
