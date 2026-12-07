@@ -71,16 +71,44 @@ document.addEventListener('DOMContentLoaded', () => {
         cite.replaceWith(chip);
     }
 
+    // LaTeX the model writes: \[ ... \] and $$ ... $$ (display), \( ... \) (inline).
+    const MATH_PATTERN = /\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g;
+
+    // Markdown parsing eats the backslashes in LaTeX, so formulas are swapped for
+    // placeholders first (like citations) and rendered afterwards: with KaTeX when it has
+    // loaded, otherwise as the original text.
+    function renderMath(span) {
+        const tex = span.dataset.tex || '';
+        const display = span.dataset.math === 'display';
+        span.className = display ? 'math math-display' : 'math';
+        if (window.katex) {
+            try {
+                window.katex.render(tex, span, { displayMode: display, throwOnError: false, trust: false });
+                return;
+            } catch (e) {
+                // fall through to plain text
+            }
+        }
+        span.textContent = display ? tex : `\\(${tex}\\)`;
+    }
+
     function renderMarkdownInto(element, text) {
         const markdown = text || '';
         if (window.marked && window.DOMPurify) {
             try {
                 // Swap citation tags for placeholders BEFORE markdown parsing; otherwise the
                 // URL inside "[WEB: Title (https://...)]" is auto-linked and the tag is split.
-                const withPlaceholders = markdown.replace(CITATION_PATTERN, (match, kind, label) =>
-                    `<cite data-kind="${kind.toLowerCase()}" data-label="${escapeAttr(label.trim())}"></cite>`);
+                const withPlaceholders = markdown
+                    .replace(MATH_PATTERN, (match, display, displayDollar, inline) => {
+                        const tex = (display ?? displayDollar ?? inline ?? '').trim();
+                        const kind = inline !== undefined ? 'inline' : 'display';
+                        return `<span data-math="${kind}" data-tex="${escapeAttr(tex)}"></span>`;
+                    })
+                    .replace(CITATION_PATTERN, (match, kind, label) =>
+                        `<cite data-kind="${kind.toLowerCase()}" data-label="${escapeAttr(label.trim())}"></cite>`);
                 const html = window.marked.parse(withPlaceholders, { gfm: true, breaks: true });
                 element.innerHTML = window.DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
+                element.querySelectorAll('span[data-math]').forEach(renderMath);
                 element.querySelectorAll('cite[data-kind]').forEach(renderCitationChip);
                 element.querySelectorAll('a').forEach(a => {
                     a.setAttribute('target', '_blank');
@@ -397,6 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
         iteration_limit_reached: 'Step limit reached — using collected evidence',
         refinement_requested: 'Asked the agent to revise unsupported claims',
         grounding_gate_triggered: 'Rewrote sections with unsupported claims',
+        grounding_rewrite_skipped: 'Answer shown as written (rewrite off)',
         verification_summary: null,
     };
 
@@ -526,12 +555,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const parts = [];
         let tone, title;
 
-        if (v.status === 'unverified') {
+        if (v.status === 'not_covered') {
+            // An honest "not in your documents": nothing else in the answer to check.
+            tone = 'unverified';
+            title = 'Your documents don’t cover this';
+            parts.push('The answer says the information isn’t in your documents; nothing was rewritten');
+            if (v.citations_found) parts.push(`${plural(v.citations_found, 'citation')} to the documents searched`);
+        } else if (v.status === 'unverified') {
             tone = 'unverified';
             title = 'Not verified';
             parts.push(v.reason === 'simple_question'
                 ? 'Quick reply from the model’s own knowledge; no sources were searched'
-                : 'No usable sources were found, so this answer comes from the model’s own knowledge');
+                : v.reason === 'no_claims'
+                    ? 'Sources were searched, but the answer has no statement that could be checked against them'
+                    : 'No usable sources were found, so this answer comes from the model’s own knowledge');
         } else {
             const checked = plural(v.claims_checked, 'claim');
             if (v.status === 'verified') {
@@ -543,7 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tone = 'warning';
                 title = v.claims_supported > 0 ? 'Partly matched' : 'Not matched to sources';
                 parts.push(`${v.claims_supported} of ${checked} matched to sources`);
-                if (v.claims_flagged) parts.push('unmatched claims shown, not rewritten');
+                if (v.claims_flagged) parts.push('the answer is shown as written, not rewritten');
                 if (v.conflicts) parts.push(plural(v.conflicts, 'possible conflict') + ' between sources');
             } else {
                 tone = 'warning';
@@ -552,6 +589,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (v.claims_flagged) parts.push(`${v.claims_flagged} couldn’t be matched to the sources`);
                 if (v.conflicts) parts.push(plural(v.conflicts, 'conflict') + ' between sources');
                 if (v.sections_rewritten) parts.push(`${plural(v.sections_rewritten, 'section')} rewritten to remove or soften them`);
+            }
+            if (v.coverage_notes) {
+                parts.push(`${plural(v.coverage_notes, 'statement')} say${v.coverage_notes === 1 ? 's' : ''} your documents don’t cover part of the question`);
             }
             if (v.citations_found || v.invalid_citations) {
                 parts.push(v.invalid_citations
@@ -589,6 +629,37 @@ document.addEventListener('DOMContentLoaded', () => {
         detail.textContent = summary.detail;
         box.appendChild(badge);
         box.appendChild(detail);
+        // Which statements could not be matched, so the reader knows what to check.
+        const unmatched = (v && Array.isArray(v.unmatched_claims)) ? v.unmatched_claims : [];
+        if (unmatched.length && v.status !== 'verified') {
+            const more = document.createElement('details');
+            more.className = 'verification-unmatched';
+            const label = document.createElement('summary');
+            const extra = v.claims_flagged > unmatched.length ? ` (first ${unmatched.length})` : '';
+            label.textContent = `Show the ${plural(v.claims_flagged || unmatched.length, 'statement')} not matched to the sources${extra}`;
+            more.appendChild(label);
+            const list = document.createElement('ul');
+            unmatched.forEach(text => {
+                const item = document.createElement('li');
+                const plain = String(text).replace(/\*\*|__/g, '').replace(/\s+/g, ' ').trim();
+                // Text nodes plus formula spans (rendered by renderMath); never innerHTML.
+                let last = 0;
+                plain.replace(MATH_PATTERN, (match, display, displayDollar, inline, offset) => {
+                    item.appendChild(document.createTextNode(plain.slice(last, offset)));
+                    const span = document.createElement('span');
+                    span.dataset.math = 'inline';
+                    span.dataset.tex = (display ?? displayDollar ?? inline ?? '').trim();
+                    renderMath(span);
+                    item.appendChild(span);
+                    last = offset + match.length;
+                    return match;
+                });
+                item.appendChild(document.createTextNode(plain.slice(last)));
+                list.appendChild(item);
+            });
+            more.appendChild(list);
+            box.appendChild(more);
+        }
         bubble.appendChild(box);
     }
 

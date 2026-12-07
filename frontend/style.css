@@ -549,6 +549,21 @@ a.citation:hover { text-decoration: underline; }
 .verification-unverified .verification-title { color: #4b5563; }
 .verification-unverified .verification-title::before { content: "\25CB"; }
 
+/* Statements the checker could not match, listed so the reader knows what to check */
+.verification-unmatched {
+    flex-basis: 100%;
+    color: var(--text-muted);
+}
+.verification-unmatched > summary {
+    cursor: pointer;
+    font-weight: 500;
+}
+.verification-unmatched ul {
+    margin: 0.35rem 0 0.1rem 1.1rem;
+    padding: 0;
+}
+.verification-unmatched li + li { margin-top: 0.2rem; }
+
 /* ---------- Sources & trace ---------- */
 .section-title {
     font-size: 0.7rem;
@@ -811,3 +826,7 @@ textarea {
         margin-top: 3vh;
     }
 }
+
+/* Formulas rendered by KaTeX (or shown as plain LaTeX if KaTeX did not load) */
+.math-display { display: block; margin: 0.5rem 0; overflow-x: auto; overflow-y: hidden; }
+.math .katex { font-size: 1.05em; }

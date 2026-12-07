@@ -33,21 +33,61 @@ def _claim_priority(claim: str) -> int:
     tokens = get_meaningful_tokens(claim)
     return len(tokens)
 
+_LATEX_COMMAND = re.compile(r'\\[a-zA-Z]+')
+_TABLE_SEPARATOR = re.compile(r'^\|?[\s:|-]*-{3,}[\s:|-]*\|?$')
+_LIST_MARKER = re.compile(r'^(?:[-*+]\s+|\d+[.)]\s+|>\s*)+')
+_BOLD_ONLY = re.compile(r'^(\*\*|__)[^*_]+(\*\*|__)\s*[:.]?$')
+
+
+def _content_tokens(text: str) -> tuple[list[str], list[str]]:
+    """(words, numbers) that can carry a factual claim, with LaTeX commands and markup removed."""
+    text = _LATEX_COMMAND.sub(' ', text)
+    text = re.sub(r'[{}\\$^_=*|`]', ' ', text)
+    tokens = get_meaningful_tokens(text)
+    words = [t for t in tokens if re.search(r'[a-z]{3,}', t)]
+    numbers = [t for t in tokens if t not in words and re.search(r'\d', t)]
+    return words, numbers
+
+
+def _is_claim_like(text: str, table_row: bool = False) -> bool:
+    """False for bold-only headings, formula-only lines and short fragments.
+
+    A sentence needs three content words, or a number plus a word ("the answer is 19.6 m").
+    A table data row needs two content tokens ("| BYD | Unknown |").
+    In the baseline eval (eval/baseline, REPORT.md) headings, table headers, formulas and
+    fragments were a large share of the "claims" flagged as unsupported: they can never
+    keyword-match the evidence, so they pulled correct answers down to "Partly matched".
+    """
+    stripped = _LIST_MARKER.sub('', text.strip())
+    if _BOLD_ONLY.match(stripped):
+        return False
+    words, numbers = _content_tokens(stripped)
+    if table_row:
+        return len(words) + len(numbers) >= 2
+    return len(words) >= 3 or (len(numbers) >= 1 and len(words) >= 1)
+
+
 def extract_claims(answer: str) -> list[str]:
     """Lightweight deterministic extraction of claims.
 
-    Extraction behaviour is unchanged from the original implementation.
+    Sentences and table rows are candidates. Lines that cannot carry a checkable claim are
+    skipped: table header rows, bold-only headings, formula-only lines and short fragments
+    (see _is_claim_like).
     When the raw candidate list exceeds _MAX_CLAIMS the function selects the
     highest-signal claims (ranked by unique meaningful-token count) so that the
     most information-dense sentences are always retained.
     """
     claims = []
 
-    # Extract table rows explicitly first (skip separator rows)
-    for line in answer.split('\n'):
-        line_clean = line.strip()
-        if line_clean.startswith('|') and line_clean.endswith('|') and '---' not in line_clean:
-            claims.append(line_clean)
+    # Extract table rows explicitly first (skip separator rows and header rows)
+    lines = [line.strip() for line in answer.split('\n')]
+    for i, line_clean in enumerate(lines):
+        if line_clean.startswith('|') and line_clean.endswith('|') and not _TABLE_SEPARATOR.match(line_clean):
+            next_line = next((l for l in lines[i + 1:] if l), "")
+            if _TABLE_SEPARATOR.match(next_line):
+                continue  # header row: column names, not a claim
+            if _is_claim_like(line_clean, table_row=True):
+                claims.append(line_clean)
 
     # Remove tables from answer to avoid double-processing
     text_without_tables = re.sub(r'\|.*\|', '', answer)
@@ -65,8 +105,14 @@ def extract_claims(answer: str) -> list[str]:
         s = sentence.strip()
         if len(s) < 15:
             continue
-        if s.startswith('#') or s.endswith(':'):
+        if s.startswith('#'):
             continue
+        if s.endswith(':'):
+            # A short line ending in ':' is a heading ("Key points:"); a long one is a real
+            # sentence that introduces a formula or list ("momentum is defined as ...:").
+            if len(_content_tokens(s)[0]) < 6:
+                continue
+            s = s[:-1].rstrip()
 
         lower_s = s.lower()
         if any(lower_s.startswith(p) for p in ignore_prefixes) and len(s) < 50:
@@ -76,7 +122,7 @@ def extract_claims(answer: str) -> list[str]:
         s_clean = re.sub(r'\[.*?\]', '', s).strip()
         # Remove trailing punctuation
         s_clean = re.sub(r'[.!?]+$', '', s_clean).strip()
-        if len(s_clean) > 15:
+        if len(s_clean) > 15 and _is_claim_like(s_clean):
             claims.append(s_clean)
 
     # Apply cap: if there are more candidates than _MAX_CLAIMS, keep only the
@@ -97,9 +143,49 @@ def get_meaningful_tokens(text: str) -> Set[str]:
 def extract_numbers(text: str) -> Set[str]:
     return set(re.findall(r'\d+(?:\.\d+)?%?', text))
 
+_SOURCE_WORDS = r"(?:documents?|sources?|excerpts?|material|evidence|notes|overview|files?|knowledge base|text)"
+_ABSENCE = re.compile(
+    _SOURCE_WORDS + r"\b(?:[^.\n]|\.(?=\d)){0,160}?\b(?:do(?:es)?\s+not|don't|doesn't|never)\s+"
+    r"(?:specify|contain|provide|mention|state|include|give|say|identify|offer|list|discuss|explain|cover|define)"
+    r"|\bcontains?\s+no\s+(?:statement|mention|information|value|figure|data)"
+    r"|\bcannot\s+(?:be\s+)?(?:supply|supplied|provide|provided|give|given|determine|determined|extract|extracted|find|found)"
+    r"(?:[^.\n]|\.(?=\d)){0,120}?\bfrom\s+the\s+(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+)*" + _SOURCE_WORDS +
+    r"|\bnot\s+(?:present|available|found|mentioned|stated|provided|specified|given|included|covered)\s+(?:in|within)\s+"
+    r"(?:the|your|these|this)\s+(?:current\s+|local\s+|provided\s+|supplied\s+|physics\s+)*" + _SOURCE_WORDS,
+    re.I)
+_OFFER = re.compile(r"^(?:if\s+you\s+(?:have|need|want|can|would)|let\s+me\s+know|feel\s+free)\b", re.I)
+
+
+def is_meta_statement(claim: str) -> bool:
+    """True for statements about the sources rather than about the subject: "the documents do
+    not specify X", "I cannot supply X from the supplied documents", "if you have another
+    source, ...". Keyword matching cannot check these (they say something is ABSENT), so
+    they are reported separately instead of being graded as unsupported claims."""
+    text = _plain(claim).strip()
+    return bool(_ABSENCE.search(text) or _OFFER.match(text))
+
+
+def split_meta_statements(claims: list[str]) -> tuple[list[str], list[str]]:
+    """(claims to grade against the evidence, statements about the sources' coverage)."""
+    graded, meta = [], []
+    for c in claims:
+        (meta if is_meta_statement(c) else graded).append(c)
+    return graded, meta
+
+
+_NEGATION_CUE = re.compile(r"\b(?:no|not|never|none|cannot|without|neither|nor)\b|n't\b")
+
+
+def _plain(text: str) -> str:
+    """Lower-case text without Markdown emphasis/code markers and with straight quotes,
+    so "is **not**" reads as "is not"."""
+    text = re.sub(r'[*_`]', '', text.lower())
+    return text.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')
+
+
 def detect_conflict(claim: str, evidence_text: str) -> bool:
-    claim_lower = claim.lower()
-    evidence_lower = evidence_text.lower()
+    claim_lower = _plain(claim)
+    evidence_lower = _plain(evidence_text)
     
     claim_nums = extract_numbers(claim_lower)
     ev_nums = extract_numbers(evidence_lower)
@@ -129,6 +215,10 @@ def detect_conflict(claim: str, evidence_text: str) -> bool:
                 return True
         else:
             # Evidence negates; conflict if the negating sentence is about the claim.
+            # A claim that is itself negative ("experiences no acceleration") agrees with a
+            # negated sentence ("does not accelerate") rather than contradicting it.
+            if _NEGATION_CUE.search(claim_lower):
+                continue
             c_tok = get_meaningful_tokens(claim_lower)
             if c_tok and any(neg in s and _share(c_tok, s.replace(neg, "")) >= 0.4 for s in sentences):
                 return True
@@ -164,10 +254,11 @@ def assess_claims(claims: list[str], evidence: list[EvidenceItem]) -> ResearchQu
 
     for claim in claims:
         claim_tokens = get_meaningful_tokens(claim)
-        best_overlap = 0.0
+        best_overlap = 0.0  # best overlap among supporting chunks (decides support)
+        max_overlap = 0.0   # best overlap with any chunk (reported as confidence)
         supporting = []
         conflicting = []
-        
+
         for item in evidence:
             ev_tokens = get_meaningful_tokens(item.content)
             if not claim_tokens:
@@ -175,7 +266,8 @@ def assess_claims(claims: list[str], evidence: list[EvidenceItem]) -> ResearchQu
             else:
                 intersection = claim_tokens.intersection(ev_tokens)
                 overlap = len(intersection) / len(claim_tokens)
-            
+            max_overlap = max(max_overlap, overlap)
+
             if detect_conflict(claim, item.content):
                 conflicting.append(item.source)
                 all_conflicts.append(f"Conflict found regarding: '{claim}' in {item.source}")
@@ -188,14 +280,14 @@ def assess_claims(claims: list[str], evidence: list[EvidenceItem]) -> ResearchQu
             supported = len(supporting) > 0
             reason = "Conflicting evidence detected." if not supported else "Partial support but has conflicts."
             assessments.append(ClaimAssessment(
-                claim=claim, supported=supported, confidence=best_overlap,
+                claim=claim, supported=supported, confidence=max_overlap,
                 supporting_sources=supporting, conflicting_sources=conflicting, reason=reason
             ))
         else:
             supported = best_overlap >= 0.35
             reason = "Supported by evidence." if supported else "Insufficient overlap with evidence."
             assessments.append(ClaimAssessment(
-                claim=claim, supported=supported, confidence=best_overlap,
+                claim=claim, supported=supported, confidence=max_overlap,
                 supporting_sources=supporting, conflicting_sources=[], reason=reason
             ))
             

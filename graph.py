@@ -9,7 +9,7 @@ from memory import create_session, AgentSession
 from agent import TOOL_REGISTRY, FUNCTION_DECLARATIONS
 from research import parse_local_evidence, parse_web_evidence, format_combined_evidence
 from reflection import evaluate_evidence
-from quality import extract_claims, assess_claims, validate_citations
+from quality import extract_claims, assess_claims, validate_citations, split_meta_statements
 
 logger = logging.getLogger(__name__)
 
@@ -536,8 +536,10 @@ def quality_check(state: GraphState):
         session.memory.add_assistant_message(final_text)
         return {"agent_state": agent_state, "next_action": "end"}
 
-    claims = extract_claims(final_text)
-    agent_state.add_trace("claim_extraction", {"count": len(claims)})
+    # Statements about the sources' coverage ("the documents do not specify X") cannot be
+    # keyword-checked, so they are reported separately rather than graded as unsupported.
+    claims, coverage_notes = split_meta_statements(extract_claims(final_text))
+    agent_state.add_trace("claim_extraction", {"count": len(claims), "coverage_notes": len(coverage_notes)})
 
     quality_report = assess_claims(claims, agent_state.multi_source_evidence)
     agent_state.research_quality = quality_report
@@ -619,7 +621,8 @@ def quality_check(state: GraphState):
             })
 
     agent_state.verification = _build_verification(
-        quality_report, citations_found, invalid_citations, agent_state, gate_stats, score_after_rewrite)
+        quality_report, citations_found, invalid_citations, agent_state, gate_stats, score_after_rewrite,
+        coverage_notes=coverage_notes)
     agent_state.add_trace("verification_summary", dict(agent_state.verification))
 
     agent_state.final_answer = final_text
@@ -634,7 +637,7 @@ def _unverified_summary(reason: str) -> dict:
     """Verification summary for answers that were not checked against evidence."""
     return {
         "status": "unverified",
-        "reason": reason,  # "simple_question" | "no_evidence"
+        "reason": reason,  # "simple_question" | "no_evidence" | "no_claims"
         "claims_checked": 0,
         "claims_supported": 0,
         "claims_flagged": 0,
@@ -646,11 +649,17 @@ def _unverified_summary(reason: str) -> dict:
         "score_first_draft": None,
         "score_before_rewrite": None,
         "score_after_rewrite": None,
+        "coverage_notes": 0,
+        "unmatched_claims": [],
     }
 
 
+_MAX_UNMATCHED_SHOWN = 10
+
+
 def _build_verification(report, citations_found: int, invalid_citations: list, agent_state,
-                        gate_stats: dict, score_after_rewrite: float | None) -> dict:
+                        gate_stats: dict, score_after_rewrite: float | None,
+                        coverage_notes: list[str] | None = None) -> dict:
     """User-facing summary of what the checks found in the final draft.
 
     status:
@@ -660,8 +669,22 @@ def _build_verification(report, citations_found: int, invalid_citations: list, a
                   or the rewrite call failed). reason "flag_only" means the rewrite is
                   switched off (settings.grounding_rewrite_enabled) and the answer is shown
                   as written.
+      not_covered — the answer only says the sources don't cover the question (an honest
+                  "not in your documents"); there was nothing else to check.
+    coverage_notes counts such statements in any answer; unmatched_claims lists the claims
+    that were not matched to the sources, so the reader can see which ones to check.
     """
+    notes = coverage_notes or []
     claims_checked = len(report.assessments)
+    if claims_checked == 0:
+        # Nothing checkable (e.g. only a formula): never report this as "all supported".
+        summary = _unverified_summary("no_claims")
+        if notes:
+            summary.update(status="not_covered", reason=None)
+        summary.update(citations_found=citations_found, invalid_citations=len(invalid_citations),
+                       revision_requested=agent_state.refinement_attempted,
+                       score_first_draft=agent_state.first_draft_score, coverage_notes=len(notes))
+        return summary
     flagged = len(report.unsupported_claims)
     clean = (not flagged and not report.conflicts_detected and not invalid_citations
              and report.overall_grounding_score >= settings.grounding_threshold)
@@ -688,6 +711,9 @@ def _build_verification(report, citations_found: int, invalid_citations: list, a
         "score_first_draft": agent_state.first_draft_score,
         "score_before_rewrite": report.overall_grounding_score,
         "score_after_rewrite": score_after_rewrite,
+        "coverage_notes": len(notes),
+        "unmatched_claims": [c if len(c) <= 300 else c[:297] + "..."
+                             for c in report.unsupported_claims[:_MAX_UNMATCHED_SHOWN]],
     }
 
 
