@@ -898,7 +898,7 @@ It's not perfect. The claim assessment uses token overlap, not semantic understa
 
 **Q9: What happens if the primary LLM provider fails mid-request?**
 *Why asked*: Tests resilience engineering.
-*Answer*: Provider errors are typed as `RetryableProviderError` (429, 5xx, timeout) or `FatalProviderError` (400, 401). In the grounding gate, `RetryableProviderError` triggers tenacity exponential back-off up to 5 attempts. In the main agent loop, `RetryableProviderError` from `agent_decide` terminates the run with an error if `llm_fallback_enabled=False` (the default). If fallback is enabled, `llm.py:call_llm()` will try the configured fallback provider. `FatalProviderError` is never retried — it propagates immediately. The API layer maps provider error types to appropriate HTTP status codes: 429 for rate limits, 502 for fatal upstream errors.
+*Answer*: Provider errors are typed as `RetryableProviderError` (429, 5xx, timeout) or `FatalProviderError` (400, 401). In the grounding gate, `RetryableProviderError` triggers tenacity exponential back-off up to 5 attempts. In the main agent loop, `RetryableProviderError` from `agent_decide` terminates the run with an error. Provider fallback (`llm_fallback_enabled`, off by default) only covers calls made through `llm.py`; in the graph that is the evidence check (`reflection.evaluate_evidence`), not `agent_decide`. `FatalProviderError` is never retried — it propagates immediately. The API layer maps provider error types to appropriate HTTP status codes: 429 for rate limits, 502 for fatal upstream errors.
 
 **Q10: How is citation validation different from factual truth verification?**
 *Why asked*: Tests precision in distinguishing what the system actually does.

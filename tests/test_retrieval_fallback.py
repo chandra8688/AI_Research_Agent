@@ -179,7 +179,8 @@ class TestRetrievalFallback(unittest.TestCase):
         from rag.loader import Document
         mock_doc = Document(content="RAG is Retrieval-Augmented Generation", metadata={"source": "test.md", "chunk_index": 0, "distance": 0.1})
         mock_store.search.return_value = [mock_doc]
-        
+        mock_store.count.return_value = 1  # search_local_knowledge caps k at the store size
+
         mock_get_store.return_value = mock_store
         
         result = search_local_knowledge("What is RAG?")
