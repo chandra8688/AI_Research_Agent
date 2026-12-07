@@ -634,7 +634,7 @@ def _unverified_summary(reason: str) -> dict:
     """Verification summary for answers that were not checked against evidence."""
     return {
         "status": "unverified",
-        "reason": reason,  # "simple_question" | "no_evidence"
+        "reason": reason,  # "simple_question" | "no_evidence" | "no_claims"
         "claims_checked": 0,
         "claims_supported": 0,
         "claims_flagged": 0,
@@ -662,6 +662,13 @@ def _build_verification(report, citations_found: int, invalid_citations: list, a
                   as written.
     """
     claims_checked = len(report.assessments)
+    if claims_checked == 0:
+        # Nothing checkable (e.g. only a formula): never report this as "all supported".
+        summary = _unverified_summary("no_claims")
+        summary.update(citations_found=citations_found, invalid_citations=len(invalid_citations),
+                       revision_requested=agent_state.refinement_attempted,
+                       score_first_draft=agent_state.first_draft_score)
+        return summary
     flagged = len(report.unsupported_claims)
     clean = (not flagged and not report.conflicts_detected and not invalid_citations
              and report.overall_grounding_score >= settings.grounding_threshold)

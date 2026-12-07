@@ -362,6 +362,18 @@ class TestVerificationSummary(unittest.TestCase):
         self.assertIn("grounding_rewrite_skipped", events)
         self.assertNotIn("grounding_gate_triggered", events)
 
+    def test_answer_with_nothing_checkable_is_not_reported_as_matched(self, mock_registry, mock_eval, mock_get_provider):
+        """Baseline B02 (after the claim filter): only a formula is left to check. Zero claims
+        must not read as "all supported"."""
+        formula_only = "\\[\n\\mathbf{p}=m\\,\\mathbf{v}\n\\]\n\n[WEB: RAG News (https://example.com/rag)]"
+        answer, state = self._run(mock_registry, mock_eval, mock_get_provider, [formula_only])
+        v = state.verification
+        self.assertEqual(answer, formula_only)
+        self.assertEqual(v["status"], "unverified")
+        self.assertEqual(v["reason"], "no_claims")
+        self.assertEqual(v["claims_checked"], 0)
+        self.assertEqual(v["citations_found"], 1)
+
     def test_invalid_citation_without_rewrite_is_flagged(self, mock_registry, mock_eval, mock_get_provider):
         bad = "RAG is evolving quickly according to recent reports [WEB: Fake Source (https://fake.example)]."
         _, state = self._run(mock_registry, mock_eval, mock_get_provider, [bad, bad])
@@ -574,6 +586,67 @@ class TestConflictDetection(unittest.TestCase):
             "Fine-tuning provides source citations for its answers", self.FT_CHUNK_1))
         self.assertTrue(detect_conflict(
             "Real-time retrieval is acceptable when inference latency is critical", self.FT_CHUNK_2))
+
+    # Excerpts below: Wikipedia, "Newton's laws of motion" (CC BY-SA 4.0), as chunked in the eval corpus.
+    REACTION_SENTENCE = ('The "reaction" to that "action" is not the support force from the table holding up the '
+                         'book, but the gravitational pull of the book acting on the Earth.')
+    EQUILIBRIUM_SENTENCE = ("If the net force is zero, then by Newton's second law, the body does not accelerate, "
+                            "and it is said to be in mechanical equilibrium.")
+
+    def test_markdown_inside_a_negation_is_not_a_conflict(self):
+        # Baseline B12: a verbatim quote with "is **not**" was flagged against "is not".
+        from quality import detect_conflict
+        self.assertFalse(detect_conflict(
+            "The ‘reaction’ to that ‘action’ is **not** the support force from the table holding the book, "
+            "but the **gravitational pull of the book acting on the Earth**", self.REACTION_SENTENCE))
+
+    def test_negative_paraphrase_is_not_a_conflict(self):
+        # Baseline B05: "experiences no acceleration" agrees with "does not accelerate".
+        from quality import detect_conflict
+        self.assertFalse(detect_conflict(
+            "Mechanical equilibrium is the condition in which the net force acting on a body is zero, so "
+            "according to Newton’s second law the body experiences no acceleration", self.EQUILIBRIUM_SENTENCE))
+
+    def test_positive_claim_against_negated_sentence_is_still_a_conflict(self):
+        from quality import detect_conflict
+        self.assertTrue(detect_conflict(
+            "When the net force is zero the body still accelerates by Newton's second law", self.EQUILIBRIUM_SENTENCE))
+
+
+class TestClaimExtraction(unittest.TestCase):
+    """Lines that cannot carry a checkable claim are not graded (baseline eval: headings,
+    table headers and formulas were a large share of the claims flagged as unsupported)."""
+
+    def test_table_header_row_is_not_a_claim(self):
+        from quality import extract_claims
+        answer = ("| Aspect | Fine-tuning | Retrieval-Augmented Generation (RAG) |\n|---|---|---|\n"
+                  "| Data requirements | Needs a curated, labeled dataset | Requires an indexable corpus |")
+        claims = extract_claims(answer)
+        self.assertNotIn("| Aspect | Fine-tuning | Retrieval-Augmented Generation (RAG) |", claims)
+        self.assertIn("| Data requirements | Needs a curated, labeled dataset | Requires an indexable corpus |", claims)
+
+    def test_bold_heading_and_fragment_are_not_claims(self):
+        from quality import extract_claims
+        answer = "**Data requirements**\n\n**Choosing fine‑tuning vs\n\nFine-tuning requires a curated, labeled dataset."
+        self.assertEqual(extract_claims(answer), ["Fine-tuning requires a curated, labeled dataset"])
+
+    def test_formula_only_line_is_not_a_claim_but_a_numeric_result_is(self):
+        from quality import extract_claims
+        answer = "\\[ \\mathbf{p}=m\\,\\mathbf{v} \\]\n\nThe maximum height reached is 19.6 m."
+        self.assertEqual(extract_claims(answer), ["The maximum height reached is 19.6 m"])
+
+    def test_short_table_rows_with_content_are_kept(self):
+        from quality import extract_claims
+        claims = extract_claims("| Company | Status |\n|---|---|\n| Toyota | 2027 |\n| BYD | Unknown |")
+        self.assertEqual(claims, ["| Toyota | 2027 |", "| BYD | Unknown |"])
+
+    def test_confidence_reports_best_overlap_even_when_unsupported(self):
+        from quality import assess_claims
+        from research import EvidenceItem
+        ev = [EvidenceItem(content="Solid-state batteries store energy densely.", source="s", source_type="web")]
+        a = assess_claims(["Solid-state batteries power every satellite launched since 1990 worldwide"], ev).assessments[0]
+        self.assertFalse(a.supported)
+        self.assertGreater(a.confidence, 0.0)
 
 
 class TestEmbedderCaching(unittest.TestCase):
