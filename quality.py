@@ -143,6 +143,36 @@ def get_meaningful_tokens(text: str) -> Set[str]:
 def extract_numbers(text: str) -> Set[str]:
     return set(re.findall(r'\d+(?:\.\d+)?%?', text))
 
+_SOURCE_WORDS = r"(?:documents?|sources?|excerpts?|material|evidence|notes|overview|files?|knowledge base|text)"
+_ABSENCE = re.compile(
+    _SOURCE_WORDS + r"\b(?:[^.\n]|\.(?=\d)){0,160}?\b(?:do(?:es)?\s+not|don't|doesn't|never)\s+"
+    r"(?:specify|contain|provide|mention|state|include|give|say|identify|offer|list|discuss|explain|cover|define)"
+    r"|\bcontains?\s+no\s+(?:statement|mention|information|value|figure|data)"
+    r"|\bcannot\s+(?:be\s+)?(?:supply|supplied|provide|provided|give|given|determine|determined|extract|extracted|find|found)"
+    r"(?:[^.\n]|\.(?=\d)){0,120}?\bfrom\s+the\s+(?:supplied\s+|provided\s+|local\s+|physics\s+|available\s+)*" + _SOURCE_WORDS +
+    r"|\bnot\s+(?:present|available|found|mentioned|stated|provided|specified|given|included|covered)\s+(?:in|within)\s+"
+    r"(?:the|your|these|this)\s+(?:current\s+|local\s+|provided\s+|supplied\s+|physics\s+)*" + _SOURCE_WORDS,
+    re.I)
+_OFFER = re.compile(r"^(?:if\s+you\s+(?:have|need|want|can|would)|let\s+me\s+know|feel\s+free)\b", re.I)
+
+
+def is_meta_statement(claim: str) -> bool:
+    """True for statements about the sources rather than about the subject: "the documents do
+    not specify X", "I cannot supply X from the supplied documents", "if you have another
+    source, ...". Keyword matching cannot check these (they say something is ABSENT), so
+    they are reported separately instead of being graded as unsupported claims."""
+    text = _plain(claim).strip()
+    return bool(_ABSENCE.search(text) or _OFFER.match(text))
+
+
+def split_meta_statements(claims: list[str]) -> tuple[list[str], list[str]]:
+    """(claims to grade against the evidence, statements about the sources' coverage)."""
+    graded, meta = [], []
+    for c in claims:
+        (meta if is_meta_statement(c) else graded).append(c)
+    return graded, meta
+
+
 _NEGATION_CUE = re.compile(r"\b(?:no|not|never|none|cannot|without|neither|nor)\b|n't\b")
 
 

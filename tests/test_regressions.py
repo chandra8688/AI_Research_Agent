@@ -362,6 +362,35 @@ class TestVerificationSummary(unittest.TestCase):
         self.assertIn("grounding_rewrite_skipped", events)
         self.assertNotIn("grounding_gate_triggered", events)
 
+    def test_honest_not_in_documents_answer_is_not_covered(self, mock_registry, mock_eval, mock_get_provider):
+        """Baseline A06/B18-B20: correct declines were shown as "Partly verified, 0 supported"."""
+        decline = ("The documents you have shared do not specify who invented RAG or the year it was introduced "
+                   "[WEB: RAG News (https://example.com/rag)].")
+        answer, state = self._run(mock_registry, mock_eval, mock_get_provider, [decline])
+        v = state.verification
+        self.assertEqual(answer, decline)
+        self.assertEqual(v["status"], "not_covered")
+        self.assertEqual(v["coverage_notes"], 1)
+        self.assertEqual(v["claims_checked"], 0)
+        self.assertFalse(v["revision_requested"])  # nothing to revise: no extra LLM call
+
+    def test_partial_decline_keeps_its_status_and_counts_the_note(self, mock_registry, mock_eval, mock_get_provider):
+        mixed = SUPPORTED + "\n\nThe sources do not mention who funded this research."
+        _, state = self._run(mock_registry, mock_eval, mock_get_provider, [mixed])
+        v = state.verification
+        self.assertEqual(v["status"], "verified")
+        self.assertEqual(v["claims_checked"], 1)
+        self.assertEqual(v["coverage_notes"], 1)
+        self.assertEqual(v["unmatched_claims"], [])
+
+    def test_flag_only_lists_the_unmatched_claims(self, mock_registry, mock_eval, mock_get_provider):
+        draft = SUPPORTED + "\n\n" + INVENTED
+        with patch.object(settings, "grounding_rewrite_enabled", False):
+            _, state = self._run(mock_registry, mock_eval, mock_get_provider, [draft, draft])
+        unmatched = state.verification["unmatched_claims"]
+        self.assertEqual(len(unmatched), 1)
+        self.assertIn("NASA engineers in 1998", unmatched[0])
+
     def test_answer_with_nothing_checkable_is_not_reported_as_matched(self, mock_registry, mock_eval, mock_get_provider):
         """Baseline B02 (after the claim filter): only a formula is left to check. Zero claims
         must not read as "all supported"."""
@@ -639,6 +668,31 @@ class TestClaimExtraction(unittest.TestCase):
         from quality import extract_claims
         claims = extract_claims("| Company | Status |\n|---|---|\n| Toyota | 2027 |\n| BYD | Unknown |")
         self.assertEqual(claims, ["| Toyota | 2027 |", "| BYD | Unknown |"])
+
+    def test_statements_about_the_sources_are_meta_statements(self):
+        # Real sentences from the baseline drafts (A06, B18, B19, B20, A02).
+        from quality import is_meta_statement
+        for text in [
+            "The local documents you’ve shared do not specify who invented Retrieval‑Augmented Generation (RAG)",
+            "The documents you have in the local knowledge base mention a generic friction coefficient \\(k\\) when "
+            "discussing car‑skid calculations, but they do **not** provide a specific numeric value",
+            "Consequently, I cannot supply that coefficient from the supplied physics documents",
+            "The material you shared discusses the gravitational acceleration at Earth’s surface ( g ≈ 9.8 m s⁻²) "
+            "but does not contain any explicit statement, derivation, or numerical value for the escape velocity",
+            "If you have another source (e.g., a textbook), please provide it or let me know to look it up",
+            "but it contains no statement about citing sources",
+        ]:
+            self.assertTrue(is_meta_statement(text), text)
+
+    def test_ordinary_claims_are_not_meta_statements(self):
+        from quality import is_meta_statement
+        for text in [
+            "RAG does not require fine-tuning of the model weights",
+            "The documents describe RAG as retrieving relevant passages before generation",
+            "Fine-tuning cannot easily forget specific facts once trained",
+            "The magnetic force does no work because it is perpendicular to the velocity",
+        ]:
+            self.assertFalse(is_meta_statement(text), text)
 
     def test_confidence_reports_best_overlap_even_when_unsupported(self):
         from quality import assess_claims
